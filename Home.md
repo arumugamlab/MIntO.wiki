@@ -4,10 +4,10 @@
 <p align="center"><img src="https://cdn-icons-png.flaticon.com/512/5229/5229377.png" height="200" /></p>
 
 We are working on the wiki!
-In the meantime you can have a look to the old README file here!
+In the meantime you can have a look to the old README file [here](https://github.com/arumugamlab/MIntO/wiki/Old-README-file)!
 
 
 # Table of content
 * **MIntO in short**
 * **Installation&Dependencies**
-* **Old README File**
+* **[Old README file](https://github.com/arumugamlab/MIntO/wiki/Old-README-file)**
