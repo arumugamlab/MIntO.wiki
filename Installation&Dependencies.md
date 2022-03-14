@@ -1,0 +1,79 @@
+In order to use MIntO, you have to prepare all the necessary dependencies and to download the databases that the pipeline uses. 
+
+# Preliminary step 
+You have to clone MIntO repository in your computer. This can be easily done with:
+
+    git clone https://github.com/arumugamlab/MIntO.git
+
+
+# Dependencies
+
+MIntO has two dependencies: Conda and FetchMGs
+
+## FetchMGs installation 
+FetchMGs can be downloaded and installed following the instruction at https://github.com/motu-tool/fetchMGs
+
+## Anaconda installation
+Anaconda can be downloaded and installed following [these instructions](https://docs.conda.io/projects/conda/en/latest/user-guide/install/index.html) 
+
+> Please note: 
+> - We tested out pipeline on a 64-bit Linux system using Anaconda3. 
+> - In order to download and install Anaconda, there should be a minimum of 3 GB disk space on your disk
+> - After installing conda, please close the console for the changes to be active. You might gave to open a new terminal.
+
+
+## Snakemake installation
+Snakemake can be downloaded and installed using `Conda`, following [these instructions](https://snakemake.readthedocs.io/en/stable/getting_started/installation.html).
+
+
+# Download Databases
+
+## Automatic download (suggested!)
+MIntO uses several databases that can be downloaded using the smk script `dependencies.smk` and `dependencies.yaml` (check it [here](https://snakemake.readthedocs.io/en/stable/getting_started/installation.html)). 
+
+In this case, the user has only to specify the number of threads and GB per threads to use when downloading the databases and indexing the rRNA database. 
+
+The snakemake file can be launched like this
+
+    snakemake --snakefile MIntO/smk/dependencies.smk --quiet --cluster "qsub -pe smp {threads} -l h_vmem={resources.mem}G -N {name} -cwd" --latency-wait 30 --jobs <int> --configfile <PathToConfigFile>dependencies.yaml --use-conda --conda-prefix tmp
+
+
+## Manual download 
+
+The user can also download the required databases manually.
+
+**SortMeRNA**  database should be downloaded before running `QC_2.smk` . 
+
+**EggNOG**, **KOfam** and **dbCAN** should be downloaded before running `gene_annotation.smk`.
+
+
+
+
+### SortMeRNA
+
+SortMeRNA databases can be downloaded [here](https://github.com/biocore/sortmerna/tree/master/data/rRNA_databases).
+ 
+### EggNOG (emapperdb) 
+EggNOG can be found [here](https://github.com/eggnogdb/eggnog-mapper/). 
+The user should:
+
+ 1. Download `emapperdb` using `download_eggnog_data.py` available [here](https://github.com/eggnogdb/eggnog-mapper/) into the folder `MIntO/data/eggnog_data/data`
+ 2. Create a conda environment that will be used for download the data `conda create env MIntO/envs/py38_env.yml --name`
+ 3. Activate the environment and download the database `conda activate  
+python3 download_eggnog_data.py --data_dir MIntO/data/eggnog_data/data/ -P -M -f`
+
+### KOfam 
+KOfam tool can be found [here](https://github.com/takaram/kofam_scan). 
+
+The user should:
+
+ 1. Download KOfam database from ftp://ftp.genome.jp/pub/db/kofam/ and decompress it 
+ 2. Copy the profile HMMs in the `profiles` directory into `MIntO/data/kofam_db/profiles` 
+ 3. Copy the `ko_list` file in `MIntO/data/kofam_db`
+
+### dbCAN
+dbCAN database can be found [here](https://github.com/linnabrown/run_dbcan).
+
+The user should follow [these instructions](https://github.com/linnabrown/run_dbcan) to install the database. 
+
+The generated files should be then copied in `MIntO/data/dbCAN_db`
