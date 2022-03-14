@@ -1,8 +1,6 @@
-# MIntO in short
+## Understanding MIntO workflow
 MIntO (Microbiome Integrated Meta-Omics) is a highly versatile pipeline that use `conda` environments and `snakemake` to run several tools and scripts. 
 
-
-## Understanding MIntO workflow
 You can see MIntO as a pipeline that is built along the way: 
 > only when a step is finished without errors, the user can launch the next step and will find the config file
 
