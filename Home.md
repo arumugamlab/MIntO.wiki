@@ -9,5 +9,5 @@ In the meantime you can have a look to the old README file [here](https://github
 
 # Table of content
 * **[MIntO in short](https://github.com/arumugamlab/MIntO/wiki/MIntO-in-Short)** 
-* **Installation&Dependencies**
+* **[Installation&Dependencies](https://github.com/arumugamlab/MIntO/wiki/Installation&Dependencies)**
 * **[Old README file](https://github.com/arumugamlab/MIntO/wiki/Old-README-file)**
