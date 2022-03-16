@@ -1,114 +1,170 @@
 ## Understanding MIntO workflow
-MIntO (Microbiome Integrated Meta-Omics) is a highly versatile pipeline that use `conda` environments and `snakemake` to run several tools and scripts. 
+MIntO (Microbiome Integrated Meta-Omics) is a highly versatile pipeline that uses `conda` environments, `singularity` containers and `snakemake` to run a combination of custom scripts and external softwares for the seven steps of the analysis: 
+
+1. Quality control and pre-processing (QC_1.smk and QC_2.smk) 
+2. Assembly-free taxonomy profiling (QC_2.smk)
+3. Recovery of MAGs and taxonomic annotation (assembly.smk, binning_preparation.smk and mags_generation.smk) 
+only run in _genome-based assembly-dependent_ mode
+4. Gene prediction and functional annotation (gene_annotation.smk)
+only run in _genome-based_ modes
+5. Alignment and normalization (gene_abundance.smk)
+a. _genome-based_ mode: recovered MAG or publicly available genomes
+b. _gene-based_ mode: gene catalog
+6. Integration: Gene and functional profiling (integration.smk)
+_Assembly-dependent_ or _assembly-free_ modes
+7. Visualization and reporting
 
 You can see MIntO as a pipeline that is built along the way: 
-> only when a step is finished without errors, the user can launch the next step and will find the config file
+> only when a step is finished without errors, the user can fill out the required configuration file to launch the next step.
 
-At the end of each step in fact, in the `working_dir/omics`  (that the user specified at the beginning) a new configuration file (`yaml`)  file will appear. 
-The configuration file should be completed by the user with the correct parameters and required paths and then launched using `snakemake`. 
+MIntO requires a configuration file as an input which includes several parameters used in each step by `snakemake` (i.e. number of available threads, memory). 
+Each configuration file is generated when running the previous `snakemake` script. The configuration file should be partially filled out by the user with the correct parameters and required paths.
 
-The configuration files are found in the `omics` that you are working on. 
-Only the last configuration file, for the data integration `data_integration.yaml` will be put in the `working_dir` folder, since it uses both metagenomics and metatranscriptomics outputs from the previous runs. 
+The configuration files are generated in the generated in the `working_dir/omics` (specified by the user). Only the last configuration file `data_integration.yaml`, required to run `data_integration.smk` will be created in the `working_dir` folder, because it uses both metagenomics and metatranscriptomics outputs from the previous runs. 
 
 ---
 **PRECIOUS TIP:**
-Having separate `yaml` files for running `snakemake` is useful, if, for example,  the user has already done the quality control, they can just start from the `assembly` or `mapping` . 
-**So depending on what the user wants to do, MIntO can be used in different ways!** 
+Having separate `yaml` files and `snakemake` scripts for running the pipeline is useful. For example, when the user already has high-quality reads, `assembly`, `mapping` or `gene abundance` can be directly launched, skipping the first steps of the pipeline. 
+**Depending on user's preference and available data, MIntO can be used in different ways!** 
 
 
 
-## An example without real data 
+## Example 
 
-> We are writing this part before having a tutorial :)
+You are all set up and MIntO has been installed in your computer at `/mypath/MIntO` (you have already read installation&dependencies ;) ). 
 
-You are all set up and MIntO is working in your computer (so you have already been here: installation&dependencies ;) ). 
-And MIntO, for example,  has been downloaded here: `/mypath/MIntO`
+> For this tutorial, we are going to use a subset of 10 gut microbiome samples, matching Illumina metagenomic and metatranscriptomic data, to illustrate the use of MIntO. 
 
-You have downloaded 3 metagenomes from a sloth intestine, for simplicity `metagenome1` , `metagenome2` `metagenome3`:
+We benchmarked MIntO using a 64-bit Linux system with 2x AMD EPYC 7742 64-Core processors and 2 TB of memory. When restricting snakemake to use XX of memory and 96 CPUs, the running time was as follows (5 hours in total):
 
-    /mypath/metagenome/metagenome1/metagenome1.1.fastq.gz
-    /mypath/metagenome/metagenome1/metagenome1.2.fastq.gz
-    /mypath/metagenome/metagenome2/metagenome2.1.fastq.gz
-    /mypath/metagenome/metagenome2/metagenome2.2.fastq.gz
-    /mypath/metagenome/metagenome3/metagenome3.1.fastq.gz
-    /mypath/metagenome/metagenome3/metagenome3.2.fastq.gz
+- QC_1.smk - 2 minutes
+- QC_2.smk - 20 minutes
+- assembly.smk - 30 minutes
+- binning_preparation.smk - 7 minutes
+- mags_generation.smk - 180 minutes
+- gene_annotation.smk - 15 minutes
+- gene_abundance.smk - 7 minutes
+- integration.smk - 4 minutes
+
+The subset of 10 metagenomes from the ​​Inflammatory Bowel Disease Multi’omics Database (IBDMDB) correspond to two participants with Crohn’s disease, (`CD1` and `CD2`). 
+   The samples for participant `CD1` are: CD136, CD138, CD140, CD142, CD146.
+    /mypath/metagenome/CD136/CD136.1.fq.gz
+    /mypath/metagenome/CD136/CD136.2.fq.gz
+    /mypath/metagenome/CD138/CD138.1.fq.gz
+    /mypath/metagenome/CD138/CD138.2.fq.gz
+    /mypath/metagenome/CD140/CD140.1.fq.gz
+    /mypath/metagenome/CD140/CD140.2.fq.gz
+    /mypath/metagenome/CD142/CD142.1.fq.gz
+    /mypath/metagenome/CD142/CD142.2.fq.gz
+    /mypath/metagenome/CD146/CD146.1.fq.gz
+    /mypath/metagenome/CD146/CD146.2.fq.gz
+ 
+   The samples for participant `CD2` are: CD237, CD238, CD240, CD242 and CD244.
+    /mypath/metagenome/CD237/CD237.1.fq.gz
+    /mypath/metagenome/CD237/CD237.2.fq.gz
+    /mypath/metagenome/CD238/CD238.1.fq.gz
+    /mypath/metagenome/CD238/CD238.2.fq.gz
+    /mypath/metagenome/CD240/CD240.1.fq.gz
+    /mypath/metagenome/CD240/CD240.2.fq.gz
+    /mypath/metagenome/CD242/CD242.1.fq.gz
+    /mypath/metagenome/CD242/CD242.2.fq.gz
+    /mypath/metagenome/CD244/CD244.1.fq.gz
+    /mypath/metagenome/CD244/CD244.2.fq.gz
    
-   And their respective metatranscriptomes:
-   
-    /mypath/metatranscriptome/metatranscriptome1/metatranscriptome1.1.fastq.gz
-    /mypath/metatranscriptome/metatranscriptome1/metatranscriptome1.2.fastq.gz
-    /mypath/metatranscriptome/metatranscriptome2/metatranscriptome2.1.fastq.gz
-    /mypath/metatranscriptome/metatranscriptome2/metatranscriptome2.2.fastq.gz
-    /mypath/metatranscriptome/metatranscriptome3/metatranscriptome3.1.fastq.gz
-    /mypath/metatranscriptome/metatranscriptome3/metatranscriptome3.2.fastq.gz
+   And their respective metatranscriptomes for both participants:
+
+    /mypath/metatranscriptome/CD136/CD136.1.fq.gz
+    /mypath/metatranscriptome/CD136/CD136.2.fq.gz
+    /mypath/metatranscriptome/CD138/CD138.1.fq.gz
+    /mypath/metatranscriptome/CD138/CD138.2.fq.gz
+    /mypath/metatranscriptome/CD140/CD140.1.fq.gz
+    /mypath/metatranscriptome/CD140/CD140.2.fq.gz
+    /mypath/metatranscriptome/CD142/CD142.1.fq.gz
+    /mypath/metatranscriptome/CD142/CD142.2.fq.gz
+    /mypath/metatranscriptome/CD146/CD146.1.fq.gz
+    /mypath/metatranscriptome/CD146/CD146.2.fq.gz
+
+    /mypath/metatranscriptome/CD237/CD237.1.fq.gz
+    /mypath/metatranscriptome/CD237/CD237.2.fq.gz
+    /mypath/metatranscriptome/CD238/CD238.1.fq.gz
+    /mypath/metatranscriptome/CD238/CD238.2.fq.gz
+    /mypath/metatranscriptome/CD240/CD240.1.fq.gz
+    /mypath/metatranscriptome/CD240/CD240.2.fq.gz
+    /mypath/metatranscriptome/CD242/CD242.1.fq.gz
+    /mypath/metatranscriptome/CD242/CD242.2.fq.gz
+    /mypath/metatranscriptome/CD244/CD244.1.fq.gz
+    /mypath/metatranscriptome/CD244/CD244.2.fq.gz
    
    **To Remember:**
 
-> MIntO uses the `.` as separator in the reads! So be careful about your reads in input :) 
+> MIntO expects each pair of reads should be grouped per sample ID in a separate directory with the corresponding sample ID name.
+> MIntO expects FASTQ input files gzipped compressed with the extentions `.1.fq.gz` and `.2.fq.gz` for the forward and reverse reads, respectively!
+> MIntO expects the same sample ID in metaG and metaT reads to match the data and generate the gene and function expression profiles.
 
-The organisation of the folder for the reads should be:
-
-    metagenomes
-	    metagenome1
-		    metagenome1.1.fastq.gz metagenome1.2.fastq.gz
-	    metagenome2
-		    metagenome2.1.fastq.gz metagenome2.2.fastq.gz
-		metagenome3
-			metagenome3.1.fastq.gz metagenome3.2.fastq.gz
-		
-
-You want to run MIntO  with MAGs coming from these metagenomes. Let's go! 
+You want to run MIntO with MAGs coming from these metagenomes. Let's go! 
 
 
-### STEP1: Launching  QC1
-QC1 stands for Quality Control 1,  here the reads are trimmed by their quality! 
-Read more about this step  and the parameters here!
+### STEP1: QC_1
+QC_1 stands for Quality Control 1, to first remove sequencing adapters and low quality bases! 
 
-We have to change the file `/mypath/MIntO/data/QC1.yaml` with our data. 
-We will take a look about the `# General parameters` and `ILLUMINA` section, please find out more about the other parameters here.
+`QC_1.smk` requires the configuration file `QC_1.yaml` which has to be filled out by the user. You can find this configuration file at `/mypath/MIntO/data/QC1.yaml` and the ones used to run this tutorial here! 
 
-For the **metagenomes**:
+We will take a look into the `# General settings` and `ILLUMINA` sections, please find out more about other parameters included in `QC_1.yaml` here.
 
-    # General parameters
-    PROJECT: sloth # a significant name for you
-    working_dir: /mypath/sloth # where do you want to put MIntO outputs and folders
+`# General settings` for the **metagenomes**:
+
+    ######################
+    # General settings
+    ######################
+    PROJECT: MIntO_tutorial # a significant name for you
+    working_dir: /mypath/tutorial # path where MIntO will generate the outputs and folders
     omics: metaG # we are working with metaG
-    local_dir: /mypath/local # this is useful if for example working on file is faster in a specific location, the analysis will be performed there and then moved to {working_dir}. If you have no idea about what I am talking about, local_dir can be indentical of working_dir :) 
-    minto_dir: /mypath/MIntO # this is where you have installed MIntO
-    raw_reads_dir: /mypath/metagenome # the folder where you collected all the subfolder with the reads
-    [...]
-    ILLUMINA:
-    - metagenome1 # the folder with the reads for metagenome1 
-    - metagenome2 # the folder with the reads for metagenome2 
-    - memtagenome3 # the folder with the reads for metagenom3 (etc) 
+    local_dir: /mypath/local # this is useful if for example working on file is faster in a specific location, the analysis will be performed there and then moved to {working_dir}. If you have no idea about what I am talking about, local_dir can be a temporal directory :) 
+    minto_dir: /mypath/MIntO # path where you have installed MIntO
+    raw_reads_dir: /mypath/metagenome # location of the raw reads for the metagenomes 
+   
+`# General settings` for the **metatranscriptomes**:
 
-   For the **metatranscriptomes**:
-
-    # General parameters
-    PROJECT: sloth # a significant name for you
-    working_dir: /mypath/sloth # where do you want to put MIntO outputs and folders
+    ######################
+    # General settings
+    ######################
+    PROJECT: MIntO_tutorial # a significant name for you
+    working_dir: /mypath/tutorial # path where MIntO will generate the outputs and folders
     omics: metaT # we are working with metaT! 
-    local_dir: /mypath/local # same explanation as before
-    minto_dir: /mypath/MIntO # this is where you have installed MIntO 
-    raw_reads_dir: /mypath/metatranscriptome # the folder where you collected all the subfolder with the reads [...]
-    ILLUMINA: 
-    - metatranscriptome1 # the folder with the reads for metagenome1 - 
-    - metatranscriptome2 # the folder with the reads for metagenome2 
-    - metatranscriptome3 # the folder with the reads for metagenom3 (etc)
+    local_dir: /mypath/local
+    minto_dir: /mypath/MIntO # path where you have installed MIntO 
+    raw_reads_dir: /mypath/metatranscriptome # location of the raw reads for the metatranscriptomes 
 
-The `smk`  for **metagenomics** can be then launched with:
+`ILLUMINA` for **metagenomes** and **metatranscriptomes**:
+    
+    ILLUMINA:
+    - CD136
+    - CD138
+    - CD140
+    - CD142
+    - CD146
+    - CD237
+    - CD238
+    - CD240
+    - CD242
+    - CD244
 
-    snakemake --snakefile /mypath/MIntO/smk/QC_1.smk  --configfile /mypath/MIntO/data/QC_1.yaml --use-singularity --use-conda --conda-prefix /mypath/tmp_conda --cluster "qsub -pe smp {threads} -l h_vmem={resources.mem}G -N {name} -cwd" --latency-wait 60 --jobs 25
+Once the configurations file have been filled out, `QC_1.smk` can be then launched for **metagenomics** with:
+
+    snakemake --snakefile /mypath/MIntO/smk/QC_1.smk --quiet --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A --partition=urgent" --use-conda --restart-times 0 --keep-going --latency-wait 60 --jobs 10 --configfile /mypath/MIntO_tutorial/configuration/QC_1_metaG.yaml --conda-prefix /mypath/MIntO_tutorial/tmp_env 
+
+For **metatranscriptomics**, the `QC_1.smk`can be then launched with the configfile for metatranscriptomics:
+
+    snakemake --snakefile /mypath/MIntO/smk/QC_1.smk --quiet --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A --partition=urgent" --use-conda --restart-times 0 --keep-going --latency-wait 60 --jobs 10 --configfile /mypath/MIntO_tutorial/configuration/QC_1_metaT.yaml --conda-prefix /mypath/MIntO_tutorial/tmp_env
   
   You can have a better look to how to launch MIntO with different cluster here. 
-  In the example we used a cluster with `qsub`, but please take also a look to [snakemake  documentation](https://snakemake.readthedocs.io/en/stable/executing/cluster.html).
+  In the example we used a cluster with `sbatch`, but please take also a look to [snakemake  documentation](https://snakemake.readthedocs.io/en/stable/executing/cluster.html).
 
-For **metatranscriptomics**, we just have to run the code with the configfile for metatranscriptomics :) 
+> You can add -np to the snakemake command line for a dry run
 
-
-### STEP2: Launching  QC2
-This step will perform another quality check by read length and by deleting the host sequences.
-For metaG it will perform also a taxonomic label while for metaT the ribosomal RNA will be depleted.
+### STEP2: Launching  QC_2
+The second part of the quality control is to remove reads that are too short and delete host-derived sequences.
+Additionally, when `omics` is metaG, it will perform a taxonomic profiling. However, when `omics` is metaT, ribosomal RNA sequences will be depleted.
 
 
 When QC1 ends with not error, you will see appearing in `/mypath/sloth/metaG` (or `/mypath/sloth/metaT` ) a new config file, `QC_2.yaml` (to see how it looks like have a look [here](https://github.com/arumugamlab/MIntO/blob/main/configuration/QC_2.yaml)) . 
