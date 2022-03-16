@@ -48,6 +48,7 @@ We benchmarked MIntO using a 64-bit Linux system with 2x AMD EPYC 7742 64-Core p
 
 The subset of 10 metagenomes from the ​​Inflammatory Bowel Disease Multi’omics Database (IBDMDB) correspond to two participants with Crohn’s disease, (`CD1` and `CD2`). 
    The samples for participant `CD1` are: CD136, CD138, CD140, CD142, CD146.
+
     /mypath/metagenome/CD136/CD136.1.fq.gz
     /mypath/metagenome/CD136/CD136.2.fq.gz
     /mypath/metagenome/CD138/CD138.1.fq.gz
@@ -60,6 +61,7 @@ The subset of 10 metagenomes from the ​​Inflammatory Bowel Disease Multi’o
     /mypath/metagenome/CD146/CD146.2.fq.gz
  
    The samples for participant `CD2` are: CD237, CD238, CD240, CD242 and CD244.
+
     /mypath/metagenome/CD237/CD237.1.fq.gz
     /mypath/metagenome/CD237/CD237.2.fq.gz
     /mypath/metagenome/CD238/CD238.1.fq.gz
