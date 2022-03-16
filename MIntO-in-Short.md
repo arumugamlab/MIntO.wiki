@@ -297,7 +297,7 @@ The complete `data_integration.yaml` file for this tutorial is [here]
 You can run `data_integration.smk` like this:
     snakemake --snakefile /mypath/MIntO/smk/data_integration.smk --quiet --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" --use-conda --restart-times 0 --keep-going --latency-wait 60 --jobs 4 --configfile /mypath/tutorial/data_integration.yaml --conda-prefix /mypath/MIntO_tutorial/tmp_env
 
-### STEP/: Visualization and outputs
+### STEP7: Visualization and outputs
 All the relevant outputs for the user will be generated  in the folder `/mypath/tutorial/outputs`:
 
  - assembly-free and assembly-based taxonomic profiles 
