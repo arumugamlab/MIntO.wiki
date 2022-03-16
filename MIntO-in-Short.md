@@ -241,10 +241,10 @@ If you are using a set of reference genomes, the user should provide genomes as 
 For example, the files distribution for two reference genomes downloaded in `mypath/genomes_database`:
 
     genomes_database
-	genome1
-		genome1.fna genome1.faa genome1.gff
-	genome2
-		genome2.fna genome2.faa genome2.gff
+        genome1
+            genome1.fna genome1.faa genome1.gff
+        genome2
+            genome2.fna genome2.faa genome2.gff
 
 The `mapping.yaml` when running the _genome-based assembly-free_ mode will look like this: 
      
