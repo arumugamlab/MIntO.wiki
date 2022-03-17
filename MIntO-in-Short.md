@@ -49,53 +49,53 @@ We benchmarked MIntO using a 64-bit Linux system with 2x AMD EPYC 7742 64-Core p
 The subset of 10 metagenomes from the ​​Inflammatory Bowel Disease Multi’omics Database (IBDMDB) correspond to two participants with Crohn’s disease, (`CD1` and `CD2`). 
    The samples for participant `CD1` are: CD136, CD138, CD140, CD142, CD146.
 
-    /mypath/metagenome/CD136/CD136.1.fq.gz
-    /mypath/metagenome/CD136/CD136.2.fq.gz
-    /mypath/metagenome/CD138/CD138.1.fq.gz
-    /mypath/metagenome/CD138/CD138.2.fq.gz
-    /mypath/metagenome/CD140/CD140.1.fq.gz
-    /mypath/metagenome/CD140/CD140.2.fq.gz
-    /mypath/metagenome/CD142/CD142.1.fq.gz
-    /mypath/metagenome/CD142/CD142.2.fq.gz
-    /mypath/metagenome/CD146/CD146.1.fq.gz
-    /mypath/metagenome/CD146/CD146.2.fq.gz
+    /mypath/tutorial_raw/metaG/CD136/CD136.1.fq.gz
+    /mypath/tutorial_raw/metaG/CD136/CD136.2.fq.gz
+    /mypath/tutorial_raw/metaG/CD138/CD138.1.fq.gz
+    /mypath/tutorial_raw/metaG/CD138/CD138.2.fq.gz
+    /mypath/tutorial_raw/metaG/CD140/CD140.1.fq.gz
+    /mypath/tutorial_raw/metaG/CD140/CD140.2.fq.gz
+    /mypath/tutorial_raw/metaG/CD142/CD142.1.fq.gz
+    /mypath/tutorial_raw/metaG/CD142/CD142.2.fq.gz
+    /mypath/tutorial_raw/metaG/CD146/CD146.1.fq.gz
+    /mypath/tutorial_raw/metaG/CD146/CD146.2.fq.gz
  
    The samples for participant `CD2` are: CD237, CD238, CD240, CD242 and CD244.
 
-    /mypath/metagenome/CD237/CD237.1.fq.gz
-    /mypath/metagenome/CD237/CD237.2.fq.gz
-    /mypath/metagenome/CD238/CD238.1.fq.gz
-    /mypath/metagenome/CD238/CD238.2.fq.gz
-    /mypath/metagenome/CD240/CD240.1.fq.gz
-    /mypath/metagenome/CD240/CD240.2.fq.gz
-    /mypath/metagenome/CD242/CD242.1.fq.gz
-    /mypath/metagenome/CD242/CD242.2.fq.gz
-    /mypath/metagenome/CD244/CD244.1.fq.gz
-    /mypath/metagenome/CD244/CD244.2.fq.gz
+    /mypath/tutorial_raw/metaG/CD237/CD237.1.fq.gz
+    /mypath/tutorial_raw/metaG/CD237/CD237.2.fq.gz
+    /mypath/tutorial_raw/metaG/CD238/CD238.1.fq.gz
+    /mypath/tutorial_raw/metaG/CD238/CD238.2.fq.gz
+    /mypath/tutorial_raw/metaG/CD240/CD240.1.fq.gz
+    /mypath/tutorial_raw/metaG/CD240/CD240.2.fq.gz
+    /mypath/tutorial_raw/metaG/CD242/CD242.1.fq.gz
+    /mypath/tutorial_raw/metaG/CD242/CD242.2.fq.gz
+    /mypath/tutorial_raw/metaG/CD244/CD244.1.fq.gz
+    /mypath/tutorial_raw/metaG/CD244/CD244.2.fq.gz
    
    And their respective metatranscriptomes for both participants:
 
-    /mypath/metatranscriptome/CD136/CD136.1.fq.gz
-    /mypath/metatranscriptome/CD136/CD136.2.fq.gz
-    /mypath/metatranscriptome/CD138/CD138.1.fq.gz
-    /mypath/metatranscriptome/CD138/CD138.2.fq.gz
-    /mypath/metatranscriptome/CD140/CD140.1.fq.gz
-    /mypath/metatranscriptome/CD140/CD140.2.fq.gz
-    /mypath/metatranscriptome/CD142/CD142.1.fq.gz
-    /mypath/metatranscriptome/CD142/CD142.2.fq.gz
-    /mypath/metatranscriptome/CD146/CD146.1.fq.gz
-    /mypath/metatranscriptome/CD146/CD146.2.fq.gz
-
-    /mypath/metatranscriptome/CD237/CD237.1.fq.gz
-    /mypath/metatranscriptome/CD237/CD237.2.fq.gz
-    /mypath/metatranscriptome/CD238/CD238.1.fq.gz
-    /mypath/metatranscriptome/CD238/CD238.2.fq.gz
-    /mypath/metatranscriptome/CD240/CD240.1.fq.gz
-    /mypath/metatranscriptome/CD240/CD240.2.fq.gz
-    /mypath/metatranscriptome/CD242/CD242.1.fq.gz
-    /mypath/metatranscriptome/CD242/CD242.2.fq.gz
-    /mypath/metatranscriptome/CD244/CD244.1.fq.gz
-    /mypath/metatranscriptome/CD244/CD244.2.fq.gz
+    /mypath/tutorial_raw/metaT/CD136/CD136.1.fq.gz
+    /mypath/tutorial_raw/metaT/CD136/CD136.2.fq.gz
+    /mypath/tutorial_raw/metaT/CD138/CD138.1.fq.gz
+    /mypath/tutorial_raw/metaT/CD138/CD138.2.fq.gz
+    /mypath/tutorial_raw/metaT/CD140/CD140.1.fq.gz
+    /mypath/tutorial_raw/metaT/CD140/CD140.2.fq.gz
+    /mypath/tutorial_raw/metaT/CD142/CD142.1.fq.gz
+    /mypath/tutorial_raw/metaT/CD142/CD142.2.fq.gz
+    /mypath/tutorial_raw/metaT/CD146/CD146.1.fq.gz
+    /mypath/tutorial_raw/metaT/CD146/CD146.2.fq.gz
+ 
+    /mypath/tutorial_raw/metaT/CD237/CD237.1.fq.gz
+    /mypath/tutorial_raw/metaT/CD237/CD237.2.fq.gz
+    /mypath/tutorial_raw/metaT/CD238/CD238.1.fq.gz
+    /mypath/tutorial_raw/metaT/CD238/CD238.2.fq.gz
+    /mypath/tutorial_raw/metaT/CD240/CD240.1.fq.gz
+    /mypath/tutorial_raw/metaT/CD240/CD240.2.fq.gz
+    /mypath/tutorial_raw/metaT/CD242/CD242.1.fq.gz
+    /mypath/tutorial_raw/metaT/CD242/CD242.2.fq.gz
+    /mypath/tutorial_raw/metaT/CD244/CD244.1.fq.gz
+    /mypath/tutorial_raw/metaT/CD244/CD244.2.fq.gz
    
    **To Remember:**
 
