@@ -1,17 +1,17 @@
 ## Understanding MIntO workflow
 MIntO (Microbiome Integrated Meta-Omics) is a highly versatile pipeline that uses `conda` environments, `singularity` containers and `snakemake` to run a combination of custom scripts and external softwares for the seven steps of the analysis: 
 
-1. Quality control and pre-processing (QC_1.smk and QC_2.smk) 
-2. Assembly-free taxonomy profiling (QC_2.smk)
-3. Recovery of MAGs and taxonomic annotation (assembly.smk, binning_preparation.smk and mags_generation.smk) 
-only run in _genome-based assembly-dependent_ mode
-4. Gene prediction and functional annotation (gene_annotation.smk)
-only run in _genome-based_ modes
-5. Alignment and normalization (gene_abundance.smk)
-a. _genome-based_ mode: recovered MAG or publicly available genomes
-b. _gene-based_ mode: gene catalog
-6. Integration: Gene and functional profiling (integration.smk)
-_Assembly-dependent_ or _assembly-free_ modes
+1. Quality control and pre-processing (`QC_1.smk` and `QC_2.smk`) 
+2. Assembly-free taxonomy profiling (`QC_2.smk`)
+3. Recovery of MAGs and taxonomic annotation (`assembly.smk`, `binning_preparation.smk` and `mags_generation.smk`) 
+      only run in _genome-based assembly-dependent_ mode
+4. Gene prediction and functional annotation (`gene_annotation.smk`)
+      only run in _genome-based_ modes
+5. Alignment and normalization (`gene_abundance.smk`)
+      a. _genome-based_ mode: recovered MAG or publicly available genomes
+      b. _gene-based_ mode: gene catalog
+6. Integration: Gene and functional profiling (`integration.smk`)
+      _Assembly-dependent_ or _assembly-free_ modes
 7. Visualization and reporting
 
 You can see MIntO as a pipeline that is built along the way: 
@@ -37,14 +37,14 @@ You are all set up and MIntO has been installed in your computer at `/mypath/MIn
 
 We benchmarked MIntO using a 64-bit Linux system with 2x AMD EPYC 7742 64-Core processors and 2 TB of memory. When restricting snakemake to use XX of memory and 96 CPUs, the running time was as follows (5 hours in total):
 
-- QC_1.smk - 2 minutes
+- QC_1.smk - 4 minutes
 - QC_2.smk - 20 minutes
 - assembly.smk - 30 minutes
 - binning_preparation.smk - 7 minutes
 - mags_generation.smk - 180 minutes
 - gene_annotation.smk - 15 minutes
 - gene_abundance.smk - 7 minutes
-- integration.smk - 4 minutes
+- integration.smk - 5 minutes
 
 The subset of 10 metagenomes from the ​​Inflammatory Bowel Disease Multi’omics Database (IBDMDB) correspond to two participants with Crohn’s disease, (`CD1` and `CD2`). 
    The samples for participant `CD1` are: CD136, CD138, CD140, CD142, CD146.
