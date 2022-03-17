@@ -31,7 +31,7 @@ Having separate `yaml` files and `snakemake` scripts for running the pipeline is
 
 ## Example 
 
-You are all set up and MIntO has been installed in your computer at `/mypath/MIntO` (you have already read installation&dependencies ;) ). 
+You are all set up and MIntO has been installed in your computer at `/mypath/MIntO` (you have already read [installation&dependencies](https://github.com/arumugamlab/MIntO/blob/wiki/Installation&Dependencies)). 
 
 > For this tutorial, we are going to use a subset of 10 gut microbiome samples, matching Illumina metagenomic and metatranscriptomic data, to illustrate the use of MIntO. 
 
