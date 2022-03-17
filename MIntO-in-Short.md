@@ -119,11 +119,11 @@ We will take a look into the `# General settings` and `ILLUMINA` sections, pleas
     # General settings
     ######################
     PROJECT: MIntO_tutorial # a significant name for you
-    working_dir: /mypath/tutorial # path where MIntO will generate the outputs and folders
+    working_dir: /mypath/MIntO_tutorial_output # path where MIntO will generate the outputs and folders
     omics: metaG # we are working with metaG
-    local_dir: /mypath/local # this is useful if for example working on file is faster in a specific location, the analysis will be performed there and then moved to {working_dir}. If you have no idea about what I am talking about, local_dir can be a temporal directory :) 
+    local_dir: /mypath/tmp/MIntO_tutorial_metaG # this is useful if for example working on file is faster in a specific location, the analysis will be performed there and then moved to {working_dir}. If you have no idea about what I am talking about, local_dir can be a temporal directory :) 
     minto_dir: /mypath/MIntO # path where you have installed MIntO
-    raw_reads_dir: /mypath/metagenome # location of the raw reads for the metagenomes 
+    raw_reads_dir: /mypath/tutorial_raw/metaG # location of the raw reads for the metagenomes 
    
 `# General settings` for the **metatranscriptomes**:
 
@@ -131,11 +131,11 @@ We will take a look into the `# General settings` and `ILLUMINA` sections, pleas
     # General settings
     ######################
     PROJECT: MIntO_tutorial # a significant name for you
-    working_dir: /mypath/tutorial # path where MIntO will generate the outputs and folders
+    working_dir: /mypath/MIntO_tutorial_output # path where MIntO will generate the outputs and folders
     omics: metaT # we are working with metaT! 
-    local_dir: /mypath/local
+    local_dir: /mypath/tmp/MIntO_tutorial_metaT
     minto_dir: /mypath/MIntO # path where you have installed MIntO 
-    raw_reads_dir: /mypath/metatranscriptome # location of the raw reads for the metatranscriptomes 
+    raw_reads_dir: /mypath/tutorial_raw/metaT # location of the raw reads for the metatranscriptomes 
 
 `ILLUMINA` for **metagenomes** and **metatranscriptomes**:
     
