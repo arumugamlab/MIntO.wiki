@@ -109,7 +109,7 @@ You want to run MIntO with MAGs coming from these metagenomes. Let's go!
 ### STEP1: QC_1
 QC_1 stands for Quality Control 1, to first remove sequencing adapters and low quality bases! 
 
-`QC_1.smk` requires the configuration file `QC_1.yaml` which has to be filled out by the user. You can find this configuration file at `/mypath/MIntO/data/QC1.yaml` and the one used to run this tutorial [here](https://github.com/arumugamlab/MIntO/blob/main/tutorial/tutorial_config/metaG/QC_1.yaml)! 
+`QC_1.smk` requires the configuration file `QC_1.yaml` which has to be filled out by the user. You can find this configuration file at `/mypath/MIntO/data/QC1.yaml` and the one used to run this tutorial [here](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaG/QC_1.yaml)! 
 
 We will take a look into the `# General settings` and `ILLUMINA` sections, please find out more about other parameters included in `QC_1.yaml` here.
 
@@ -151,11 +151,11 @@ We will take a look into the `# General settings` and `ILLUMINA` sections, pleas
     - CD242
     - CD244
 
-Once the [configuration file](https://github.com/arumugamlab/MIntO/blob/main/tutorial/tutorial_config/metaG/QC_1.yaml) have been filled out, `QC_1.smk` can be then launched for **metagenomics** with:
+Once the [configuration file](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaG/QC_1.yaml) have been filled out, `QC_1.smk` can be then launched for **metagenomics** with:
 
     snakemake --snakefile /mypath/MIntO/smk/QC_1.smk --quiet --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" --use-conda --restart-times 0 --keep-going --latency-wait 60 --jobs 4 --configfile /mypath/MIntO_tutorial/configuration/QC_1_metaG.yaml --conda-prefix /mypath/MIntO_tutorial/tmp_env 
 
-For **metatranscriptomics**, the `QC_1.smk` can be then launched with the configuration file for [metatranscriptomics](https://github.com/arumugamlab/MIntO/blob/main/tutorial/tutorial_config/metaT/QC_1.yaml):
+For **metatranscriptomics**, the `QC_1.smk` can be then launched with the configuration file for [metatranscriptomics](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaT/QC_1.yaml):
 
     snakemake --snakefile /mypath/MIntO/smk/QC_1.smk --quiet --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" --use-conda --restart-times 0 --keep-going --latency-wait 60 --jobs 4 --configfile /mypath/MIntO_tutorial/configuration/QC_1_metaT.yaml --conda-prefix /mypath/MIntO_tutorial/tmp_env
   
@@ -171,13 +171,13 @@ The second part of the quality control is to remove reads that are too short and
 Additionally, when `omics` is metaG, it will perform a taxonomic profiling. However, when `omics` is metaT, ribosomal RNA sequences will be depleted.
 
 The user has to finish to fill put the `QC_2.yaml` file with the threads and parameters required to run `Trimmomatic` , `BWA` and specify the path to the host genome FASTA file.
-When `omics` is metaG, the user has to select the software to generate the taxonomic profiling (`MetaPhlan` or `mOTUs2`). In this tutorial we selected `mOTUs2` and the complete `QC_2.yaml` file is [here](https://github.com/arumugamlab/MIntO/blob/main/tutorial/tutorial_config/metaG/QC_2.yaml).
+When `omics` is metaG, the user has to select the software to generate the taxonomic profiling (`MetaPhlan` or `mOTUs2`). In this tutorial we selected `mOTUs2` and the complete `QC_2.yaml` file is [here](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaG/QC_2.yaml).
 
 Once the configurations file have been filled out, `QC_2.smk` can be then launched for **metagenomics** with: 
 
     snakemake --snakefile /mypath/MIntO/smk/QC_2.smk --quiet --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" --use-conda --restart-times 0 --keep-going --latency-wait 60 --jobs 4 --configfile /mypath/tutorial/metaG/QC_2.yaml --conda-prefix /mypath/MIntO_tutorial/tmp_env 
    
-When `omics` is [metaT](https://github.com/arumugamlab/MIntO/blob/main/tutorial/tutorial_config/metaT/QC_2.yaml), the user has to specify the path to the ribosomal RNA database. If the ribosomal RNA database has been downloaded using `dependencies.smk` **(add link)**, the database will be located at `/mypath/MIntO/data/rRNA_databases` and its index at `/mypath/MIntO/data/rRNA_databases/idx`
+When `omics` is [metaT](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaT/QC_2.yaml), the user has to specify the path to the ribosomal RNA database. If the ribosomal RNA database has been downloaded using `dependencies.smk` **(add link)**, the database will be located at `/mypath/MIntO/data/rRNA_databases` and its index at `/mypath/MIntO/data/rRNA_databases/idx`
  
    **Note:**
 Here the `QC_2.yaml` is in the `working_dir/omics`
@@ -200,7 +200,7 @@ In `assmebly.yaml` there are different fields to set up, (have a look [here](htt
  
  Also, **BWA** and **SAMTOOLS** parameters to map back the reads on the assemblies (performed by `binning_preparation.smk`)
 
-The complete `assmebly.yaml` file for this tutorial is [here](https://github.com/arumugamlab/MIntO/blob/main/tutorial/tutorial_config/metaG/assmebly.yaml)
+The complete `assmebly.yaml` file for this tutorial is [here](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaG/assmebly.yaml)
 
 You can launch `assembly.smk` using:
 
@@ -224,7 +224,7 @@ In the config file [`mags_generation.yaml`](https://github.com/arumugamlab/MIntO
 > The following steps require `Prokka` output 
 > In the configuration file `mags_generation.yaml` the parameter `RUN_PROKKA` should be set to `yes`
 
-The complete `mags_generation.yaml` file for this tutorial is [here](https://github.com/arumugamlab/MIntO/blob/main/tutorial/tutorial_config/metaG/mags_generation.yaml), where `Prokka` and `PhyloPhlAn` are run.
+The complete `mags_generation.yaml` file for this tutorial is [here](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaG/mags_generation.yaml), where `Prokka` and `PhyloPhlAn` are run.
 
     snakemake --snakefile /mypath/MIntO/smk/mags_generation.smk --quiet --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" --use-conda --restart-times 0 --keep-going --latency-wait 60 --jobs 4 --configfile /mypath/tutorial/metaG/mags_generation.yaml --conda-prefix /mypath/MIntO_tutorial/tmp_env
 
@@ -259,7 +259,7 @@ In this tutorial, we are running _genome-based assembly-dependent_ mode, using t
     PATH_reference: 
     NAME_reference:
 
-In addition, the user can choose which databases use for the annotation: `eggNOG`, `KEGG` and/or `dbCAN`. The complete `mapping.yaml` file for this tutorial is [here](https://github.com/arumugamlab/MIntO/blob/main/tutorial/tutorial_config/metaG/mapping.yaml), where `dbCAN` and `eggNOG` annotations are run.
+In addition, the user can choose which databases use for the annotation: `eggNOG`, `KEGG` and/or `dbCAN`. The complete `mapping.yaml` file for this tutorial is [here](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaG/mapping.yaml), where `dbCAN` and `eggNOG` annotations are run.
 
 `gene_annotation.smk` can be launched as:
 
@@ -275,7 +275,7 @@ When running `gene_annotation.smk`, a new directory will be generated called `/m
     snakemake --snakefile /mypath/MIntO/smk/gene_abundance.smk --quiet --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" --use-conda --restart-times 0 --keep-going --latency-wait 60 --jobs 4 --configfile /mypath/tutorial/metaG/mapping.yaml --conda-prefix /mypath/MIntO_tutorial/tmp_env
 
    **Note:**
-To launch `gene_abundance.smk` for [metatranscriptomics](https://github.com/arumugamlab/MIntO/blob/main/tutorial/tutorial_config/metaT/mapping.yaml), just change `--configfile /mypath/tutorial/metaT/mapping.yaml`.
+To launch `gene_abundance.smk` for [metatranscriptomics](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaT/mapping.yaml), just change `--configfile /mypath/tutorial/metaT/mapping.yaml`.
 
 When running the _gene-catalog based assembly-free_ mode will look like this (i.e. using IGC): 
      
@@ -291,7 +291,7 @@ Finally, we arrived to the last part of MIntO... the most important! Where the d
 
 The `data_integration.yaml` is generated at `/mypath/tutorial/`. You can see how it looks like [here](https://github.com/arumugamlab/MIntO/blob/main/configuration/data_integration.yaml).
 
-The complete `data_integration.yaml` file for this tutorial is [here](https://github.com/arumugamlab/MIntO/blob/main/tutorial/tutorial_config/data_integration.yaml)
+The complete `data_integration.yaml` file for this tutorial is [here](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/data_integration.yaml)
 
 You can run `data_integration.smk` like this:
     snakemake --snakefile /mypath/MIntO/smk/data_integration.smk --quiet --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" --use-conda --restart-times 0 --keep-going --latency-wait 60 --jobs 4 --configfile /mypath/tutorial/data_integration.yaml --conda-prefix /mypath/MIntO_tutorial/tmp_env
@@ -299,14 +299,14 @@ You can run `data_integration.smk` like this:
 ### STEP7: Visualization and outputs
 All the relevant outputs for the user will be generated  in the folder `/mypath/tutorial/outputs`:
 
- - [assembly-free](https://github.com/arumugamlab/MIntO/blob/main/tutorial/tutorial_plots/motus_rel.Top15genera.png) and assembly-based taxonomic profiles 
- - gene profiles, including the gene IDs (generated by Prokka when selecting assembly-dependent mode or sequence IDs when choosing assembly-free mode) and normalised gene abundance, transcript or [expression](https://github.com/arumugamlab/MIntO/blob/main/tutorial/tutorial_plots/GE.PCoA-bray.png)
- - function profiles per database, including the function IDs, function description and function abundance, transcript or [expression](https://github.com/arumugamlab/MIntO/blob/main/tutorial/tutorial_plots/FE.dbCAN.enzclass.PCoA-bray.png) normalized counts. For an easier downstream analysis of these data, phyloseq objects are generated for the taxonomic, gene and function profiles.
+ - [assembly-free](https://github.com/arumugamlab/MIntO/blob/main/tutorial/visualization/motus_rel.Top15genera.png) and assembly-based taxonomic profiles 
+ - gene profiles, including the gene IDs (generated by Prokka when selecting assembly-dependent mode or sequence IDs when choosing assembly-free mode) and normalised gene abundance, transcript or [expression](https://github.com/arumugamlab/MIntO/blob/main/tutorial/visualization/GE.PCoA-bray.png)
+ - function profiles per database, including the function IDs, function description and function abundance, transcript or [expression](https://github.com/arumugamlab/MIntO/blob/main/tutorial/visualization/FE.dbCAN.enzclass.PCoA-bray.png) normalized counts. For an easier downstream analysis of these data, phyloseq objects are generated for the taxonomic, gene and function profiles.
 
 Inside the folder there are also plots useful to have a preliminary idea of the community analysed and to help the user for downstream analysis:
 
-- [Relative abundance of the top 15 genera from the assembly-free taxonomic profile](https://github.com/arumugamlab/MIntO/blob/main/tutorial/tutorial_plots/motus_rel.Top15genera.png) 
+- [Relative abundance of the top 15 genera from the assembly-free taxonomic profile](https://github.com/arumugamlab/MIntO/blob/main/tutorial/visualization/motus_rel.Top15genera.png) 
 - PCoA plots using the taxonomy
-- [PCoA using gene profiles](https://github.com/arumugamlab/MIntO/blob/main/tutorial/tutorial_plots/GE.PCoA-bray.png) 
-- [PCoA using function profiles](https://github.com/arumugamlab/MIntO/blob/main/tutorial/tutorial_plots/FE.dbCAN.enzclass.PCoA-bray.png) from the different databases  
+- [PCoA using gene profiles](https://github.com/arumugamlab/MIntO/blob/main/tutorial/visualization/GE.PCoA-bray.png) 
+- [PCoA using function profiles](https://github.com/arumugamlab/MIntO/blob/main/tutorial/visualization/FE.dbCAN.enzclass.PCoA-bray.png) from the different databases  
 - Summary of genes and features per function database that are expressed in the data.
