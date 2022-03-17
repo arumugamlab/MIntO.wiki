@@ -35,7 +35,7 @@ In this case, the user has only to specify the number of threads and GB per thre
 
 The snakemake file can be launched like this
 
-    snakemake --snakefile MIntO/smk/dependencies.smk --quiet --cluster "qsub -pe smp {threads} -l h_vmem={resources.mem}G -N {name} -cwd" --latency-wait 30 --jobs <int> --configfile <PathToConfigFile>dependencies.yaml --use-conda --conda-prefix tmp
+    snakemake --snakefile MIntO/smk/dependencies.smk --cluster "qsub -pe smp {threads} -l h_vmem={resources.mem}G -N {name} -cwd" --latency-wait 30 --jobs <int> --configfile <PathToConfigFile>dependencies.yaml --use-conda --conda-prefix tmp
 
 
 ## Manual download 
