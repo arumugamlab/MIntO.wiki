@@ -31,6 +31,6 @@ Having separate `yaml` files and `snakemake` scripts for running the pipeline is
 
 The modular design of MIntO enables the user to run the pipeline using 3 available modes based on the input data and the experiment design:
 
-**_Genome-based assembly-dependent_** mode recovers MAGs from metagenomic samples. The required inputs are metagenomic and/or metatranscriptomic raw reads and `snakemake` configuration file for `QC_1.smk`
-**_Genome-based assembly-free_** mode uses publicly available genomes provided by the user. In addition to **_genome-based assembly-dependent_** mode requirements, the user should provide as input the genomes as fasta files, genome features as GFF files, and amino acid sequences of protein-coding genes as fasta files.
-**_Gene-catalog-based assembly-free_** mode requires a gene catalog provided by the user. In addition to **_genome-based assembly-dependent_** mode requirements, the user should provide as input a multi FASTA file with the nucleotide sequences of the genes.
+- **_Genome-based assembly-dependent_** mode recovers MAGs from metagenomic samples. The required inputs are metagenomic and/or metatranscriptomic raw reads and `snakemake` configuration file for `QC_1.smk`
+- **_Genome-based assembly-free_** mode uses publicly available genomes provided by the user. In addition to **_genome-based assembly-dependent_** mode requirements, the user should provide as input the genomes as fasta files, genome features as GFF files, and amino acid sequences of protein-coding genes as fasta files.
+- **_Gene-catalog-based assembly-free_** mode requires a gene catalog provided by the user. In addition to **_genome-based assembly-dependent_** mode requirements, the user should provide as input a multi FASTA file with the nucleotide sequences of the genes.
