@@ -1,10 +1,10 @@
 ## Example 
 
-MIntO has been installed and the pipeline dependencies have been downloaded at `/mypath/MIntO` (take a look at [installation&dependencies](https://github.com/arumugamlab/MIntO/wiki/Installation&Dependencies)). 
+For this tutorial, we are going to use a subset of 10 gut microbiome samples, matching Illumina metagenomic (**metaG**) and metatranscriptomic (**metaG**) data, to illustrate the use of MIntO. 
 
-> For this tutorial, we are going to use a subset of 10 gut microbiome samples, matching Illumina metagenomic and metatranscriptomic data, to illustrate the use of MIntO. 
+> MIntO has been installed and the pipeline dependencies have been downloaded at `/mypath/MIntO` (take a look at [installation&dependencies](https://github.com/arumugamlab/MIntO/wiki/Installation&Dependencies)). 
 
-We benchmarked MIntO using a 64-bit Linux system with 2x AMD EPYC 7742 64-Core processors and 2 TB of memory. When restricting snakemake to use XX of memory and 96 CPUs, the running time was as follows (5 hours in total):
+We benchmarked MIntO using a 64-bit Linux server with 2x AMD EPYC 7742 64-Core processors and 2 TB of memory. When restricting snakemake to use 700GB of memory and 96 CPUs, the running time was as follows (5 hours in total):
 
 - QC_1.smk - 4 minutes
 - QC_2.smk - 20 minutes
@@ -161,7 +161,7 @@ This step assembles the reads into contigs and prepares them for the next step, 
 
 > The `assmebly.yaml` file **is used by two different snakemake scripts** (`assembly.smk` and `binning_preparation.smk`). 
 
-In `assmebly.yaml` there are different fields to set up, (have a look [here](https://github.com/arumugamlab/MIntO/blob/main/configuration/assemblies.yaml)), including:
+In `assmebly.yaml` there are different fields to set up, (have a look [here](https://github.com/arumugamlab/MIntO/blob/main/configuration/assembly.yaml)), including:
 
  - **MetaSPADEs** for individual assembly of short-reads or hybrid reads
  - **MEGAHIT** for the co-assembly
