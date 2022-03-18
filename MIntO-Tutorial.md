@@ -82,7 +82,7 @@ QC_1 stands for Quality Control 1, to first remove sequencing adapters and low q
 
 `QC_1.smk` requires the configuration file `QC_1.yaml` which has to be filled out by the user. You can find this configuration file at `/mypath/MIntO/configuration/QC1.yaml` and the one used to run this tutorial [here](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaG/QC_1.yaml)! 
 
-We will take a look into the `# General settings` and `ILLUMINA` sections, please find out more about other parameters included in `QC_1.yaml` [here](https://github.com/arumugamlab/MIntO/wiki/Old-README-file#parameters-used-in-qc_1smk-should-be-included-in-qc_1yaml).
+We will take a look into the `# General settings` and `# ILLUMINA` sections, please find out more about other parameters included in `QC_1.yaml` [here](https://github.com/arumugamlab/MIntO/wiki/Old-README-file#parameters-used-in-qc_1smk-should-be-included-in-qc_1yaml).
 
 `# General settings` for the **metagenomes**:
 
@@ -110,7 +110,9 @@ We will take a look into the `# General settings` and `ILLUMINA` sections, pleas
     METADATA: /mypath/metadata/tutorial_metadata.txt 
     raw_reads_dir: /mypath/tutorial_raw/metaT   # location of the raw reads for the metatranscriptomes 
 
-`ILLUMINA` for **metagenomes** and **metatranscriptomes**:
+> REMEMBER! To change `/mypath/` with your path!
+
+`#ILLUMINA` for **metagenomes** and **metatranscriptomes**:
     
     ILLUMINA:
     - CD136
