@@ -15,15 +15,17 @@ MIntO (Microbiome Integrated Meta-Omics) is a highly versatile pipeline that use
 
 **5.** Alignment and normalization (`gene_abundance.smk`)
 
-   **a.** _genome-based_ mode: read alignment to recovered MAG or publicly available genomes
+> **a.** _genome-based_ mode: read alignment to recovered MAG or publicly available genomes
 
-   **b.** _gene-based_ mode: read alignment to gene catalog
+> **b.** _gene-based_ mode: read alignment to gene catalog
 
 **6.** Integration: Gene and functional profiling (`data_integration.smk`)
 
-* _Assembly-dependent_ or _assembly-free_ modes
+> _Assembly-dependent_ or _assembly-free_ modes
 
 **7.** Visualization and reporting
+
+
 
 You can see MIntO as a pipeline that is built along the way: 
 > only when a step is finished without errors, the user can fill out the required configuration file to launch the next step.
