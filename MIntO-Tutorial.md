@@ -77,7 +77,7 @@ The subset of 10 metagenomes from the ​​Inflammatory Bowel Disease Multi’o
 Here, we are going to retrieve the MAGs from these metagenomes (_genome-based assembly-dependent_ mode). Let's go! 
 
 
-### STEP1: QC_1
+### STEP1: Quality Control - Part 1
 QC_1 stands for Quality Control 1, to first remove sequencing adapters and low quality bases! 
 
 `QC_1.smk` requires the configuration file `QC_1.yaml` which has to be filled out by the user. You can find this configuration file at `/mypath/MIntO/configuration/QC1.yaml` and the one used to run this tutorial [here](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaG/QC_1.yaml)! 
@@ -140,7 +140,7 @@ For **metaT**, the `QC_1.smk` can be launched with the configuration file pointi
 
 After `QC_1.smk` finishes to run, MIntO generates the directory `/mypath/IBD_tutorial_output/metaG` (or `/mypath/IBD_tutorial_output/metaT`) and `QC_2.yaml` configuration file (partially filled out) to run the next step for each `omics`. [Here](https://github.com/arumugamlab/MIntO/blob/main/configuration/QC_2.yaml) you can see how it looks like. 
 
-### STEP2: Launching  QC_2
+### STEP2: Quality Control - Part 2
 The second part of the quality control is to remove reads that are too short and delete host-derived sequences.
 > The samples from this tutorial come from human fecal metagenomes already filtered by host-derived sequences. Thus, there is no need to index  the entire human genome (build hg38) and map the reads to it. For a fast test on how this step works, we will map the reads to a subset of the human genome (/mypath/MIntO/tutorial/build_hg18_subset.fna)
 
