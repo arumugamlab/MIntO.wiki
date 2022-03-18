@@ -84,35 +84,35 @@ QC_1 stands for Quality Control 1, to first remove sequencing adapters and low q
 
 We will take a look into the `# General settings` and `# ILLUMINA` sections, please find out more about other parameters included in `QC_1.yaml` [here](https://github.com/arumugamlab/MIntO/wiki/Old-README-file#parameters-used-in-qc_1smk-should-be-included-in-qc_1yaml).
 
-`# General settings` for the **metagenomes**:
+`# General settings` for **metaG**:
 
     ######################
     # General settings
     ######################
-    PROJECT: MIntO_tutorial   # a significant name for you
-    working_dir: /mypath/MIntO_tutorial_output   # path where MIntO will generate the outputs and folders
+    PROJECT: IBD_tutorial   # a significant name for you
+    working_dir: /mypath/IBD_tutorial_output   # path where MIntO will generate the outputs and folders
     omics: metaG # we are working with metaG
-    local_dir: /mypath/tmp/MIntO_tutorial_metaG   # Local directory on the server (were writing files is faster). The analysis will be performed there and then moved to {working_dir}. If you have no idea about what I am talking about, local_dir can be a temporal directory :) 
+    local_dir: /mypath/tmp/IBD_tutorial_metaG   # Local directory on the server (were writing files is faster). The analysis will be performed there and then moved to {working_dir}. If you have no idea about what I am talking about, local_dir can be a temporal directory :) 
     minto_dir: /mypath/MIntO # path where you have installed MIntO
     METADATA: /mypath/metadata/tutorial_metadata.txt
-    raw_reads_dir: /mypath/tutorial_raw/metaG   # location of the raw reads for the metagenomes 
-   
-`# General settings` for the **metatranscriptomes**:
+    raw_reads_dir: /mypath/IBD_tutorial_raw/metaG   # location of the raw reads for the metagenomes 
+
+`# General settings` for the **metaT**:
 
     ######################
     # General settings
     ######################
-    PROJECT: MIntO_tutorial
-    working_dir: /mypath/MIntO_tutorial_output   # Same path than the one for metaG
+    PROJECT: IBD_tutorial
+    working_dir: /mypath/IBD_tutorial_output   # Same path than the one for metaG
     omics: metaT # we are working with metaT! 
-    local_dir: /mypath/tmp/MIntO_tutorial_metaT   # This local directory is different than the one for metaG
+    local_dir: /mypath/tmp/IBD_tutorial_metaT   # This local directory is different than the one for metaG
     minto_dir: /mypath/MIntO # path where you have installed MIntO
     METADATA: /mypath/metadata/tutorial_metadata.txt 
-    raw_reads_dir: /mypath/tutorial_raw/metaT   # location of the raw reads for the metatranscriptomes 
+    raw_reads_dir: /mypath/IBD_tutorial_raw/metaT   # location of the raw reads for the metatranscriptomes 
 
 > REMEMBER! To change `/mypath/` with your path!
 
-`#ILLUMINA` for **metagenomes** and **metatranscriptomes**:
+`#ILLUMINA` for **metaG** and **metaT**:
     
     ILLUMINA:
     - CD136
@@ -128,48 +128,50 @@ We will take a look into the `# General settings` and `# ILLUMINA` sections, ple
 
 Once the [configuration file](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaG/QC_1.yaml) have been filled out, `QC_1.smk` can be launched for **metaG** with:
 
-    snakemake --snakefile /mypath/MIntO/smk/QC_1.smk --quiet --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" --use-conda --restart-times 0 --keep-going --latency-wait 60 --jobs 4 --configfile /mypath/MIntO_tutorial/configuration/QC_1_metaG.yaml --conda-prefix /mypath/MIntO_tutorial/tmp_env 
+    snakemake --snakefile /mypath/MIntO/smk/QC_1.smk --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" --use-conda --restart-times 0 --keep-going --latency-wait 60 --jobs 4 --configfile /mypath/MIntO/tutorial/configuration/metaG/QC_1.yaml --conda-prefix /mypath/MIntO/tmp_env 
 
-For **metaT**, the `QC_1.smk` can be launched with the configuration file for [metatranscriptomes](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaT/QC_1.yaml):
+For **metaT**, the `QC_1.smk` can be launched with the configuration file pointing to [metaT](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaT/QC_1.yaml):
 
-    snakemake --snakefile /mypath/MIntO/smk/QC_1.smk --quiet --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" --use-conda --restart-times 0 --keep-going --latency-wait 60 --jobs 4 --configfile /mypath/MIntO_tutorial/configuration/QC_1_metaT.yaml --conda-prefix /mypath/MIntO_tutorial/tmp_env
+    snakemake --snakefile /mypath/MIntO/smk/QC_1.smk --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" --use-conda --restart-times 0 --keep-going --latency-wait 60 --jobs 4 --configfile /mypath/MIntO/tutorial/configuration/metaT/QC_1.yaml --conda-prefix /mypath/MIntO/tmp_env
   
-  You can have a better look to how to launch MIntO with different cluster here. 
-  In the example we used a cluster with `sbatch`, but please take also a look to [snakemake  documentation](https://snakemake.readthedocs.io/en/stable/executing/cluster.html).
+  In the example, we used slurm (`sbatch`) to launch MIntO from the cluster. You can have a better look on how to launch MIntO with different clusters in the [snakemake  documentation](https://snakemake.readthedocs.io/en/stable/executing/cluster.html).
 
-> You can add -np to the snakemake command line for a dry run
+> You can add `-np` to the snakemake command line for a **dry run**
 
-After `QC_1.smk` finishes to run, MIntO generates `/mypath/tutorial/metaG` (or `/mypath/tutorial/metaT`) and `QC_2.yaml` config file (partially filled out) to run the next step for each `omics`. Here you can see how it looks like [here](https://github.com/arumugamlab/MIntO/blob/main/configuration/QC_2.yaml)). 
+After `QC_1.smk` finishes to run, MIntO generates the directory `/mypath/IBD_tutorial_output/metaG` (or `/mypath/IBD_tutorial_output/metaT`) and `QC_2.yaml` configuration file (partially filled out) to run the next step for each `omics`. [Here](https://github.com/arumugamlab/MIntO/blob/main/configuration/QC_2.yaml) you can see how it looks like. 
 
 ### STEP2: Launching  QC_2
 The second part of the quality control is to remove reads that are too short and delete host-derived sequences.
+> The samples from this tutorial come from human fecal metagenomes already filtered by host-derived sequences. Thus, there is no need to index  the entire human genome (build hg38) and map the reads to it. For a fast test on how this step works, we will map the reads to a subset of the human genome (/mypath/MIntO/tutorial/build_hg18_subset.fna)
+
 Additionally, when `omics` is metaG, it will perform a taxonomic profiling. However, when `omics` is metaT, ribosomal RNA sequences will be depleted.
 
-The user has to finish to fill put the `QC_2.yaml` file with the threads and parameters required to run `Trimmomatic` , `BWA` and specify the path to the host genome FASTA file.
-When `omics` is metaG, the user has to select the software to generate the taxonomic profiling (`MetaPhlan` or `mOTUs2`). In this tutorial we selected `mOTUs2` and the complete `QC_2.yaml` file is [here](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaG/QC_2.yaml).
+Before running `QC_2.smk`, the user has to finish to fill out the `QC_2.yaml` file with the threads and parameters required to run `Trimmomatic` , `BWA` and specify the path to the host genome FASTA file (here we will use /mypath/MIntO/tutorial/build_hg18_subset.fna).
 
-Once the configurations file have been filled out, `QC_2.smk` can be then launched for **metagenomics** with: 
+When `omics` is **metaG**, the user has to select the software to generate the taxonomic profiling (`MetaPhlan` or `mOTUs2`). In this tutorial we selected `mOTUs2`. Take a look at the complete `QC_2.yaml` file [here](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaG/QC_2.yaml).
 
-    snakemake --snakefile /mypath/MIntO/smk/QC_2.smk --quiet --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" --use-conda --restart-times 0 --keep-going --latency-wait 60 --jobs 4 --configfile /mypath/tutorial/metaG/QC_2.yaml --conda-prefix /mypath/MIntO_tutorial/tmp_env 
+Once the configuration files have been filled out, `QC_2.smk` can be launched for **metaG** with: 
+
+    snakemake --snakefile /mypath/MIntO/smk/QC_2.smk --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" --use-conda --restart-times 0 --keep-going --latency-wait 60 --jobs 4 --configfile /mypath/IBD_tutorial_output/metaG/QC_2.yaml --conda-prefix /mypath/MIntO/tmp_env 
    
-When `omics` is [metaT](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaT/QC_2.yaml), the user has to specify the path to the ribosomal RNA database. If the ribosomal RNA database has been downloaded using `dependencies.smk` **(add link)**, the database will be located at `/mypath/MIntO/data/rRNA_databases` and its index at `/mypath/MIntO/data/rRNA_databases/idx`
+When `omics` is **metaT**, the user has to specify the path to the ribosomal RNA database. If the ribosomal RNA database has been downloaded using [`dependencies.smk`](https://github.com/arumugamlab/MIntO/wiki/Installation&Dependencies), the database will be located at `/mypath/MIntO/data/rRNA_databases` and the databse index at `/mypath/MIntO/data/rRNA_databases/idx`. Take a look at the complete `QC_2.yaml` file [here](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaT/QC_2.yaml).
  
    **Note:**
-Here the `QC_2.yaml` is in the `working_dir/omics`
-To launch `QC_2.smk` for metatranscriptomics, just change `--configfile /mypath/tutorial/metaT/QC_2.yaml`.
+Here, the `QC_2.yaml` is generated at `working_dir/omics` (/mypath/IBD_tutorial_output/metaG or /mypath/IBD_tutorial_output/metaT)
+To launch `QC_2.smk` for metatranscriptomics, just change `--configfile /mypath/IBD_tutorial_output/metaT/QC_2.yaml`.
 
-After the second quality control (`QC_2.smk`), the configuration file [`assmebly.yaml`](https://github.com/arumugamlab/MIntO/blob/main/configuration/assmebly.yaml) will be ONLY generated in the `/mypath/tutorial/metaG` directory. 
+After the second quality control (`QC_2.smk`), the configuration file [`assmebly.yaml`](https://github.com/arumugamlab/MIntO/blob/main/configuration/assmebly.yaml) will be ONLY generated in the `/mypath/IBD_tutorial_output/metaG` directory. 
 
 ### STEP3: Assembly and binning preparation (ONLY FOR METAG)
-This step assembles the reads into contigs and prepares them for the next step, which is generating Metagenomic Assembled Genomes (MAGs). This step is only required in the _genome-based assembly-dependent_ mode.
+This step assembles `metaG` reads into contigs and prepares them for the next step, which is the recovery of Metagenomic Assembled Genomes (MAGs). This step is only required in the _genome-based assembly-dependent_ mode.
 
-**Remember:**
+**Note:**
 
 > The `assmebly.yaml` file **is used by two different snakemake scripts** (`assembly.smk` and `binning_preparation.smk`). 
 
 In `assmebly.yaml` there are different fields to set up, (have a look [here](https://github.com/arumugamlab/MIntO/blob/main/configuration/assembly.yaml)), including:
 
- - **MetaSPADEs** for individual assembly of short-reads or hybrid reads
+ - **MetaSPADEs** for the individual assembly of short-reads or hybrid reads
  - **MEGAHIT** for the co-assembly
  - **MetaFlye** for the individual assembly of long-reads
  
@@ -179,40 +181,42 @@ The complete `assmebly.yaml` file for this tutorial is [here](https://github.com
 
 You can launch `assembly.smk` using:
 
-    snakemake --snakefile /mypath/MIntO/smk/assembly.smk --quiet --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" --use-conda --use-singularity --restart-times 2 --keep-going --latency-wait 60 --jobs 4 --configfile /mypath/tutorial/metaG/assembly.yaml --conda-prefix /mypath/MIntO_tutorial/tmp_env 
+    snakemake --snakefile /mypath/MIntO/smk/assembly.smk --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" --use-conda --use-singularity --restart-times 2 --keep-going --latency-wait 60 --jobs 4 --configfile /mypath/IBD_tutorial_output/metaG/assembly.yaml --conda-prefix /mypath/MIntO/tmp_env 
 
-And once it is finished without errors, launch `binning_preparation.smk`:
+And once it has finished, launch `binning_preparation.smk`:
 
-    snakemake --snakefile /mypath/MIntO/smk/binning_preparation.smk --quiet --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" --use-conda --use-singularity --restart-times 2 --keep-going --latency-wait 60 --jobs 4 --configfile /mypath/tutorial/metaG/assembly.yaml --conda-prefix /mypath/MIntO_tutorial/tmp_env
+    snakemake --snakefile /mypath/MIntO/smk/binning_preparation.smk --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" --use-conda --use-singularity --restart-times 2 --keep-going --latency-wait 60 --jobs 4 --configfile /mypath/IBD_tutorial_output/metaG/assembly.yaml --conda-prefix /mypath/MIntO/tmp_env
 
-Once `binning_preparation.smk` is finished, the configuration file [`mags_generation.yaml`](https://github.com/arumugamlab/MIntO/blob/main/configuration/mags_generation.yaml) will be available at `/mypath/tutorial/metaG`.
+When `binning_preparation.smk` has finished to run, the configuration file [`mags_generation.yaml`](https://github.com/arumugamlab/MIntO/blob/main/configuration/mags_generation.yaml) will be available at `/mypath/IBD_tutorial_output/metaG`.
 
 ### STEP4: Retrieving MAGs (ONLY FOR METAG)
 This step generates MAGs using `VAMB`. The MAGs will be checked by quality with `CheckM` and clustered together with `CoverM` in order to obtain a subset of representative genomes of the community. 
 
-In the config file [`mags_generation.yaml`](https://github.com/arumugamlab/MIntO/blob/main/configuration/mags_generation.yaml) the user can also choose if performing:
+> Here, we will retrieve 5 different MAGs.
+
+In the config file [`mags_generation.yaml`](https://github.com/arumugamlab/MIntO/blob/main/configuration/mags_generation.yaml) the user can choose to perform:
 
  - **Annotation of the genomes**  with  `Prokka` 
  - **Taxonomy annotation** with `PhyloPhlAn`
 
 **Note:**
-> The following steps require `Prokka` output 
-> In the configuration file `mags_generation.yaml` the parameter `RUN_PROKKA` should be set to `yes`
+> The following steps in the pipeline require `Prokka` output.
+> Thus, in the configuration file `mags_generation.yaml`, the parameter `RUN_PROKKA` should be set to `yes`.
 
-The complete `mags_generation.yaml` file for this tutorial is [here](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaG/mags_generation.yaml), where `Prokka` and `PhyloPhlAn` are run.
+The complete `mags_generation.yaml` file for this tutorial is [here](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaG/mags_generation.yaml), where `Prokka` and `PhyloPhlAn` are set to `yes`.
 
-    snakemake --snakefile /mypath/MIntO/smk/mags_generation.smk --quiet --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" --use-conda --restart-times 0 --keep-going --latency-wait 60 --jobs 4 --configfile /mypath/tutorial/metaG/mags_generation.yaml --conda-prefix /mypath/MIntO_tutorial/tmp_env
+    snakemake --snakefile /mypath/MIntO/smk/mags_generation.smk --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" --use-conda --restart-times 0 --keep-going --latency-wait 60 --jobs 4 --configfile /mypath/IBD_tutorial_output/metaG/mags_generation.yaml --conda-prefix /mypath/MIntO/tmp_env
 
 
 ### STEP5: Annotation of genes and mapping
-The configuration file [mapping.yaml](https://github.com/arumugamlab/MIntO/blob/main/configuration/mapping.yaml) will be generated once running `QC_2.smk`, because the reads can be mapped to reference genomes or a gene catalog without retrieving the MAGs. 
-This configuration file can be found in both `/mypath/tutorial/metaG` and `/mypath/tutorial/metaT` directories, which is used by `gene_annotation.smk` and `gene_abundace.smk`. 
+The configuration file [mapping.yaml](https://github.com/arumugamlab/MIntO/blob/main/configuration/mapping.yaml) will be generated after running `QC_2.smk`. STEP4 can be skipped if the reads are mapped to reference genomes or to a gene catalog without retrieving the MAGs. 
+This configuration file can be found in both `/mypath/IBD_tutorial_output/metaG` and `/mypath/IBD_tutorial_output/metaT` directories, which is used by `gene_annotation.smk` and `gene_abundace.smk`. 
 
-The `gene_annotation.smk` script can be launched if genomes are used as reference (ONLY in _genome-based_ mode). In fact, this step is useful to annotate the genes from the genomes (the retrieved MAGs or the reference genomes) using different databases: eggNOG, KEGG and dbCAN. 
+The `gene_annotation.smk` script can be launched if genomes are used as reference (ONLY in _genome-based_ mode: retrieved MAGs or the reference genomes). In fact, this step is useful to annotate the genes from the genomes using different databases: eggNOG, KEGG and dbCAN. 
 
-If you are using a set of reference genomes, the user should provide genomes as FASTA files `.fna`, genome features as GFF files `.gff`, and amino acid sequences of protein-coding genes as FASTA files `.faa`. Also, the reference genomes should be organise with a structure identical to the one that `MIntO` generates when running `mags_generation.yaml`. 
+If you are using a set of reference genomes (_genome-based assembly-free_ mode), the user should provide genomes as FASTA files `.fna`, genome features as GFF files `.gff`, and amino acid sequences of protein-coding genes as FASTA files `.faa`. Also, the reference genomes should be organise with a structure identical to the one that `MIntO` generates when running `mags_generation.yaml`. 
 
-For example, the files distribution for two reference genomes downloaded in `mypath/genomes_database`:
+E.g., the files distribution for two reference genomes downloaded to `mypath/genomes_database` should have this distribution:
 
     genomes_database
         genome1
@@ -220,68 +224,73 @@ For example, the files distribution for two reference genomes downloaded in `myp
         genome2
             genome2.fna genome2.faa genome2.gff
 
-The `mapping.yaml` when running the _genome-based assembly-free_ mode will look like this: 
+In _genome-based assembly-free_ mode, the `mapping.yaml` will look like this: 
      
     # Map reads to reference
     map_reference: reference_genome
-    PATH_reference: mypath/genomes_database
+    PATH_reference: path_to/genomes_database
     NAME_reference:
 
-In this tutorial, we are running _genome-based assembly-dependent_ mode, using the retrieved MAGs from the metagenomes:
+In this tutorial, we are running _genome-based assembly-dependent_ mode, using the retrieved MAGs from **metaG**. The `mapping.yaml` will look like this: :
 
     # Map reads to reference
     map_reference: MAG
     PATH_reference: 
     NAME_reference:
 
-In addition, the user can choose which databases use for the annotation: `eggNOG`, `KEGG` and/or `dbCAN`. The complete `mapping.yaml` file for this tutorial is [here](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaG/mapping.yaml), where `dbCAN` and `eggNOG` annotations are run.
+In addition, the user can choose which databases use for the annotation: `eggNOG`, `KEGG` and/or `dbCAN`. The complete `mapping.yaml` file for this tutorial is [here](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaG/mapping.yaml), where `dbCAN` annotation is run.
 
 `gene_annotation.smk` can be launched as:
 
-    snakemake --snakefile /mypath/MIntO/smk/gene_annotation.smk --quiet --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" --use-conda --restart-times 0 --keep-going --latency-wait 60 --jobs 4 --configfile /mypath/tutorial/metaG/mapping.yaml --conda-prefix /mypath/MIntO_tutorial/tmp_env
+    snakemake --snakefile /mypath/MIntO/smk/gene_annotation.smk --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" --use-conda --restart-times 0 --keep-going --latency-wait 60 --jobs 4 --configfile /mypath/IBD_tutorial_output/metaG/mapping.yaml --conda-prefix /mypath/MIntO/tmp_env
 
 
-When running `gene_annotation.smk`, a new directory will be generated called `/mypath/tutorial/DB` (database), which includes the result of gene annotation using the different databases (`eggNOG`, `KEGG` and/or `dbCAN`).
+When running `gene_annotation.smk`, a new directory will be generated called `/mypath/IBD_tutorial_output/DB` (database), which includes the result of gene annotation using the different databases (`eggNOG`, `KEGG` and/or `dbCAN`).
 
-`gene_abundance.smk` uses `gene_annotation.smk` outputs to map the reads on the annotated genes (`/mypath/tutorial/DB`) and calculates the gene (`omics: metaG`) and transcript (`omics: metaT`) abundances.
+`gene_abundance.smk` uses `gene_annotation.smk` outputs to map the reads to the annotated genes (`/mypath/IBD_tutorial_output/DB`) and calculates the gene (`omics: metaG`) and transcript (`omics: metaT`) abundances.
 
-`gene_abundance.smk` should be launched two times, one with `metaG` and `metaT` and it can be launched like this:
+`gene_abundance.smk` should be launched two times, one with each omics:
 
-    snakemake --snakefile /mypath/MIntO/smk/gene_abundance.smk --quiet --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" --use-conda --restart-times 0 --keep-going --latency-wait 60 --jobs 4 --configfile /mypath/tutorial/metaG/mapping.yaml --conda-prefix /mypath/MIntO_tutorial/tmp_env
+    snakemake --snakefile /mypath/MIntO/smk/gene_abundance.smk --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" --use-conda --restart-times 0 --keep-going --latency-wait 60 --jobs 4 --configfile /mypath/IBD_tutorial_output/metaG/mapping.yaml --conda-prefix /mypath/MIntO/tmp_env
 
    **Note:**
-To launch `gene_abundance.smk` for [metatranscriptomics](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaT/mapping.yaml), just change `--configfile /mypath/tutorial/metaT/mapping.yaml`.
+To launch `gene_abundance.smk` for **metaT**, just change `--configfile /mypath/IBD_tutorial_output/metaT/mapping.yaml`. Take a look at the complete `mapping.yaml` file for **metaT** [here](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaT/mapping.yaml)
 
-When running the _gene-catalog based assembly-free_ mode will look like this (i.e. using IGC): 
+When running the _gene-catalog based assembly-free_ mode (e.g. using the IGC), the `mapping.yaml` will look like this: 
      
     # Map reads to reference
     map_reference: reference
     PATH_reference: mypath/IGC_database
     NAME_reference: IGC.faa.gz
 
-Once `gene_abundance.smk` has finished, the configuration file [`data_integration.yaml`](https://github.com/arumugamlab/MIntO/blob/main/configuration/data_integration.yaml) will be available at `/mypath/tutorial/`.
+Once `gene_abundance.smk` has finished to run, the configuration file [`data_integration.yaml`](https://github.com/arumugamlab/MIntO/blob/main/configuration/data_integration.yaml) will be available at `/mypath/IBD_tutorial_output/`.
 
 ### STEP6: Data integration
 Finally, we arrived to the last part of MIntO... the most important! Where the data from `metaG` and `metaT` are integrated together.
 
-The `data_integration.yaml` is generated at `/mypath/tutorial/`. You can see how it looks like [here](https://github.com/arumugamlab/MIntO/blob/main/configuration/data_integration.yaml).
+The [`data_integration.yaml`](https://github.com/arumugamlab/MIntO/blob/main/configuration/data_integration.yaml) is generated at `/mypath/IBD_tutorial_output/`.
 
-The complete `data_integration.yaml` file for this tutorial is [here](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/data_integration.yaml)
+The complete `data_integration.yaml` file for this tutorial is [here](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/data_integration.yaml).
+> In `data_integration.yaml`, omics has to be metaG_metaT in the `# General parameters` in order to integrate metaG and metaT results! Read more about the required parameters [here](https://github.com/arumugamlab/MIntO/wiki/Old-README-file#parameters-used-in-integrationsmk-should-be-included-in-data_integrationyaml).
 
 You can run `data_integration.smk` like this:
-    snakemake --snakefile /mypath/MIntO/smk/data_integration.smk --quiet --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" --use-conda --restart-times 0 --keep-going --latency-wait 60 --jobs 4 --configfile /mypath/tutorial/data_integration.yaml --conda-prefix /mypath/MIntO_tutorial/tmp_env
+    snakemake --snakefile /mypath/MIntO/smk/data_integration.smk --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" --use-conda --restart-times 0 --keep-going --latency-wait 60 --jobs 4 --configfile /mypath/IBD_tutorial_output/data_integration.yaml --conda-prefix /mypath/MIntO/tmp_env
+
+   **Note:**
+This step has to be run once!
 
 ### STEP7: Visualization and outputs
-All the relevant outputs for the user will be generated  in the folder `/mypath/tutorial/outputs`:
+All the relevant outputs for the user will be generated in the folder `/mypath/IBD_tutorial_output/outputs`:
 
  - [assembly-free](https://github.com/arumugamlab/MIntO/blob/main/tutorial/visualization/motus_rel.Top15genera.png) and assembly-based taxonomic profiles 
  - gene profiles, including the gene IDs (generated by Prokka when selecting assembly-dependent mode or sequence IDs when choosing assembly-free mode) and normalised gene abundance, transcript or [expression](https://github.com/arumugamlab/MIntO/blob/main/tutorial/visualization/GE.PCoA-bray.png)
  - function profiles per database, including the function IDs, function description and function abundance, transcript or [expression](https://github.com/arumugamlab/MIntO/blob/main/tutorial/visualization/FE.dbCAN.enzclass.PCoA-bray.png) normalized counts. For an easier downstream analysis of these data, phyloseq objects are generated for the taxonomic, gene and function profiles.
 
-Inside the folder there are also plots useful to have a preliminary idea of the community analysed and to help the user for downstream analysis:
+In addition, MIntO also generate plots useful to have a preliminary idea of the community analysed and to help the user for downstream analysis:
 
 - [Relative abundance of the top 15 genera from the assembly-free taxonomic profile](https://github.com/arumugamlab/MIntO/blob/main/tutorial/visualization/motus_rel.Top15genera.png) 
 - PCoA plots using the taxonomy
 - [PCoA using gene profiles](https://github.com/arumugamlab/MIntO/blob/main/tutorial/visualization/GE.PCoA-bray.png) 
 - [PCoA using function profiles](https://github.com/arumugamlab/MIntO/blob/main/tutorial/visualization/FE.dbCAN.enzclass.PCoA-bray.png) from the different databases  
 - Summary of genes and features per function database that are expressed in the data.
+
