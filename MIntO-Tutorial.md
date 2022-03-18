@@ -1,6 +1,6 @@
 ## Example 
 
-For this tutorial, we are going to use a subset of 10 gut microbiome samples, matching Illumina metagenomic (`metaG`) and metatranscriptomic (**metaG**) data, to illustrate the use of MIntO. 
+For this tutorial, we are going to use a subset of 10 gut microbiome samples, matching Illumina metagenomic (**metaG**) and metatranscriptomic (**metaT**) data, to illustrate the use of MIntO. 
 - **metaG** samples are composed of 7.7 million of inserts (between 628,436 and 834,494 inserts)
 - **metaT** samples are composed of 11.5 million of inserts (between 466,724 and 1,602,400 inserts)
 
