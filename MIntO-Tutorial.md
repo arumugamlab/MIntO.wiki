@@ -144,17 +144,17 @@ After `QC_1.smk` finishes to run, MIntO generates the directory `/mypath/IBD_tut
 The second part of the quality control is to remove reads that are too short and delete host-derived sequences.
 > The samples from this tutorial come from human fecal metagenomes already filtered by host-derived sequences. Thus, there is no need to index  the entire human genome (build hg38) and map the reads to it. For a fast test on how this step works, we will map the reads to a subset of the human genome (/mypath/MIntO/tutorial/build_hg18_subset.fna)
 
-Additionally, when `omics` is metaG, it will perform a taxonomic profiling. However, when `omics` is metaT, ribosomal RNA sequences will be depleted.
+Additionally, when `omics: metaG`, a _taxonomic profiling_ will be performed. However, when `omics: metaT`, _ribosomal RNA sequences_ will be depleted.
 
 Before running `QC_2.smk`, the user has to finish to fill out the `QC_2.yaml` file with the threads and parameters required to run `Trimmomatic` , `BWA` and specify the path to the host genome FASTA file (here we will use /mypath/MIntO/tutorial/build_hg18_subset.fna).
 
-When `omics` is **metaG**, the user has to select the software to generate the taxonomic profiling (`MetaPhlan` or `mOTUs2`). In this tutorial we selected `mOTUs2`. Take a look at the complete `QC_2.yaml` file [here](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaG/QC_2.yaml).
+When `omics: metaG`, the user has to select the software to generate the taxonomic profiling (`MetaPhlan` or `mOTUs2`). In this tutorial we selected `mOTUs2` (**motus_rel**). Take a look at the complete `QC_2.yaml` file [here](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaG/QC_2.yaml).
 
 Once the configuration files have been filled out, `QC_2.smk` can be launched for **metaG** with: 
 
     snakemake --snakefile /mypath/MIntO/smk/QC_2.smk --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" --use-conda --restart-times 0 --keep-going --latency-wait 60 --jobs 4 --configfile /mypath/IBD_tutorial_output/metaG/QC_2.yaml --conda-prefix /mypath/MIntO/tmp_env 
    
-When `omics` is **metaT**, the user has to specify the path to the ribosomal RNA database. If the ribosomal RNA database has been downloaded using [`dependencies.smk`](https://github.com/arumugamlab/MIntO/wiki/Installation&Dependencies), the database will be located at `/mypath/MIntO/data/rRNA_databases` and the databse index at `/mypath/MIntO/data/rRNA_databases/idx`. Take a look at the complete `QC_2.yaml` file [here](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaT/QC_2.yaml).
+When `omics: metaT`, the user has to specify the path to the ribosomal RNA database. If the ribosomal RNA database has been downloaded using [`dependencies.smk`](https://github.com/arumugamlab/MIntO/wiki/Installation&Dependencies), the database will be located at `/mypath/MIntO/data/rRNA_databases` and the databse index at `/mypath/MIntO/data/rRNA_databases/idx`. Take a look at the complete `QC_2.yaml` file [here](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaT/QC_2.yaml).
  
    **Note:**
 Here, the `QC_2.yaml` is generated at `working_dir/omics` (/mypath/IBD_tutorial_output/metaG or /mypath/IBD_tutorial_output/metaT)
