@@ -39,6 +39,7 @@ MIntO requires a configuration file as an input which includes several parameter
 | METADATA    | _path/file_ | Plain text metadata file with the first 3 columns as: sample ID, conditions and sample alias. This file is used to generate the output plots. If no metadata is provided, the sample IDs are used. |
 
 ### Parameters used in QC_1.smk should be included in QC_1.yaml
+
 In the pre-processing of metaG and metaT data, the first step is the quality reads filtering. In order to keep as many sequences as possible, the raw reads are filtered first by sequencing adapters and low quality bases using **Trimmomatic**. The distribution of the cumulative reads per base position on all the trimmed by quality paired-read fastq files can be checked in:
 
 `working_dir/output/1-trimmed/[metaG/metaT]._cumulative_read_lenght_cutoff.pdf`
@@ -63,7 +64,7 @@ In the pre-processing of metaG and metaT data, the second step is the read lengt
 **metaG** high-quality filtered reads can be profiled by **MetaPhlAn3** or **mOTUs2**. To explore the similarities and dissimilarities of the data, the relative abundance of the species composition is used to generate two outputs: (1) the [15 most abundant genera](https://github.com/arumugamlab/MIntO/blob/main/tutorial/visualization/motus_rel.Top15genera.png) across the samples, and (2) a principal-coordinate analysis (PCoA) using Bray Curtis distance generated in this directory:
 `working_dir/output/6-taxa_profile/`
 
-MIntO generates the required configuration file at `working_dir/omics/QC_2.yaml`
+MIntO generates the required configuration file at `working_dir/[metaG/metaT]/QC_2.yaml`
 
 #### Pre-processing - length reads filtering.
 > Trimmomatic filters sequences by read length
@@ -79,6 +80,8 @@ MIntO generates the required configuration file at `working_dir/omics/QC_2.yaml`
 
 | Parameters       |   Value  | Description                           |
 |------------------|-----|---------------------------------------|
+| PATH_host_genome | _path_ | Path to the directory where host genome FASTA file is located.|
+| NAME_host_genome  | _str_ | File name of the host genome FASTA file. |
 | BWA_host_threads | _int_ | Number of threads used by **BWA**.        |
 | BWA_host_memory  | _int_ | Number of GBs used by **BWA** per thread. |
 
@@ -109,103 +112,108 @@ MIntO generates the required configuration file at `working_dir/omics/QC_2.yaml`
 
 ### Parameters used in assembly.smk should be included in assembly.yaml
 
-MIntO approach to reconstruct MAGs from high-quality host-free reads exploits **metaG** _individual-assembly_ of samples as well as _co-assembly_ of pre-defined sample groups followed by _binning preparation_ and _contig binning_. 
+MIntO approach to reconstruct MAGs from high-quality host-free reads exploits **metaG** _individual assembly_ of samples as well as _co-assembly_ of pre-defined sample groups followed by _binning preparation_ and _contig binning_. 
 
 The assembly can be as input _short-reads_, _long-reads_ or a combination of both (_hybrid_).
 
-MIntO generates the required configuration file in `working_dir/omics/assembly.yaml`
+MIntO generates the required configuration file in `working_dir/[metaG/metaT]/assembly.yaml`
 
-#### MetaSPAdes settings - For the individual assembly of short-reads or hybrid reads.
+#### MetaSPAdes settings.
+> Individual assembly of _short-reads_ or _hybrid_ reads.
 
 | Parameters                |         Value                   | Description                                                                                                             |
 |---------------------------|----------------------------|-------------------------------------------------------------------------------------------------------------------------|
-| METASPADES_qoffset        | <33 or 64> [default: auto] | PHRED quality offset in the input reads (33 or 64)                                                                      |
-| METASPADES_threads        | int                      | Number of threads used by MetaSPADES                                                                                    |
-| METASPADES_memory         | int                      | Number of GBs per thread used by MetaSPADES                                                                             |
-| METASPADES_hybrid_max_k   | <33, 55, 77, 99 or 127>    | Maximum k-mer size (must be odd and less than 128). The minimum is set to 21. Option when running hybrid assembly.      |
-| METASPADES_illumina_max_k | <33, 55, 77, 99 or 127>    | Maximum k-mer size (must be odd and less than 128). The minimum is set to 21. Option when running short-reads assembly. |
+| METASPADES_qoffset        | _33_ or _64_ [default: _auto_] | PHRED quality offset in the input reads (_33_ or _64_)                                                                      |
+| METASPADES_threads        | _int_                      | Number of threads used by **MetaSPADES**                                                                                    |
+| METASPADES_memory         | _int_                      | Number of GBs per thread used by **MetaSPADES**                                                                             |
+| METASPADES_hybrid_max_k   | _33_, _55_, _77_, _99_ or _127_    | Maximum k-mer size (must be odd and less than 128). The minimum is set to 21. Option when running hybrid assembly.      |
+| METASPADES_illumina_max_k | _33_, _55_, _77_, _99_ or _127_    | Maximum k-mer size (must be odd and less than 128). The minimum is set to 21. Option when running short-reads assembly. |
 
-##### MEGAHIT settings - For the co-assembly
+##### MEGAHIT settings.
+> _Co-assembly_.
 
-| Parameters      |                                 | Description                                                                                                                                                                                                                                                                                                       |
+| Parameters      |               Value                  | Description                                                                                                                                                                                                                                                                                                       |
 |-----------------|---------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| MEGAHIT_threads | int                          | Number of threads used by MEGAHIT                                                                                                                                                                                                                                                                                 |
-| MEGAHIT_presets |  - meta-sensitive  - meta-large | List of MEGAHIT parameters to run per co-assembly. By default MEGAHIT is run with two preset parameters: meta-sensitive: '--min-count 1 --k-list 21,29,39,49,...,129,141'                                        meta-large: '--k-min 27 --k-max 127 --k-step 10'. For more details, please check MEGAHIT manual. |
+| MEGAHIT_threads | _int_                          | Number of threads used by **MEGAHIT**. |
+| MEGAHIT_memory | _int_ [default:_5_]                         | Total used memory by **MEGAHIT** is not given here but calculated to be 10G per sample in the coassembly. Default parameter is _5_ for metaG samples with 10M reads. Please make sure that there is enough RAM on the server.|
+| MEGAHIT_presets |  _list_ (default:_meta-sensitive_ and _meta-large_) | List of **MEGAHIT** parameters to run per co-assembly. By default **MEGAHIT** is run with two preset parameters: _meta-sensitive_: '--min-count 1 --k-list 21,29,39,49,...,129,141', and                                        _meta-large_: '--k-min 27 --k-max 127 --k-step 10'. For more details, please check **MEGAHIT** manual. |
 
-Note:
-
-Each MEGAHIT_presets parameter will be applied to each sample.			
+> **Note:** Each _MEGAHIT_presets_ parameter will be applied to each sample.			
 
 
-#### MetaFlye settings - For the individual assembly of long-reads
+#### MetaFlye settings.
+> Individual assembly of _long-reads_.
 
-| Parameters       |                                 | Description                                                                                                                                                                                                                                                                                                       |
+| Parameters       |         Value                        | Description                                                                                                                                                                                                                                                                                                       |
 |------------------|---------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| METAFLYE_presets | --meta --genome-size 3.0m       | List of Flye parameters to run per long-read assembly. By default Flye is run with one parameter: --meta --genome-size 3.0m For more details, please check Flye manual.                                                                                                                                           |
+| METAFLYE_presets | _str_ [default: _tres-o3000-3x: --min-overlap 3000 --iterations 3_]       | List of **Flye** parameters to run per long-read assembly. By default **Flye** is run with one parameter: 'tres-o3000-3x: --min-overlap 3000 --iterations 3'. For more details, please check **Flye** manual.                                                                                                                                           |
 
-Notes:
-1. Each METAFLYE_presets parameter will be applied to each sample. 
-2. If nothing is listed in METAFLYE_presets, then MetaFlye won't be run.
+> **Notes:**
+> 1. Each _METAFLYE_presets_ parameter will be applied to each sample. 
+> 2. If _METAFLYE_presets_ is empty, **MetaFlye** won't be run.
 
 #### Input data
 
-| Parameters |                   | Description                                                                                                                                                                                                                                |
+| Parameters |       Value            | Description                                                                                                                                                                                                                                |
 |------------|-------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| COASSEMBLY | <Subject1: I3+I4> | Illumina samples that will be co-assembled together using MEGAHIT. By default all the Illumina samples will be used. Please use the following definition: 'Subject1: I3+I4' will result in 1 co-assembly: 'Subject1' using I3 and I4 data. |
-| NANOPORE   | < - N1 >      | List of nanopore samples that will be assembled individually using MetaFlye.                                                                                                                                                               |
-| ILLUMINA   | < - I3 >      | List of Illumina samples that will be assembled individually using MetaSPADES.                                                                                                                                                             |
+| HYBRID   | _name: sample_      | **MetaSPAdes** hybrid assembly. Each nanopore sample is in the LHS, and corresponding illumina sample(s) are in RHS (delimited by '+'). Hybrid assemblies will be performed for each combination of nanopore and illumina samples. E.g.: 'N1: I3+I4'. This will result in 2 hybrid assemblies: 'N1-I3' and 'N1-I4'. 
+| COASSEMBLY | _name: sample_ | Illumina samples that will be co-assembled together using **MEGAHIT**. By default, all the Illumina samples will be used. E.g.: the following definition: 'Subject1: I3+I4' will result in 1 co-assembly: 'Subject1' using I3 and I4 data. |
+| NANOPORE   | _list_      | List of nanopore samples that will be assembled individually using **MetaFlye**.|
+| ILLUMINA   | _list_      | List of Illumina samples that will be assembled individually using **MetaSPADES**.|
 
-Note: 
+`assembly.smk` can be run using `snakemake`:
 
-Memory per coassembly is calculated to be 10G per sample in the coassembly. Please make sure that there is enough RAM on the server.
+    snakemake --snakefile <PathToMIntO>/MIntO/smk/assembly.smk --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" --use-conda --use-singularity --restart-times 1 --keep-going --latency-wait 60 --jobs 4 --configfile <working_dir>/<omics>/assembly.yaml --conda-prefix <PathToTmpCondaEnv>/tmp 
 
-assembly.smk script can be run like:
-- snakemake --snakefile <PathToMIntO>/smk/assembly.smk --quiet --cluster "qsub -pe smp {threads} -l h_vmem={resources.mem}G -N {name} -cwd" --latency-wait 30 --jobs <int> --configfile <working_dir>/<omics>/assemblies.yam --use-conda --conda-prefix <PathToTmpCondaEnv>/tmp --use-singularity  --keep-going  --restart-times 1
+### Parameters used in binning_preparation.smk should be included in assembly.yaml
 
-### Parameters used in binning_preparation.smk should be included in assemblies.yaml
+Contigs longer than 2500bp from all the combinations of assemblies in assembly.smk are combined together in preparation for binning. **metaG** reads from individual short-read metagenomes are first mapped to this set of contigs using **BWA** aligner in paired-end mode. Sequencing depth of the contigs in each sample is estimated by _jgi_summarize_bam_contig_depths_ program included in **MetaBAT2**.
 
-Contigs longer than 2500bp from all the combinations of assemblies in assembly.smk are combined together in preparation for binning. MetaG reads from individual short-read metagenomes are first mapped to this set of contigs using BWA aligner (Vasimuddin et al. 2019) 2.2.1 in paired-end mode. Sequencing depth of the contigs in each sample is estimated by jgi_summarize_bam_contig_depths program included in MetaBAT2 (Kang et al. 2019).
+#### BWA settings.
+> Used to map reads back to the contigs.
 
-#### BWA settings - Used when mapping reads back to contigs
-
-| Parameters  |       | Description                   |
+| Parameters  |   Value    | Description                   |
 |-------------|-------|-------------------------------|
-| BWA_threads | int | Number of threads used by BWA |
+| BWA_threads | _int_ | Number of threads used by **BWA** |
 
 #### samtools settings - Used when sorting bam files
 
-| Parameters              |       | Description                               |
+| Parameters              |    Value   | Description                               |
 |-------------------------|-------|-------------------------------------------|
-| SAMTOOLS_sort_threads   | int | Number of threads used by samtools        |
-| SAMTOOLS_sort_memory_gb | int | Number of GBs per thread used by samtools |
+| SAMTOOLS_sort_threads   | _int_ | Number of threads used by **samtools**        |
+| SAMTOOLS_sort_memory_gb | _int_ | Number of GBs per thread used by **samtools** |
 
-binning_preparation.smk script can be run like:
 
-- snakemake --snakefile <PathToMIntO>/smk/binning_preparation.smk --quiet --cluster "qsub -pe smp {threads} -l h_vmem={resources.mem}G -N {name} -cwd" --latency-wait 30 --jobs <int> --configfile <working_dir>/<omics>/assemblies.yaml --use-conda --conda-prefix <PathToTmpCondaEnv>/tmp --use-singularity --keep-going  --restart-times 1
+`binning_preparation.smk` can be run using `snakemake`:
+
+    snakemake --snakefile <PathToMIntO>/MIntO/smk/binning_preparation.smk --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" --use-conda --restart-times 1 --keep-going --latency-wait 60 --jobs 4 --configfile <working_dir>/<omics>/assembly.yaml --conda-prefix <PathToTmpCondaEnv>/tmp 
 
 ### Parameters used in mags_generation.smk should be included in mags_generation.yaml
 
-Contig binning is then performed by executing VAMB (Nissen et al. 2021). When it is possible, GPU is highly recommended in order to speed up the binning process, especially if working with a large number of samples. By default, MIntO runs VAMB 4 times, each time with a different set of parameters. However the user can choose to perform just one run or a set of runs of their choice. Bins generated by VAMB are split into MAGs derived from individual metaG samples. Only the MAGs that passed quality control using CheckM (Parks et al. 2015) (completeness > 90% and contamination < 5% ) are kept. The MAGs are then subjected to cluster analysis performed with CoverM (v 0.6.0) (https://github.com/wwood/CoverM#usage, module cluster) in order to dereplicate them at 99% ANI (Jain et al. 2018). For each genome, a score is retrieved with the formula below.
+> Contig binning is then performed by executing **VAMB**. 
+>When it is possible, `GPU` is highly recommended in order to speed up the binning process, especially if working with a large number of samples. 
+>Bins generated by **VAMB** are split into MAGs derived from individual **metaG** samples. 
+> The MAGs will be checked by quality with **CheckM** and clustered together with **CoverM**.
+
+For each genome, a score is retrieved with the formula below.
 assembly score = log10(longest contig length/ # contigs) + log10(N50/L50)
 genome score = completeness - 2 * contamination
 final score = 0.1 * genome score + assembly score 
 
-Then for each cluster the genome with the highest score is chosen, generating a unique set of non-redundant MAGs which will be used in the next step.
+> Then for each cluster the genome with the highest score is chosen, generating a unique set of non-redundant MAGs which will be used in the next step.
+> Taxonomy is assigned using **PhyloPhlAn3** and gene prediction with **Prokka**.
 
-Once the unique set of MAGs has been retrieved, taxonomy is assigned using the module phylophlan_metagenomic in PhyloPhlAn3 (Asnicar et al. 2020).
+MIntO generates the required configuration file in `working_dir/metaG/mags_generation.yaml`
 
-MIntO generates the required configuration file in <working_dir>/<omics>/mags_generation.yaml
-
-| Parameters           |          | Description                                                                                                                                                                                          |
+| Parameters           |     Value     | Description                                                                                                                                                                                          |
 |----------------------|----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| BINNERS              | str    | The user can choose between: vamb_256, vamb_384, vamb_512 and vamb_768. default: run all of them                                                                                                     |
-| VAMB_THREADS         | int    | The user can choose the number of threads that VAMB should use. If the GPU is not active, we recommend using a higher number of cores, to decrease the time of binning.  default: 8                  |
-| VAMB_memory          | int    | number of GB to use for the memory default: 1                                                                                                                                                        |
-| VAMB_GPU             | <yes/no> | if MIntO has to use the GPU or not. default: yes                                                                                                                                                     |
-| MIN_FASTA_LENGTH     | str    | Minimum length of a bin to be kept in the next steps. default: “500,000”                                                                                                                             |
-| CHECKM_THREADS       | int    | Threads to be used by checkm default: 8                                                                                                                                                              |
-| PPLACER_THREADS      | int    | Threads to be used by pplacer  default: 8                                                                                                                                                            |
-| CHECKM_memory        | int    | Gb used by checkm  default: 50                                                                                                                                                                       |
+| BINNERS              | _str_    | The user can choose between: _vamb_256_, _vamb_384_, _vamb_512_ and _vamb_768_. default: run all of them                                                                                                     |
+| VAMB_THREADS         | _int_ [default: _8_]   | The user can choose the number of threads that **VAMB** should use. If the GPU is not active, we recommend using a higher number of cores, to decrease the time of binning.|
+| VAMB_memory          | int [default: _1_]   | number of GB to use for the memory.|
+| VAMB_GPU             | <yes/no> [default: no] | if MIntO has to use the _GPU_ or not.|
+| MIN_FASTA_LENGTH     | _str_ [default: _500,000_]   | Minimum length of a bin to be kept in the next steps.|
+| CHECKM_THREADS       | _int_ [default: _8_]    | Threads to be used by **CheckM**|
+| CHECKM_memory        | _int_ [default: _50_]   | Gb used by **CheckM**.                                                                                                                                                                       |
 | CHECKM_COMPLETENESS  | int    | Only genomes with a completeness higher than this will be considered in the next steps default: 90                                                                                                   |
 | CHECKM_CONTAMINATION | int    | Only genomes with a contamination lower than this will be considered default: 5                                                                                                                      |
 | CLEAN_CHECKM         | yes/no> | Clean the checkm intermediates file.  default: yes                                                                                                                                                   |
