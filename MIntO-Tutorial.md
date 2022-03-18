@@ -1,6 +1,6 @@
 ## Example 
 
-For this tutorial, we are going to use a subset of 10 gut microbiome samples, matching Illumina metagenomic (**metaG**) and metatranscriptomic (**metaG**) data, to illustrate the use of MIntO. 
+For this tutorial, we are going to use a subset of 10 gut microbiome samples, matching Illumina metagenomic (`**metaG**`) and metatranscriptomic (`**metaG**`) data, to illustrate the use of MIntO. 
 
 > MIntO has been installed and the pipeline dependencies have been downloaded at `/mypath/MIntO` (take a look at [installation&dependencies](https://github.com/arumugamlab/MIntO/wiki/Installation&Dependencies)). 
 
