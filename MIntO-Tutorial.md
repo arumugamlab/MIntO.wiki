@@ -150,11 +150,13 @@ Before running `QC_2.smk`, the user has to finish to fill out the `QC_2.yaml` fi
 
 When **omics: metaG**, the user has to select the software to generate the taxonomic profiling (`MetaPhlan` or `mOTUs2`). In this tutorial we selected `mOTUs2` (**motus_rel**). Take a look at the complete `QC_2.yaml` file [here](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaG/QC_2.yaml).
 
-Once the configuration files have been filled out, `QC_2.smk` can be launched for **metaG** with: 
+Once the configuration file have been filled out for **metaG**, `QC_2.smk` can be launched: 
 
     snakemake --snakefile /mypath/MIntO/smk/QC_2.smk --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" --use-conda --restart-times 0 --keep-going --latency-wait 60 --jobs 4 --configfile /mypath/IBD_tutorial_output/metaG/QC_2.yaml --conda-prefix /mypath/MIntO/tmp_env 
    
-When `omics: metaT`, the user has to specify the path to the ribosomal RNA database. If the ribosomal RNA database has been downloaded using [`dependencies.smk`](https://github.com/arumugamlab/MIntO/wiki/Installation&Dependencies), the database will be located at `/mypath/MIntO/data/rRNA_databases` and the databse index at `/mypath/MIntO/data/rRNA_databases/idx`. Take a look at the complete `QC_2.yaml` file [here](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaT/QC_2.yaml).
+When `omics: metaT`, the user has to specify the path to the ribosomal RNA database. 
+> If the ribosomal RNA database has been downloaded using [`dependencies.smk`](https://github.com/arumugamlab/MIntO/wiki/Installation&Dependencies), the database will be located at `/mypath/MIntO/data/rRNA_databases` and the databse index at `/mypath/MIntO/data/rRNA_databases/idx`. 
+Take a look at the complete `QC_2.yaml` file [here](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaT/QC_2.yaml).
  
    **Note:**
 Here, the `QC_2.yaml` is generated at `working_dir/omics` (/mypath/IBD_tutorial_output/metaG or /mypath/IBD_tutorial_output/metaT)
