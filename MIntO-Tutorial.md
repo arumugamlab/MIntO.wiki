@@ -5,7 +5,7 @@ For this tutorial, we are going to use a subset of 10 gut microbiome samples, ma
 - **metaG** samples are composed of 7.7 million of inserts (between 628,436 and 834,494 inserts)
 - **metaT** samples are composed of 11.5 million of inserts (between 466,724 and 1,602,400 inserts)
 
-> The subset of 10 gut microbiome samples is available at `/mypath/MIntO/tutorial/IBD_tutorial_raw`. 
+> The subset of 10 gut microbiome samples is available at Zenodo (IBD_tutorial_raw).  
 
 
 We benchmarked MIntO using a 64-bit Linux server with 2x AMD EPYC 7742 64-Core processors and 2 TB of memory. When restricting snakemake to use 700GB of memory and 96 CPUs, the running time was as follows (5 hours in total):
