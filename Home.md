@@ -11,4 +11,4 @@ In the meantime you can have a look to the old README file [here](https://github
 * **[MIntO in Short](https://github.com/arumugamlab/MIntO/wiki/MIntO-in-Short)** 
 * **[Installation&Dependencies](https://github.com/arumugamlab/MIntO/wiki/Installation&Dependencies)**
 * **[MIntO Tutorial](https://github.com/arumugamlab/MIntO/wiki/MIntO-tutorial)** 
-* **[Old README file](https://github.com/arumugamlab/MIntO/wiki/Old-README-file)**
+* **[README file](https://github.com/arumugamlab/MIntO/wiki/Old-README-file)**
