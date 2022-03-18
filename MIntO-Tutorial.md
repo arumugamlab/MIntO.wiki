@@ -1,6 +1,8 @@
 ## Example 
 
-For this tutorial, we are going to use a subset of 10 gut microbiome samples, matching Illumina metagenomic (`**metaG**`) and metatranscriptomic (`**metaG**`) data, to illustrate the use of MIntO. 
+For this tutorial, we are going to use a subset of 10 gut microbiome samples, matching Illumina metagenomic (`metaG`) and metatranscriptomic (`metaG`) data, to illustrate the use of MIntO. 
+- `metaG` samples are composed of 7.7 million of inserts (between 628,436 and 834,494 inserts)
+- `metaT` samples are composed of 11.5 million of inserts (between 466,724 and 1,602,400 inserts)
 
 > MIntO has been installed and the pipeline dependencies have been downloaded at `/mypath/MIntO` (take a look at [installation&dependencies](https://github.com/arumugamlab/MIntO/wiki/Installation&Dependencies)). 
 
@@ -16,7 +18,7 @@ We benchmarked MIntO using a 64-bit Linux server with 2x AMD EPYC 7742 64-Core p
 - integration.smk - 5 minutes
 
 The subset of 10 metagenomes from the ​​Inflammatory Bowel Disease Multi’omics Database (IBDMDB) correspond to two participants with Crohn’s disease, (`CD1` and `CD2`). 
-   The samples for participant `CD1` are: CD136, CD138, CD140, CD142, CD146.
+   Samples from `CD1`: CD136, CD138, CD140, CD142, CD146.
 
     /mypath/tutorial_raw/metaG/CD136/CD136.1.fq.gz
     /mypath/tutorial_raw/metaG/CD136/CD136.2.fq.gz
@@ -29,7 +31,7 @@ The subset of 10 metagenomes from the ​​Inflammatory Bowel Disease Multi’o
     /mypath/tutorial_raw/metaG/CD146/CD146.1.fq.gz
     /mypath/tutorial_raw/metaG/CD146/CD146.2.fq.gz
  
-   The samples for participant `CD2` are: CD237, CD238, CD240, CD242 and CD244.
+   Samples from `CD2`: CD237, CD238, CD240, CD242 and CD244.
 
     /mypath/tutorial_raw/metaG/CD237/CD237.1.fq.gz
     /mypath/tutorial_raw/metaG/CD237/CD237.2.fq.gz
@@ -72,15 +74,15 @@ The subset of 10 metagenomes from the ​​Inflammatory Bowel Disease Multi’o
 > MIntO expects FASTQ input files gzipped compressed with the extentions `.1.fq.gz` and `.2.fq.gz` for the forward and reverse reads, respectively!
 > MIntO expects the same sample ID in metaG and metaT reads to match the data and generate the gene and function expression profiles.
 
-You want to run MIntO with MAGs coming from these metagenomes. Let's go! 
+Here, we are going to retrieve the MAGs from these metagenomes (_genome-based assembly-dependent_ mode). Let's go! 
 
 
 ### STEP1: QC_1
 QC_1 stands for Quality Control 1, to first remove sequencing adapters and low quality bases! 
 
-`QC_1.smk` requires the configuration file `QC_1.yaml` which has to be filled out by the user. You can find this configuration file at `/mypath/MIntO/data/QC1.yaml` and the one used to run this tutorial [here](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaG/QC_1.yaml)! 
+`QC_1.smk` requires the configuration file `QC_1.yaml` which has to be filled out by the user. You can find this configuration file at `/mypath/MIntO/configuration/QC1.yaml` and the one used to run this tutorial [here](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaG/QC_1.yaml)! 
 
-We will take a look into the `# General settings` and `ILLUMINA` sections, please find out more about other parameters included in `QC_1.yaml` here.
+We will take a look into the `# General settings` and `ILLUMINA` sections, please find out more about other parameters included in `QC_1.yaml` [here](https://github.com/arumugamlab/MIntO/wiki/Old-README-file#parameters-used-in-qc_1smk-should-be-included-in-qc_1yaml).
 
 `# General settings` for the **metagenomes**:
 
