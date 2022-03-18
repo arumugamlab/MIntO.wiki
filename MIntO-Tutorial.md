@@ -97,7 +97,7 @@ We will take a look into the `# General settings` and `# ILLUMINA` sections, ple
     METADATA: /mypath/metadata/tutorial_metadata.txt
     raw_reads_dir: /mypath/IBD_tutorial_raw/metaG   # location of the raw reads for the metagenomes 
 
-`# General settings` for the **metaT**:
+`# General settings` for **metaT**:
 
     ######################
     # General settings
@@ -110,7 +110,7 @@ We will take a look into the `# General settings` and `# ILLUMINA` sections, ple
     METADATA: /mypath/metadata/tutorial_metadata.txt 
     raw_reads_dir: /mypath/IBD_tutorial_raw/metaT   # location of the raw reads for the metatranscriptomes 
 
-> REMEMBER! To change `/mypath/` with your path!
+> REMEMBER! Replace `/mypath/` with your path!
 
 `#ILLUMINA` for **metaG** and **metaT**:
     
@@ -126,7 +126,7 @@ We will take a look into the `# General settings` and `# ILLUMINA` sections, ple
     - CD242
     - CD244
 
-Once the [configuration file](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaG/QC_1.yaml) have been filled out, `QC_1.smk` can be launched for **metaG** with:
+Once the configuration file [QC_1.yaml] (https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaG/QC_1.yaml) has been filled out, `QC_1.smk` can be launched for **metaG** with:
 
     snakemake --snakefile /mypath/MIntO/smk/QC_1.smk --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" --use-conda --restart-times 0 --keep-going --latency-wait 60 --jobs 4 --configfile /mypath/MIntO/tutorial/configuration/metaG/QC_1.yaml --conda-prefix /mypath/MIntO/tmp_env 
 
@@ -177,7 +177,9 @@ In `assmebly.yaml` there are different fields to set up, (have a look [here](htt
  - **MEGAHIT** for the co-assembly
  - **MetaFlye** for the individual assembly of long-reads
  
- Also, **BWA** and **SAMTOOLS** parameters to map back the reads on the assemblies (performed by `binning_preparation.smk`)
+> Here, only the first two steps will be run because there are only short-reads. **MEGAHIT** is used to run the co-assembly of all reads (**Full*) and the co-assembly per participant (**CD1* and **CD2*).
+
+ Also, **BWA** and **SAMTOOLS** parameters have to be set up to map back the reads on the assemblies (performed by `binning_preparation.smk`)
 
 The complete `assmebly.yaml` file for this tutorial is [here](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaG/assmebly.yaml)
 
