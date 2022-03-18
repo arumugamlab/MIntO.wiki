@@ -89,24 +89,26 @@ We will take a look into the `# General settings` and `ILLUMINA` sections, pleas
     ######################
     # General settings
     ######################
-    PROJECT: MIntO_tutorial # a significant name for you
-    working_dir: /mypath/MIntO_tutorial_output # path where MIntO will generate the outputs and folders
+    PROJECT: MIntO_tutorial   # a significant name for you
+    working_dir: /mypath/MIntO_tutorial_output   # path where MIntO will generate the outputs and folders
     omics: metaG # we are working with metaG
-    local_dir: /mypath/tmp/MIntO_tutorial_metaG # this is useful if for example working on file is faster in a specific location, the analysis will be performed there and then moved to {working_dir}. If you have no idea about what I am talking about, local_dir can be a temporal directory :) 
+    local_dir: /mypath/tmp/MIntO_tutorial_metaG   # Local directory on the server (were writing files is faster). The analysis will be performed there and then moved to {working_dir}. If you have no idea about what I am talking about, local_dir can be a temporal directory :) 
     minto_dir: /mypath/MIntO # path where you have installed MIntO
-    raw_reads_dir: /mypath/tutorial_raw/metaG # location of the raw reads for the metagenomes 
+    METADATA: /mypath/metadata/tutorial_metadata.txt
+    raw_reads_dir: /mypath/tutorial_raw/metaG   # location of the raw reads for the metagenomes 
    
 `# General settings` for the **metatranscriptomes**:
 
     ######################
     # General settings
     ######################
-    PROJECT: MIntO_tutorial # a significant name for you
-    working_dir: /mypath/MIntO_tutorial_output # path where MIntO will generate the outputs and folders
+    PROJECT: MIntO_tutorial
+    working_dir: /mypath/MIntO_tutorial_output   # Same path than the one for metaG
     omics: metaT # we are working with metaT! 
-    local_dir: /mypath/tmp/MIntO_tutorial_metaT
-    minto_dir: /mypath/MIntO # path where you have installed MIntO 
-    raw_reads_dir: /mypath/tutorial_raw/metaT # location of the raw reads for the metatranscriptomes 
+    local_dir: /mypath/tmp/MIntO_tutorial_metaT   # This local directory is different than the one for metaG
+    minto_dir: /mypath/MIntO # path where you have installed MIntO
+    METADATA: /mypath/metadata/tutorial_metadata.txt 
+    raw_reads_dir: /mypath/tutorial_raw/metaT   # location of the raw reads for the metatranscriptomes 
 
 `ILLUMINA` for **metagenomes** and **metatranscriptomes**:
     
@@ -122,11 +124,11 @@ We will take a look into the `# General settings` and `ILLUMINA` sections, pleas
     - CD242
     - CD244
 
-Once the [configuration file](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaG/QC_1.yaml) have been filled out, `QC_1.smk` can be then launched for **metagenomics** with:
+Once the [configuration file](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaG/QC_1.yaml) have been filled out, `QC_1.smk` can be launched for **metaG** with:
 
     snakemake --snakefile /mypath/MIntO/smk/QC_1.smk --quiet --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" --use-conda --restart-times 0 --keep-going --latency-wait 60 --jobs 4 --configfile /mypath/MIntO_tutorial/configuration/QC_1_metaG.yaml --conda-prefix /mypath/MIntO_tutorial/tmp_env 
 
-For **metatranscriptomics**, the `QC_1.smk` can be then launched with the configuration file for [metatranscriptomics](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaT/QC_1.yaml):
+For **metaT**, the `QC_1.smk` can be launched with the configuration file for [metatranscriptomes](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaT/QC_1.yaml):
 
     snakemake --snakefile /mypath/MIntO/smk/QC_1.smk --quiet --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" --use-conda --restart-times 0 --keep-going --latency-wait 60 --jobs 4 --configfile /mypath/MIntO_tutorial/configuration/QC_1_metaT.yaml --conda-prefix /mypath/MIntO_tutorial/tmp_env
   
