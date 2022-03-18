@@ -2,10 +2,8 @@
 MIntO (Microbiome Integrated Meta-Omics) is a highly versatile pipeline that uses `conda` environments, `singularity` containers and `snakemake` to run a combination of custom scripts and external softwares for the seven steps of the analysis: 
 
 1. Quality control and pre-processing (`QC_1.smk` and `QC_2.smk`) 
-
-**2.** Assembly-free taxonomy profiling (`QC_2.smk`)
-
-**3.** Recovery of MAGs and taxonomic annotation (`assembly.smk`, `binning_preparation.smk` and `mags_generation.smk`) 
+2. Assembly-free taxonomy profiling (`QC_2.smk`)
+3. Recovery of MAGs and taxonomic annotation (`assembly.smk`, `binning_preparation.smk` and `mags_generation.smk`) 
   
 > ONLY run in _genome-based assembly-dependent_ mode
 
