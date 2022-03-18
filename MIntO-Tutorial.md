@@ -294,3 +294,6 @@ In addition, MIntO also generate plots useful to have a preliminary idea of the 
 - [PCoA using function profiles](https://github.com/arumugamlab/MIntO/blob/main/tutorial/visualization/FE.dbCAN.enzclass.PCoA-bray.png) from the different databases  
 - Summary of genes and features per function database that are expressed in the data.
 
+   **Note:**
+After running MIntO, remember to delete the local directories (`/mypath/tmp/IBD_tutorial_metaG`, `/mypath/tmp/IBD_tutorial_metaT` and `/mypath/tmp/IBD_tutorial_integration`)
+
