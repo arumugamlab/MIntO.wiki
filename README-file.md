@@ -163,7 +163,7 @@ MIntO generates the required configuration file in `working_dir/[metaG/metaT]/as
 
 `assembly.smk` can be run using `snakemake`:
 
-    snakemake --snakefile <PathToMIntO>/MIntO/smk/assembly.smk --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" --use-conda --use-singularity --restart-times 1 --keep-going --latency-wait 60 --jobs 4 --configfile <working_dir>/<omics>/assembly.yaml --conda-prefix <PathToTmpCondaEnv>/tmp 
+    snakemake --snakefile <PathToMIntO>/MIntO/smk/assembly.smk --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" --use-conda --use-singularity --restart-times 1 --keep-going --latency-wait 60 --jobs 4 --configfile <working_dir>/metaG/assembly.yaml --conda-prefix <PathToTmpCondaEnv>/tmp 
 
 ### Parameters used in binning_preparation.smk should be included in assembly.yaml
 
@@ -186,7 +186,7 @@ Contigs longer than 2500bp from all the combinations of assemblies in assembly.s
 
 `binning_preparation.smk` can be run using `snakemake`:
 
-    snakemake --snakefile <PathToMIntO>/MIntO/smk/binning_preparation.smk --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" --use-conda --restart-times 1 --keep-going --latency-wait 60 --jobs 4 --configfile <working_dir>/<omics>/assembly.yaml --conda-prefix <PathToTmpCondaEnv>/tmp 
+    snakemake --snakefile <PathToMIntO>/MIntO/smk/binning_preparation.smk --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" --use-conda --restart-times 1 --keep-going --latency-wait 60 --jobs 4 --configfile <working_dir>/metaG/assembly.yaml --conda-prefix <PathToTmpCondaEnv>/tmp 
 
 ### Parameters used in mags_generation.smk should be included in mags_generation.yaml
 
@@ -208,107 +208,116 @@ MIntO generates the required configuration file in `working_dir/metaG/mags_gener
 | Parameters           |     Value     | Description                                                                                                                                                                                          |
 |----------------------|----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | BINNERS              | _str_    | The user can choose between: _vamb_256_, _vamb_384_, _vamb_512_ and _vamb_768_. default: run all of them                                                                                                     |
-| VAMB_THREADS         | _int_ [default: _8_]   | The user can choose the number of threads that **VAMB** should use. If the GPU is not active, we recommend using a higher number of cores, to decrease the time of binning.|
-| VAMB_memory          | int [default: _1_]   | number of GB to use for the memory.|
-| VAMB_GPU             | <yes/no> [default: no] | if MIntO has to use the _GPU_ or not.|
+| VAMB_THREADS         | _int_ | The user can choose the number of threads that **VAMB** should use. If the GPU is not active, we recommend using a higher number of cores, to decrease the time of binning.|
+| VAMB_memory          | _int_ | number of GB to use for the memory.|
+| VAMB_GPU             | _yes_/_no_ [default: no] | if MIntO has to use the _GPU_ or not.|
 | MIN_FASTA_LENGTH     | _str_ [default: _500,000_]   | Minimum length of a bin to be kept in the next steps.|
-| CHECKM_THREADS       | _int_ [default: _8_]    | Threads to be used by **CheckM**|
-| CHECKM_memory        | _int_ [default: _50_]   | Gb used by **CheckM**.                                                                                                                                                                       |
+| CHECKM_THREADS       | _int_    | Threads to be used by **CheckM**|
+| CHECKM_memory        | _int_    | Gb used by **CheckM**.                                                                                                                                                                       |
 | CHECKM_COMPLETENESS  | int    | Only genomes with a completeness higher than this will be considered in the next steps default: 90                                                                                                   |
 | CHECKM_CONTAMINATION | int    | Only genomes with a contamination lower than this will be considered default: 5                                                                                                                      |
-| CLEAN_CHECKM         | yes/no> | Clean the checkm intermediates file.  default: yes                                                                                                                                                   |
-| COVERM_THREADS       | int    | Cores to be used by coverm.  default: 10                                                                                                                                                             |
-| COVERM_memory        | int    | memory to be used by Checkm default: 10                                                                                                                                                              |
-| SCORE_METHOD         | checkm | This can only be checkm at the moment!                                                                                                                                                               |
-| RUN_PROKKA           | <yes/no> | Run prokka on the unique genomes retrieved? default: yes Careful: if it is no, MIntO will not continue with the next rules, since it misses the input!                                               |
-| PROKKA_CPUS          | int    | How many CPUs should be used by Prokka default: 10                                                                                                                                                   |
-| PROKKA_memory        | int    | Gb Ram memory to be used by prokka default: 8                                                                                                                                                        |
-| RUN_TAXONOMY         | <yes/no> | Run taxonomy labelling of the unique set of genomes using PhyloPhlAn3 default: yes                                                                                                                   |
-| TAXONOMY_DATABASE    | str    | The database to download  or to be used default: SGB.Jan20                                                                                                                                           |
-| TAXONOMY_CPUS        | int    | Cores to be used by PhyloPhlAn default: 10                                                                                                                                                           |
-| TAXONOMY_memory      | int    | Gb Ram to be used default: 10                                                                                                                                                                        |
-| DATABASE FOLDER      | str    | Path to the folder where to store the database, or where databases are already present.  We suggest having a folder with all the databases.  default: “.” ( same folder where MIntO has be launched) |
+| CLEAN_CHECKM         | _yes_/_no_ | Clean **CheckM** intermediates file.                                                                                                                                                 |
+| COVERM_THREADS       | _int_    | Cores to be used by **CoverM**.                                                                                                                                                            |
+| COVERM_memory        | _int_    | memory to be used by **CheckM**.|
+| SCORE_METHOD         | _checkm_ | This can only be checkm at the moment!|
+| RUN_PROKKA           | _yes_/_no_ | Run **Prokka** on the retrieved genomes. The following steps in the pipeline require Prokka output.|
+| PROKKA_CPUS          | _int_    | Number of threads used by **Prokka**|
+| PROKKA_memory        | _int_    | Number of GBs per thread used by **Prokka**|
+| RUN_TAXONOMY         | _yes_/_no_ | Run taxonomy labelling of the unique set of genomes using **PhyloPhlAn3**|
+| TAXONOMY_DATABASE    | _str_ [default: _SGB.Jan20_]   | Database name to download or to be used by **PhyloPhlAn3**|
+| TAXONOMY_CPUS        | _int_    | Number of threads used by **PhyloPhlAn3**|
+| TAXONOMY_memory      | _int_    | Number of GBs per thread used by **PhyloPhlAn3**|
+| DATABASE_FOLDER      | _str_    | Path to the directory where PhyloPhlAn3 database is located, or will be downloaded. |
 
-mags_generation.smk script can be run like:
-- snakemake --snakefile <PathToMIntO>/smk/mags_generation.smk --quiet --cluster "qsub -pe smp {threads} -l h_vmem={resources.mem}G -N {name} -cwd" --latency-wait 30 --jobs <int> --configfile <working_dir>/<omics>/mags_generation.yaml --use-conda --conda-prefix <PathToTmpCondaEnv>/tmp
+`mags_generation.smk` can be run using `snakemake`:
+
+    snakemake --snakefile <PathToMIntO>/MIntO/smk/mags_generation.smk --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" --use-conda --keep-going --latency-wait 60 --jobs 4 --configfile <working_dir>/metaG/mags_generation.yaml --conda-prefix <PathToTmpCondaEnv>/tmp 
 
 ### Parameters used in gene_annotation.smk should be included in mapping.yaml
 
-This script should only be run with genome-based modes (map_reference = MAG or reference_genome).
+> The `gene_annotation.smk` script can be launched if genomes are used as reference (ONLY in _genome-based_ mode: retrieved MAGs or the reference genomes). It combines .faa and .bed files from the given/recovered genomes followed by function annotation. There are three tools used (EggNOG-mapper, KofamScan and dbCAN2) to annotate the genes with seven different functional databases: **EggNOG** (Yin et al. 2012; Huerta-Cepas et al. 2019), **KEGG Pathways**, **Modules** and **KOs** (Kanehisa and Goto 2000), **dbCAN modules** and **enzyme** classes (Yin et al. 2012), and **Pfam** (Mistry et al. 2021).
 
-It combines .faa and .bed files from the given/recovered genomes followed by function annotation. There are three tools used (EggNOG-mapper, KofamScan and dbCAN2) to annotate the genes with seven different functional databases: EggNOG (Yin et al. 2012; Huerta-Cepas et al. 2019), KEGG Pathways, Modules and KOs (Kanehisa and Goto 2000), dbCAN modules and enzyme classes (Yin et al. 2012), and Pfam (Mistry et al. 2021).
+> If `map_reference = reference_genome` (_genome-based assembly-free_ mode) the user is using publicly available genomes. The required files are genome (.fna),  amino acid sequences of protein-coding genes (.faa) and genome features (.gff) files per genome. These files should be grouped per genome in a separate directory labeled as the corresponding genome name. [Here](https://github.com/arumugamlab/MIntO/wiki/MIntO-Tutorial#step5-annotation-of-genes-and-mapping) there is an example of the files distribution.
 
-If map_reference = reference_genome (genome-based assembly-free mode) the user is using publicly available genomes. The required files are genome (.fna),  amino acid sequences of protein-coding genes (.faa) and genome features (.gff) files per genome. These files should be grouped per genome in a separate directory labeled as the corresponding genome name.
+MIntO generates the required configuration file in `working_dir/[metaG/metaT]/mapping.yaml`
 
-MIntO generates the required configuration file in <working_dir>/<omics>/mapping.yaml
-
-| Parameters    |   | Description                                                                               |
+| Parameters    | Value  | Description                                                                               |
 |---------------|---|-------------------------------------------------------------------------------------------|
-| map_reference | MAG or reference_genome | Select the mode that MIntO should be run depending on the input given by the user:        |
-| reference_dir | path  | point to the directory where all the publicly available genome’s directories are located if running reference_genome mode. |
+| map_reference | _MAG_ or _reference_genome_ | Select the mode that MIntO should be run depending on the input given by the user.|
+| ANNOTATION | _list_ [_eggNOG_, _KEGG_ and _dbCAN_] | List the databases use to annotate the genes.|
+| PATH_reference | _path_  | Point to the directory where all the publicly available genome’s directories are located if running reference_genome mode. [ONLY when `map_reference: reference_genome`] |
 
-This smk script uses between 5 and 9 threads and between 5 and 10 GB per thread. In addition, to performe the annotation, MIntO expects to have KEGG, eggNOG, Pfam and dbCAN databases in {minto_dir}/data/.
+> This smk script uses between 5 and 9 threads and between 5 and 10 GB per thread. In addition, to performe the annotation, MIntO expects to have KEGG, eggNOG, Pfam and/or dbCAN databases in {minto_dir}/data/. Take a look at [installation&dependencies](https://github.com/arumugamlab/MIntO/wiki/Installation&Dependencies)
 
-gene_annotation.smk script can be run like:
-- snakemake --snakefile <PathToMIntO>/smk/gene_annotation.smk --quiet --cluster "qsub -pe smp {threads} -l h_vmem={resources.mem}G -N {name} -cwd" --latency-wait 30 --jobs <int> --configfile <working_dir>/<omics>/mapping.yaml --use-conda --conda-prefix <PathToTmpCondaEnv>/tmp
+`gene_annotation.smk` can be run using `snakemake`:
+
+    snakemake --snakefile <PathToMIntO>/MIntO/smk/gene_annotation.smk --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" --use-conda --keep-going --latency-wait 60 --jobs 4 --configfile <working_dir>/<omics>/mapping.yaml --conda-prefix <PathToTmpCondaEnv>/tmp 
 
 ### Parameters used in gene_abundance.smk should be included in mapping.yaml
 
-The high-quality filtered (host-free for metaG and host- and rRNA-free for metaT) reads are used to generate the function profiles following several steps: metaG and metaT read alignments and read count normalization.
+> The high-quality filtered (host-free for metaG and host- and rRNA-free for metaT) reads are used to generate the function profiles following several steps: **metaG** and **metaT** read alignments and read count normalization.
 
 #### BWA-MEM2 Alignment
+> Alignment of **metaG** or **metaT** reads to reference.
+| Parameters       |               Value                       | Description                                                                               |
+|------------------|--------------------------------------|-------------------------------------------------------------------------------------------|
+| map_reference    | _MAG_, _reference_genome_ or _genes_db_ | Select the mode that MIntO should be run depending on the input given by the user.|
+| PATH_reference   | _path_ | Point to the directory where all the publicly available genome’s directories are located (`map_reference: reference_genome`) or point to the directory where gene catalog FASTA file is located (`map_reference: _genes_db_`).|
+| NAME_reference | _str_ | File name of gene catalog FASTA file. MIntO will index it with same name by BWA (ONLY when `map_reference: _genes_db_`). |
+| BWAindex_threads | _int_ | Number of threads used by **BWA** to generate the index.                                      |
+| BWAindex_memory: | _int_ | Number of GBs per thread used by **BWA** to generate the index.                               |
+| BWA_threads      | _int_ | Number of threads used by **BWA**.                                                            |
+| BWA_memory       | _int_ | Number of GBs per thread used by **BWA**.                                                     |
+| ILLUMINA         | _list_ | List of Illumina samples that will be aligned individually to the reference. |
 
-| Parameters              |     | Description                                                                                                                  |
+#### Alignment filtering
+> Filter BWA alignments by **msamtools**.
+
+| Parameters              |   Value  | Description                                                                                                                  |
 |-------------------------|-----|------------------------------------------------------------------------------------------------------------------------------|
-| msamtools_filter_length | int | min. length of alignment [default: 50]                                                                                       |
-| alignment_identity      | int | min. sequence identity of alignment, in percentage, integer between 0 and 100; requires NM field to be present [default: 95] |
+| msamtools_filter_length | _int_ [default: 50] | min. length of alignment.                                                                                       |
+| alignment_identity      | _int_ [default: 95]| min. sequence identity of alignment, in percentage, integer between 0 and 100; requires NM field to be present. |
 
 #### Normalization approach
 
 | Parameters              |             | Description                                                     |
 |-------------------------|-------------|-----------------------------------------------------------------|
-| abundance_normalization | TPM or MG | Type of abundance normalization (gene abundance or transcripts): TPM (Transcripts Per Kilobase Million) or MG (Marker Genes) |
-| fetchMGs_dir | path | Point to the directory where fetchMGs.pl is located (when map_reference= <MAG or reference_genome> and abundance_normalization=MG). When map_reference=genes_db, TPM is only available normalization. |
+| abundance_normalization | _TPM_ or _MG_ | Type of abundance normalization (gene abundance or transcripts): _TPM_ (Transcripts Per Kilobase Million) or _MG_ (Marker Genes) |
+| fetchMGs_dir | _path_ | Point to the directory where fetchMGs.pl is located (ONLY when `map_reference: MAG` or `map_reference: reference_genome` and `abundance_normalization: MG`). When `map_reference: genes_db`, _TPM_ is only available normalization. |
 
-#### Map reads to reference
-| Parameters       |                                      | Description                                                                               |
-|------------------|--------------------------------------|-------------------------------------------------------------------------------------------|
-| map_reference    | MAG, reference_genome  or genes_db | Select the mode that MIntO should be run depending on the input given by the user:        |
-| PATH_reference   | path                               | Point to the directory where all the publicly available genome’s directories are located (when map_reference=reference_genome) or point to the directory where gene catalog fasta file is located (when map_reference =genes_db). |
-| NAME_reference | str                               | File name of gene catalog fasta file. MIntO will generate bwa index with same name (when map_reference=genes_db). |
-| BWAindex_threads | int                                | Number of threads used by BWA to generate the index.                                      |
-| BWAindex_memory: | int                                | Number of GBs per thread used by BWA to generate the index.                               |
-| BWA_threads      | int                                | Number of threads used by BWA.                                                            |
-| BWA_memory       | int                                | Number of GBs per thread used by BWA.                                                     |
-| ILLUMINA         | list                                     | List of Illumina samples that will be aligned individually to the reference..             |
+`gene_abundance.smk` can be run using `snakemake`:
 
-gene_abundance.smk script can be run like:
-- snakemake --snakefile <PathToMIntO>/smk/gene_abundance.smk --quiet --cluster "qsub -pe smp {threads} -l h_vmem={resources.mem}G -N {name} -cwd" --latency-wait 30 --jobs <int> --configfile <working_dir>/<omics>/mapping.yaml --use-conda --conda-prefix <PathToTmpCondaEnv>/tmp
+    snakemake --snakefile <PathToMIntO>/MIntO/smk/gene_abundance.smk --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" --use-conda --keep-going --latency-wait 60 --jobs 4 --configfile <working_dir>/<omics>/mapping.yaml --conda-prefix <PathToTmpCondaEnv>/tmp 
 
-### Parameters used in integration.smk should be included in data_integration.yaml
 
-| Parameters              |                                      | Description                                                                |
+### Parameters used in data_integration.smk should be included in data_integration.yaml
+
+| Parameters              |           Value                           | Description                                                                |
 |-------------------------|--------------------------------------|----------------------------------------------------------------------------|
-| alignment_identity      | int                                |                                                                            |
-| abundance_normalization | TPM or MG                          | Type of abundance normalization (gene abundance or transcripts): TPM (Transcripts Per Kilobase Million) or MG (Marker Genes)|
-| map_reference           | MAG, reference_genome or genes_db| Select the mode that MIntO should be run depending on the input given by the user. |
-| MERGE_memory            | int                                | Number of threads used to generate the gene and function profiles.         |
-| MERGE_threads           | int                                | Number of GBs per thread used  to generate the gene and function profiles. |
-| ANNOTATION_file         | path                               | Point to the file with gene annotations (when map_reference=genes_db). Columns should correspond to type of annotation and rows should correspond to gene IDs.|
-| ANNOTATION_ids          | list                                     | Type of annotation list to generate function profiles. If map_reference= <MAG or reference_genome>, this list correspond to 'eggNOG.OGs','KEGG_Pathway','KEGG_Module','merged_KO','PFAMs','dbCAN.mod' and 'dbCAN.enzclass. The names should match the ANNOTATION_file column names.|
+| alignment_identity      | _int_  [default: 95] | min. sequence identity of alignment, in percentage, integer between 0 and 100; requires NM field to be present (**msamtools**)|
+| abundance_normalization | _TPM_ or _MG_                          | Type of abundance normalization (gene abundance or transcripts): _TPM_ (Transcripts Per Kilobase Million) or _MG_ (Marker Genes)|
+| map_reference           | _MAG_, _reference_genome_ or _genes_db_| Select the mode that MIntO should be run depending on the input given by the user. |
+| MERGE_memory            | _int_ | Number of threads used to generate the gene and function profiles.         |
+| MERGE_threads           | _int_ | Number of GBs per thread used  to generate the gene and function profiles. |
+| ANNOTATION_file         | _path_ | Point to the file with gene annotations (ONLY when `map_reference: genes_db`). Columns should correspond to type of annotation and rows should correspond to gene IDs.|
+| ANNOTATION_ids          | _list_ | List annotation IDs matching to generate function profiles. When `map_reference: MAG` or `map_reference: reference_genome`, this list correspond to: 'eggNOG_OGs','KEGG_Pathway','KEGG_Module','merged_KO','PFAMs','dbCAN.mod' and 'dbCAN.enzclass. The names should match the ANNOTATION_file column names.|
 
-integration.smk script can be run like:
-- snakemake --snakefile <PathToMIntO>/smk/integration.smk --quiet --cluster "qsub -pe smp {threads} -l h_vmem={resources.mem}G -N {name} -cwd" --latency-wait 30 --jobs <int> --configfile <working_dir>/data_integration.yaml --use-conda --conda-prefix <PathToTmpCondaEnv>/tmp
+`data_integration.smk` can be run using `snakemake`:
 
-Further analyses can be done using the output files. MIntO generates three different types of table: 
+    snakemake --snakefile <PathToMIntO>/MIntO/smk/data_integration.smk --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" --use-conda --keep-going --latency-wait 60 --jobs 4 --configfile <working_dir>/data_integration.yaml --conda-prefix <PathToTmpCondaEnv>/tmp 
+
+### Visualisation and outputs
+Further analyses can be done using the output files. MIntO generates three different types of table at `/working_dir/outputs`:: 
 - (1) assembly-free and assembly-based taxonomic profiles
-- (2) gene profiles, including the gene IDs (generated by Prokka (Beghini et al. 2021; Seemann 2014) when selecting assembly-dependent mode or sequence IDs when choosing assembly-free mode) and normalized gene abundance, transcript or expression
+- (2) gene profiles, including the gene IDs (generated by **Prokka** when selecting assembly-dependent mode or sequence IDs when choosing assembly-free mode) and normalized gene abundance, transcript or expression
 - (3) function profiles per database, including the function IDs, function description and function abundance, transcript or expression normalized counts. For an easier downstream analysis of these data, phyloseq objects are generated for the taxonomic, gene and function profiles.
 
 MIntO also outputs several plots as preliminary results to help the user in the downstream analysis: 
-- (1) relative abundance of the top 15 genera from the assembly-free taxonomic profile (Figure 2A)
-- (2) PCoA plots using the taxonomy (Figure 2B), gene profiles (Figure 4A) or function profiles (Figure 4B) from the different databases
-- (3) summary of genes and features per function database that are expressed in the data (Figure 3).
+- (1) [relative abundance of the top 15 genera from the assembly-free taxonomic profile](https://github.com/arumugamlab/MIntO/blob/main/tutorial/visualization/motus_rel.Top15genera.png) 
+- (2) PCoA plots using the taxonomy, [gene profiles](https://github.com/arumugamlab/MIntO/blob/main/tutorial/visualization/GE.PCoA-bray.png)  or [function profiles](https://github.com/arumugamlab/MIntO/blob/main/tutorial/visualization/FE.dbCAN.enzclass.PCoA-bray.png) from the different databases.
+- (3) summary of genes and features per function database that are expressed in the data.
+
+> **Note:** After running MIntO, remember to delete the local directories (`/mypath/tmp/IBD_tutorial_metaG`, `/mypath/tmp/IBD_tutorial_metaT` and `/mypath/tmp/IBD_tutorial_integration`)
 
 
 ## Contributors
