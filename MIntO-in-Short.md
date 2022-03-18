@@ -17,7 +17,7 @@ MIntO (Microbiome Integrated Meta-Omics) is a highly versatile pipeline that use
 You can see MIntO as a pipeline that is built along the way: 
 > only when a step is finished without errors, the user can fill out the required configuration file to launch the next step.
 
-MIntO requires a configuration file as an input which includes several parameters used in each step by `snakemake` (i.e. number of available threads, memory). 
+MIntO requires a configuration file as an input which includes several parameters used in each step by `snakemake` (e.g. number of available threads, memory limit). 
 Each configuration file is generated when running the previous `snakemake` script. The configuration file should be partially filled out by the user with the correct parameters and required paths.
 
 The configuration files are generated in the generated in the `working_dir/omics` (specified by the user). Only the last configuration file `data_integration.yaml`, required to run `data_integration.smk` will be created in the `working_dir` folder, because it uses both metagenomics and metatranscriptomics outputs from the previous runs. 
