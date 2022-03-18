@@ -24,7 +24,7 @@ The configuration files are generated in the `working_dir/omics` (specified by t
 
 ---
 **PRECIOUS TIP:**
-Having separate `yaml` files and `snakemake` scripts for running the pipeline is useful. For example, when the user already has high-quality reads, `assembly`, `mapping` or `gene abundance` can be directly launched, skipping the first steps of the pipeline. 
+Having separate `yaml` files and `snakemake` scripts for running the pipeline is useful. For example, when the user already has high-quality reads, `assembly.smk` or `gene abundance.smk` can be directly launched, skipping the first steps of the pipeline. 
 **Depending on user's preference and available data, MIntO can be used in different ways!** 
 
 
