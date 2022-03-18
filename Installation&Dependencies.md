@@ -33,10 +33,13 @@ MIntO uses several databases that can be downloaded using the smk script `depend
 
 In this case, the user has only to specify the number of threads and GB per threads to use when downloading the databases and indexing the rRNA database. 
 
-The snakemake file can be launched like this
+> We benchmarked MIntO using a 64-bit Linux server with 2x AMD EPYC 7742 64-Core processors and 2 TB of memory. When restricting snakemake to use 10GB of memory and 96 CPUs, the running time was 160 minutes:
 
-    snakemake --snakefile MIntO/smk/dependencies.smk --cluster "qsub -pe smp {threads} -l h_vmem={resources.mem}G -N {name} -cwd" --latency-wait 30 --jobs <int> --configfile <PathToConfigFile>dependencies.yaml --use-conda --conda-prefix tmp
+The snakemake file can be launched like this:
 
+    snakemake --snakefile MIntO/smk/dependencies.smk --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" --use-conda --restart-times 0 --keep-going --latency-wait 60  --jobs 4 --configfile <PathToMIntO>/MIntO/configuration/dependencies.yaml --conda-prefix /mypath/MIntO/tmp_env
+
+> You can add `-np` to the snakemake command line for a **dry run**
 
 ## Manual download 
 
