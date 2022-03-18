@@ -7,17 +7,17 @@ MIntO (Microbiome Integrated Meta-Omics) is a highly versatile pipeline that use
 
 **3.** Recovery of MAGs and taxonomic annotation (`assembly.smk`, `binning_preparation.smk` and `mags_generation.smk`) 
   
-* only run in _genome-based assembly-dependent_ mode
+> ONLY run in _genome-based assembly-dependent_ mode
 
 **4.** Gene prediction and functional annotation (`gene_annotation.smk`)
 
-* only run in _genome-based_ modes
+> ONLY run in _genome-based_ modes
 
 **5.** Alignment and normalization (`gene_abundance.smk`)
 
-    **a.** _genome-based_ mode: recovered MAG or publicly available genomes
+   **a.** _genome-based_ mode: read alignment to recovered MAG or publicly available genomes
 
-    **a.** _gene-based_ mode: gene catalog
+   **b.** _gene-based_ mode: read alignment to gene catalog
 
 **6.** Integration: Gene and functional profiling (`data_integration.smk`)
 
