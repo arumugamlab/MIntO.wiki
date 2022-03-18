@@ -1,10 +1,12 @@
 ## Example 
+> MIntO has been installed and the pipeline dependencies have been downloaded at `/mypath/MIntO` (take a look at [installation&dependencies](https://github.com/arumugamlab/MIntO/wiki/Installation&Dependencies)). 
 
 For this tutorial, we are going to use a subset of 10 gut microbiome samples, matching Illumina metagenomic (**metaG**) and metatranscriptomic (**metaT**) data, to illustrate the use of MIntO. 
 - **metaG** samples are composed of 7.7 million of inserts (between 628,436 and 834,494 inserts)
 - **metaT** samples are composed of 11.5 million of inserts (between 466,724 and 1,602,400 inserts)
 
-> MIntO has been installed and the pipeline dependencies have been downloaded at `/mypath/MIntO` (take a look at [installation&dependencies](https://github.com/arumugamlab/MIntO/wiki/Installation&Dependencies)). 
+> The subset of 10 gut microbiome samples is available at `/mypath/MIntO/tutorial/IBD_tutorial_raw`. 
+
 
 We benchmarked MIntO using a 64-bit Linux server with 2x AMD EPYC 7742 64-Core processors and 2 TB of memory. When restricting snakemake to use 700GB of memory and 96 CPUs, the running time was as follows (5 hours in total):
 
@@ -20,53 +22,53 @@ We benchmarked MIntO using a 64-bit Linux server with 2x AMD EPYC 7742 64-Core p
 The subset of 10 metagenomes from the ​​Inflammatory Bowel Disease Multi’omics Database (IBDMDB) correspond to two participants with Crohn’s disease, (`CD1` and `CD2`). 
    Samples from `CD1`: CD136, CD138, CD140, CD142, CD146.
 
-    /mypath/tutorial_raw/metaG/CD136/CD136.1.fq.gz
-    /mypath/tutorial_raw/metaG/CD136/CD136.2.fq.gz
-    /mypath/tutorial_raw/metaG/CD138/CD138.1.fq.gz
-    /mypath/tutorial_raw/metaG/CD138/CD138.2.fq.gz
-    /mypath/tutorial_raw/metaG/CD140/CD140.1.fq.gz
-    /mypath/tutorial_raw/metaG/CD140/CD140.2.fq.gz
-    /mypath/tutorial_raw/metaG/CD142/CD142.1.fq.gz
-    /mypath/tutorial_raw/metaG/CD142/CD142.2.fq.gz
-    /mypath/tutorial_raw/metaG/CD146/CD146.1.fq.gz
-    /mypath/tutorial_raw/metaG/CD146/CD146.2.fq.gz
+    /mypath/IBD_tutorial_raw/metaG/CD136/CD136.1.fq.gz
+    /mypath/IBD_tutorial_raw/metaG/CD136/CD136.2.fq.gz
+    /mypath/IBD_tutorial_raw/metaG/CD138/CD138.1.fq.gz
+    /mypath/IBD_tutorial_raw/metaG/CD138/CD138.2.fq.gz
+    /mypath/IBD_tutorial_raw/metaG/CD140/CD140.1.fq.gz
+    /mypath/IBD_tutorial_raw/metaG/CD140/CD140.2.fq.gz
+    /mypath/IBD_tutorial_raw/metaG/CD142/CD142.1.fq.gz
+    /mypath/IBD_tutorial_raw/metaG/CD142/CD142.2.fq.gz
+    /mypath/IBD_tutorial_raw/metaG/CD146/CD146.1.fq.gz
+    /mypath/IBD_tutorial_raw/metaG/CD146/CD146.2.fq.gz
  
    Samples from `CD2`: CD237, CD238, CD240, CD242 and CD244.
 
-    /mypath/tutorial_raw/metaG/CD237/CD237.1.fq.gz
-    /mypath/tutorial_raw/metaG/CD237/CD237.2.fq.gz
-    /mypath/tutorial_raw/metaG/CD238/CD238.1.fq.gz
-    /mypath/tutorial_raw/metaG/CD238/CD238.2.fq.gz
-    /mypath/tutorial_raw/metaG/CD240/CD240.1.fq.gz
-    /mypath/tutorial_raw/metaG/CD240/CD240.2.fq.gz
-    /mypath/tutorial_raw/metaG/CD242/CD242.1.fq.gz
-    /mypath/tutorial_raw/metaG/CD242/CD242.2.fq.gz
-    /mypath/tutorial_raw/metaG/CD244/CD244.1.fq.gz
-    /mypath/tutorial_raw/metaG/CD244/CD244.2.fq.gz
+    /mypath/IBD_tutorial_raw/metaG/CD237/CD237.1.fq.gz
+    /mypath/IBD_tutorial_raw/metaG/CD237/CD237.2.fq.gz
+    /mypath/IBD_tutorial_raw/metaG/CD238/CD238.1.fq.gz
+    /mypath/IBD_tutorial_raw/metaG/CD238/CD238.2.fq.gz
+    /mypath/IBD_tutorial_raw/metaG/CD240/CD240.1.fq.gz
+    /mypath/IBD_tutorial_raw/metaG/CD240/CD240.2.fq.gz
+    /mypath/IBD_tutorial_raw/metaG/CD242/CD242.1.fq.gz
+    /mypath/IBD_tutorial_raw/metaG/CD242/CD242.2.fq.gz
+    /mypath/IBD_tutorial_raw/metaG/CD244/CD244.1.fq.gz
+    /mypath/IBD_tutorial_raw/metaG/CD244/CD244.2.fq.gz
    
    And their respective metatranscriptomes for both participants:
 
-    /mypath/tutorial_raw/metaT/CD136/CD136.1.fq.gz
-    /mypath/tutorial_raw/metaT/CD136/CD136.2.fq.gz
-    /mypath/tutorial_raw/metaT/CD138/CD138.1.fq.gz
-    /mypath/tutorial_raw/metaT/CD138/CD138.2.fq.gz
-    /mypath/tutorial_raw/metaT/CD140/CD140.1.fq.gz
-    /mypath/tutorial_raw/metaT/CD140/CD140.2.fq.gz
-    /mypath/tutorial_raw/metaT/CD142/CD142.1.fq.gz
-    /mypath/tutorial_raw/metaT/CD142/CD142.2.fq.gz
-    /mypath/tutorial_raw/metaT/CD146/CD146.1.fq.gz
-    /mypath/tutorial_raw/metaT/CD146/CD146.2.fq.gz
+    /mypath/IBD_tutorial_raw/metaT/CD136/CD136.1.fq.gz
+    /mypath/IBD_tutorial_raw/metaT/CD136/CD136.2.fq.gz
+    /mypath/IBD_tutorial_raw/metaT/CD138/CD138.1.fq.gz
+    /mypath/IBD_tutorial_raw/metaT/CD138/CD138.2.fq.gz
+    /mypath/IBD_tutorial_raw/metaT/CD140/CD140.1.fq.gz
+    /mypath/IBD_tutorial_raw/metaT/CD140/CD140.2.fq.gz
+    /mypath/IBD_tutorial_raw/metaT/CD142/CD142.1.fq.gz
+    /mypath/IBD_tutorial_raw/metaT/CD142/CD142.2.fq.gz
+    /mypath/IBD_tutorial_raw/metaT/CD146/CD146.1.fq.gz
+    /mypath/IBD_tutorial_raw/metaT/CD146/CD146.2.fq.gz
  
-    /mypath/tutorial_raw/metaT/CD237/CD237.1.fq.gz
-    /mypath/tutorial_raw/metaT/CD237/CD237.2.fq.gz
-    /mypath/tutorial_raw/metaT/CD238/CD238.1.fq.gz
-    /mypath/tutorial_raw/metaT/CD238/CD238.2.fq.gz
-    /mypath/tutorial_raw/metaT/CD240/CD240.1.fq.gz
-    /mypath/tutorial_raw/metaT/CD240/CD240.2.fq.gz
-    /mypath/tutorial_raw/metaT/CD242/CD242.1.fq.gz
-    /mypath/tutorial_raw/metaT/CD242/CD242.2.fq.gz
-    /mypath/tutorial_raw/metaT/CD244/CD244.1.fq.gz
-    /mypath/tutorial_raw/metaT/CD244/CD244.2.fq.gz
+    /mypath/IBD_tutorial_raw/metaT/CD237/CD237.1.fq.gz
+    /mypath/IBD_tutorial_raw/metaT/CD237/CD237.2.fq.gz
+    /mypath/IBD_tutorial_raw/metaT/CD238/CD238.1.fq.gz
+    /mypath/IBD_tutorial_raw/metaT/CD238/CD238.2.fq.gz
+    /mypath/IBD_tutorial_raw/metaT/CD240/CD240.1.fq.gz
+    /mypath/IBD_tutorial_raw/metaT/CD240/CD240.2.fq.gz
+    /mypath/IBD_tutorial_raw/metaT/CD242/CD242.1.fq.gz
+    /mypath/IBD_tutorial_raw/metaT/CD242/CD242.2.fq.gz
+    /mypath/IBD_tutorial_raw/metaT/CD244/CD244.1.fq.gz
+    /mypath/IBD_tutorial_raw/metaT/CD244/CD244.2.fq.gz
    
    **To Remember:**
 
@@ -148,7 +150,7 @@ Additionally, when **omics: metaG**, a _taxonomic profiling_ will be performed. 
 
 Before running `QC_2.smk`, the user has to finish to fill out the `QC_2.yaml` file with the threads and parameters required to run `Trimmomatic` , `BWA` and specify the path to the host genome FASTA file (here we will use /mypath/MIntO/tutorial/build_hg18_subset.fna).
 
-When **omics: metaG**, the user has to select the software to generate the taxonomic profiling (`MetaPhlan` or `mOTUs2`). In this tutorial we selected `mOTUs2` (**motus_rel**). Take a look at the complete `QC_2.yaml` file [here](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaG/QC_2.yaml).
+When **omics: metaG**, the user has to select the software to generate the [taxonomic profiling](https://github.com/arumugamlab/MIntO/wiki/Old-README-file-original#assembly-free-taxonomy-profiling-when---metag-in-working_dirmetagqc_2yaml) (`MetaPhlan` or `mOTUs2`). In this tutorial, the high-filtered reads are profiled by `mOTUs2` (**motus_rel**, relative abundance). Take a look at the complete `QC_2.yaml` file [here](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaG/QC_2.yaml).
 
 Once the configuration file have been filled out for **metaG**, `QC_2.smk` can be launched: 
 
@@ -220,7 +222,7 @@ The `gene_annotation.smk` script can be launched if genomes are used as referenc
 
 If you are using a set of reference genomes (_genome-based assembly-free_ mode), the user should provide genomes as FASTA files `.fna`, genome features as GFF files `.gff`, and amino acid sequences of protein-coding genes as FASTA files `.faa`. Also, the reference genomes should be organise with a structure identical to the one that `MIntO` generates when running `mags_generation.yaml`. 
 
-E.g., the files distribution for two reference genomes downloaded to `mypath/genomes_database` should have this distribution:
+E.g.: the files distribution for two reference genomes downloaded to `mypath/genomes_database` should have this distribution:
 
     genomes_database
         genome1
@@ -283,7 +285,7 @@ You can run `data_integration.smk` like this:
    **Note:**
 This step has to be run once!
 
-### STEP7: Visualization and outputs
+### STEP7: Visualisation and outputs
 All the relevant outputs for the user will be generated in the folder `/mypath/IBD_tutorial_output/outputs`:
 
  - [assembly-free](https://github.com/arumugamlab/MIntO/blob/main/tutorial/visualization/motus_rel.Top15genera.png) and assembly-based taxonomic profiles 
