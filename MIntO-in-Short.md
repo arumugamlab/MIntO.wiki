@@ -20,7 +20,7 @@ You can see MIntO as a pipeline that is built along the way:
 MIntO requires a configuration file as an input which includes several parameters used in each step by `snakemake` (e.g. number of available threads, memory limit). 
 Each configuration file is generated when running the previous `snakemake` script. The configuration file should be partially filled out by the user with the correct parameters and required paths.
 
-The configuration files are generated in the generated in the `working_dir/omics` (specified by the user). Only the last configuration file `data_integration.yaml`, required to run `data_integration.smk` will be created in the `working_dir` folder, because it uses both metagenomics and metatranscriptomics outputs from the previous runs. 
+The configuration files are generated in the `working_dir/omics` (specified by the user). Only the last configuration file `data_integration.yaml`, required to run `data_integration.smk` will be created in the `working_dir` folder, because it uses both metagenomics (metaG) and metatranscriptomics (metaT) outputs from the previous runs. 
 
 ---
 **PRECIOUS TIP:**
