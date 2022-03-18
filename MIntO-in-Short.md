@@ -5,19 +5,25 @@ MIntO (Microbiome Integrated Meta-Omics) is a highly versatile pipeline that use
 
 **2.** Assembly-free taxonomy profiling (`QC_2.smk`)
 
-3. Recovery of MAGs and taxonomic annotation (`assembly.smk`, `binning_preparation.smk` and `mags_generation.smk`) 
-  * only run in _genome-based assembly-dependent_ mode
-4. Gene prediction and functional annotation (`gene_annotation.smk`)
-  * only run in _genome-based_ modes
-5. Alignment and normalization (`gene_abundance.smk`)
+**3.** Recovery of MAGs and taxonomic annotation (`assembly.smk`, `binning_preparation.smk` and `mags_generation.smk`) 
+  
+* only run in _genome-based assembly-dependent_ mode
 
-   A. _genome-based_ mode: recovered MAG or publicly available genomes
+**4.** Gene prediction and functional annotation (`gene_annotation.smk`)
 
-   B. _gene-based_ mode: gene catalog
+* only run in _genome-based_ modes
 
-6. Integration: Gene and functional profiling (`data_integration.smk`)
-  * _Assembly-dependent_ or _assembly-free_ modes
-7. Visualization and reporting
+**5.** Alignment and normalization (`gene_abundance.smk`)
+
+   **A.** _genome-based_ mode: recovered MAG or publicly available genomes
+
+   **B.** _gene-based_ mode: gene catalog
+
+**6.** Integration: Gene and functional profiling (`data_integration.smk`)
+
+* _Assembly-dependent_ or _assembly-free_ modes
+
+**7.** Visualization and reporting
 
 You can see MIntO as a pipeline that is built along the way: 
 > only when a step is finished without errors, the user can fill out the required configuration file to launch the next step.
