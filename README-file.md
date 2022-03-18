@@ -14,171 +14,110 @@ MIntO implementation and automation are achieved by Snakemake (Mölder et al. 20
 - Docker and Conda environments to ensure version control of the different libraries 
 - Modular design to enable the user to choose between three available modes based on the input data and the experiment design, including de novo assembly.
 
-## Dependencies
-
-MIntO has two dependencies: Conda and FetchMGs
-
-### FetchMGs installation 
-FetchMGs can be downloaded and installed following the instruction at https://github.com/motu-tool/fetchMGs
-
-### Anaconda installation
-Anaconda can be downloaded and installed following the instructions at https://docs.conda.io/projects/conda/en/latest/user-guide/install/index.html
-Please note:
-- We tested our pipeline on a 64-bit Linux system using Anaconda3. 
-- In order to download and install Anaconda, there should be a minimum of 3 GB disk space.
-- After installing conda, please close the console for the changes to be active. You might have to open a new terminal.
-
-### Snakemake installation
-Snakemake can be downloaded and installed using Conda, following the instructions at https://snakemake.readthedocs.io/en/stable/getting_started/installation.html
-
-### Download Databases
-In addition, MIntO uses several databases that can be downloaded using the smk script dependencies.smk and dependencies.yaml (located in MIntO/data/), where the user has to specify the number of threads and GB per threads to use when downloading the databases and indexing the rRNA database. 
-
-- snakemake --snakefile <PathToMIntO>/smk/dependencies.smk --quiet --cluster "qsub -pe smp {threads} -l h_vmem={resources.mem}G -N {name} -cwd" --latency-wait 30 --jobs <int> --configfile <PathToConfigFile>dependencies.yaml --use-conda --conda-prefix <PathToTmpCondaEnv>/tmp
-
-However, the user can also dowload the required databases manually:
-- Before running QC_2.smk for the first time, SortMeRNA database has to be downloaded. MIntO will index the rRNA database.
-  - SortMeRNA databases can be downloaded here:  https://github.com/biocore/sortmerna/tree/master/data/rRNA_databases
- 
-- Before running gene_annotation.smk for the first time, there are three databases to download/install: emapperdb, KOfam database and dbcan database
-  - EggNOG-mapper tool - https://github.com/eggnogdb/eggnog-mapper/.
-  
-    Download emapperdb using download_eggnog_data.py available at https://github.com/eggnogdb/eggnog-mapper/
-    
-    The emapperdb should be downloaded to <PathToMIntO>/data/eggnog_data/data
-    
-    conda create env <PathToMIntO>/envs/py38_env.yml --name <CondaEnvName>
-    conda activate <CondaEnvName>
-    python3 download_eggnog_data.py --data_dir <PathToMIntO>/data/eggnog_data/data/ -P -M -f
-
-  - KofamScan tool - https://github.com/takaram/kofam_scan.
-
-    Download KOfam database from ftp://ftp.genome.jp/pub/db/kofam/ and decompress it. 
-    
-    The profile HMMs in profiles/ directory should be copied to MIntO/data/kofam_db/profiles and ko_list file should be copied to MIntO/data/kofam_db/
-
-  - dbCAN2 tool - https://github.com/linnabrown/run_dbcan
-  
-    Follow instructions to install database in https://github.com/linnabrown/run_dbcan
-  
-    The generated files should be copied to MIntO/data/dbCAN_db/
-
-## Three modes
-
-The modular design of MIntO enables the user to run the pipeline using three available modes based on the input data and the experiment design: 
-- Genome-based assembly-dependent mode recovers MAGs from metagenomics samples. The required inputs are metagenomic and/or metatranscriptomic raw reads and Snakemake configuration file for QC_1.smk
-- Genome-based assembly-free mode uses publicly available genomes provided by the user. In addition to genome-based assembly-dependent requirements, the user should provide as input the genomes as fasta files, genome features as GFF files, and amino acid sequences of protein-coding genes as fasta files.
-- Gene-catalog-based assembly-free requires a gene catalog provided by the user. In addition to genome-based assembly-dependent requirements, the user should provide as input the gene-based database.
-
-## Structure
-MIntO can be divided into seven major steps, which will be discussed in the next paragraphs using our analysis of example data (Figure 1A):
-- Quality control and preprocessing (QC_1.smk and QC_2.smk) 
-- Assembly-free taxonomy profiling (QC_2.smk)
-- Recovery of MAGs and taxonomic annotation (assembly.smk, binning-preparation.smk and mags_generation.smk) 
-  - only run in genome-based assembly-dependent mode
-- Gene prediction and functional annotation (gene_annotation.smk)
-  - only run in genome-based modes
-- Alignment and normalization (gene_abundance.smk)
-  - genome-based mode: recovered MAG or publicly available genomes
-  - gene-based mode: gene catalog
-- Integration: Gene and function profiling (integration.smk)
-  - assembly-dependent or assembly-free modes
-- Visualization and reporting
-
-In the three modes, the pipeline workflow includes quality control and preprocessing; assembly-free taxonomy profiling of high quality metagenomic reads by identifying phylogenetic markers; alignment and normalization; integration: gene and function profiling; and visualization and reporting. The gene prediction and functional annotation step is run using the recovered MAGs or publicly available genomes. 
+> In the three modes, the pipeline workflow includes quality control and preprocessing; assembly-free taxonomy profiling of high quality metagenomic reads by identifying phylogenetic markers; alignment and normalization; integration: gene and function profiling; and visualization and reporting. The gene prediction and functional annotation step is run using the recovered MAGs or publicly available genomes. 
 
 ## Requirements
 
-Before running MIntO, each pair of reads should be grouped per sample ID in a separate directory with the corresponding sample ID name. FASTQ input files should be gzipped compressed with the .1.fq.gz extension for forward reads and .2.fq.gz extension for reverse reads. The same sample ID in metaG and metaT is required to match the data and generate the gene and function expression profiles.
+> MIntO expects each pair of reads should be grouped per sample ID in a separate directory with the corresponding sample ID name.
+> MIntO expects FASTQ input files gzipped compressed with the extentions `.1.fq.gz` and `.2.fq.gz` for the forward and reverse reads, respectively!
+> MIntO expects the same sample ID in metaG and metaT reads to match the data and generate the gene and function expression profiles.
+> [Here](https://github.com/arumugamlab/MIntO/wiki/MIntO-Tutorial#example) there is an example
 
-MIntO requires a configuration file as an input which includes several parameters used in each step by the .smk script. Each configuration file is generated when running the previous .smk script, but they should be filled in by the user.. A template of the required configuration file to run QC_1.smk can be found at MIntO/data/QC_1.yaml. 
+MIntO requires a configuration file as an input which includes several parameters used in each step by the `.smk script`. Each configuration file is generated when running the previous `.smk script`, but they should be filled out by the user. Take a look into [QC_1.yaml](https://github.com/arumugamlab/MIntO/blob/main/configuration/QC_1.yaml) configuration file, which is required to run the first step with `QC_1.smk`. 
 
 ## Configuration files parameters
 
 ### General settings used in most of the steps:
 
-| Parameters     |   | Description                                                                                                                                                                               |
+| Parameters     |  Value  | Description                                                                                                                                                                               |
 |-------------|---|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| PROJECT     | str  | Name of the project.                                                                                                                                                                               |
-| working_dir |  path | Path to the directory where MIntO generates the output directories and files.                                                                                                                      |
-| omics       | metaG or metaT | Type of reads used as input. ‘metaG’ for metagenomic reads. ‘metaT’ for metatranscriptomic reads.                                                                                                  |
-| local_dir   | path  | Local directory where temporary files are generated while Snakemake rules are run. These temporary files are deleted when the rule is finished.                                                    |
-| minto_dir   | path  | Location where MIntO has been downloaded.                                                                                                                                                          |
-| METADATA    | path/file | Plain text metadata file with the first 3 columns as: sample ID, conditions and sample alias. This file is used to generate the output plots. If no metadata is provided, the sample IDs are used. |
+| PROJECT     | _str_  | Name of the project.                                                                                                                                                                               |
+| working_dir |  _path_ | Path where MIntO will generate the output directories and files.                                                                                                                      |
+| omics       | _metaG_ or _metaT_ | Type of reads used as input. **metaG** for metagenomic reads. **metaT** for metatranscriptomic reads.                                                                                                  |
+| local_dir   | _path_  | Local directory where temporary files are generated while Snakemake rules are run. These temporary files are deleted when the rule has finished.                                                    |
+| minto_dir   | _path_  | Location where MIntO has been downloaded and installed.                                                                                                                                                          |
+| METADATA    | _path/file_ | Plain text metadata file with the first 3 columns as: sample ID, conditions and sample alias. This file is used to generate the output plots. If no metadata is provided, the sample IDs are used. |
 
 ### Parameters used in QC_1.smk should be included in QC_1.yaml
-In the pre-processing of metaG and metaT data, the first step is the quality reads filtering. In order to keep as many sequences as possible, the raw reads are filtered first by sequencing adapters and low quality bases using Trimmomatic  v0.39. The distribution of the cumulative reads per base position on all the trimmed by quality paired-read fastq files can be checked in:
+In the pre-processing of metaG and metaT data, the first step is the quality reads filtering. In order to keep as many sequences as possible, the raw reads are filtered first by sequencing adapters and low quality bases using **Trimmomatic**. The distribution of the cumulative reads per base position on all the trimmed by quality paired-read fastq files can be checked in:
 
-<working_dir>/output/1-trimmed/<omics>._cumulative_read_lenght_cutoff.pdf
+`working_dir/output/1-trimmed/[metaG/metaT]._cumulative_read_lenght_cutoff.pdf`
 
-| Parameters           |                            | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| Parameters           |            Value                | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 |----------------------|----------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| raw_reads_dir        | path                       | Directory where the raw paired-reads are located. Each pair of reads should be grouped per sample ID in a separate directory with the corresponding sample ID name. FASTQ input files should be gzipped compressed with the .1.fq.gz extension for forward reads and .2.fq.gz extension for reverse reads.                                                                                                                                                                                                                                           |
-| trimmomatic_adaptors | <adapters.fa, False or Skip> | adapters.fa, sequence adapters file path to be used by Trimmomatic. False, if there is no sequence adapters file, a custom script retrieves the adapters by selecting the most abundant index in the first 10,000 headers of the raw fastq files. The user should provide two files: a fasta file with the adapter sequences named as {omics}.adapters.fa.in and a file with the list of headers in {omics}.adapters.fa.in. This file should be called {omics}.palindrome.list. Skip, skip this step if adapter sequences have already been removed. |
-| perc_remaining_reads | int [default 95]           | The MINLEN parameter in Trimmomatic (used in QC_2.smk) is used to remove the reads that are too short. This cutoff is estimated as the maximum length above which a predefined percentage of the reads from the previous step are retained. f the estimated read length cutoff is below 50bp, trimmomatic will use 50bp as the minimum sequence length.                                                                                                                                                                                              |
-| TRIMMOMATIC_threads  | int                        | Number of threads used to run Trimmomatic.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| TRIMMOMATIC_memory   | int                        | Number of GBs used to run Trimmomatic per thread.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| ILLUMINA             |                            | List of sample IDs. The names should match with directories in the raw_reads_dir parameter.                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| raw_reads_dir        | _path_                       | Directory where the raw paired-reads are located. Each pair of reads should be grouped per sample ID in a separate directory with the corresponding sample ID name. FASTQ input files should be gzipped compressed with the _.1.fq.gz_ extension for forward reads and _.2.fq.gz_ extension for reverse reads.                                                                                                                                                                                                                                           |
+| trimmomatic_adaptors | _adapters.fa_, _False_ or _Skip_ | **adapters.fa**, sequence adapters file path to be used by **Trimmomatic**. **False**, if there is no sequence adapters file, a custom script retrieves the adapters by selecting the most abundant index in the first 10,000 headers of the raw fastq files. The user should provide two files: a fasta file with the adapter sequences named as _`omics.adapters.fa.in`_ and a file with the list of headers in _`omics.adapters.fa.in`_. This file should be called _`omics.palindrome.list`_ (Replace omics by metag or metaT!). **Skip**, do not run this step if adapter sequences have already been removed. |
+| perc_remaining_reads | _int_ [default: _95_]           | The _MINLEN_ parameter in **Trimmomatic** (used in QC_2.smk) is used to remove the reads that are too short. This cutoff is estimated as the maximum length above which a predefined percentage of the reads from the previous step are retained. If the estimated read length cutoff is below _50bp_, trimmomatic will use 50bp as the minimum sequence length.                                                                                                                                                                                              |
+| TRIMMOMATIC_threads  | _int_                        | Number of threads used to run **Trimmomatic**.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| TRIMMOMATIC_memory   | _int_                        | Number of GBs used to run **Trimmomatic** per thread.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| ILLUMINA             | _list_                           | List of sample IDs. The names should match with the sample directories in the _raw_reads_dir_ parameter.                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 
-QC_1.smk script can be run like:
+> [Here](https://github.com/arumugamlab/MIntO/wiki/MIntO-Tutorial#step1-quality-control---part-1) you can see how ILLUMINA list should look like and a completed [QC_1.yaml](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaG/QC_1.yaml).
 
-- snakemake --snakefile <PathToMIntO>/smk/QC_1.smk --quiet --cluster "qsub -pe smp {threads} -l h_vmem={resources.mem}G -N {name} -cwd" --latency-wait 30 --jobs <int> --configfile <PathToConfigFile>QC1.yaml --use-conda --conda-prefix <PathToTmpCondaEnv>/tmp
+`QC_1.smk` can be run using `snakemake`:
+
+    snakemake --snakefile <PathToMIntO>/MIntO/smk/QC_1.smk --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" --use-conda --restart-times 0 --keep-going --latency-wait 60 --jobs 4 --configfile <PathToMIntO>/MIntO/configuration/QC_1.yaml --conda-prefix <PathToTmpCondaEnv>/tmp 
 
 ### Parameters used in QC_2.smk should be included in QC_2.yaml
-In the pre-processing of metaG and metaT data, the second step is the read length filtering. In order to keep as many sequences as possible, the raw reads are filtered by read length using Trimmomatic  v0.39 and the MINLEN parameter calculated in QC_1.smk. 
-MetaG high-quality filtered reads can be profiled by MetaPhlAn3 or mOTUs2. To explore the similarities and dissimilarities of the data, the relative abundance of the species composition is used to generate two outputs: (1) the 15 most abundant genera across the samples, and (2) a principal-coordinate analysis (PCoA) using Bray Curtis distance generated in this directory:
-<working_dir>/output/6-taxa_profile/
+In the pre-processing of metaG and metaT data, the second step is the read length filtering. In order to keep as many sequences as possible, the raw reads are filtered by read length using **Trimmomatic** and the _MINLEN_ parameter calculated in `QC_1.smk`. 
+**metaG** high-quality filtered reads can be profiled by **MetaPhlAn3** or **mOTUs2**. To explore the similarities and dissimilarities of the data, the relative abundance of the species composition is used to generate two outputs: (1) the [15 most abundant genera](https://github.com/arumugamlab/MIntO/blob/main/tutorial/visualization/motus_rel.Top15genera.png) across the samples, and (2) a principal-coordinate analysis (PCoA) using Bray Curtis distance generated in this directory:
+`working_dir/output/6-taxa_profile/`
 
-MIntO generates the required configuration file in <working_dir>/<omics>/QC_2.yaml
+MIntO generates the required configuration file at `working_dir/omics/QC_2.yaml`
 
-#### Pre-processing - length reads filtering. Trimmomatic filters sequences by read length
+#### Pre-processing - length reads filtering.
+> Trimmomatic filters sequences by read length
 
-| Parameters          |     | Description                                                                                                                           |
+| Parameters          |  Value   | Description                                                                                                                           |
 |---------------------|-----|---------------------------------------------------------------------------------------------------------------------------------------|
-| TRIMMOMATIC_threads | int | Number of threads used by Trimmomatic                                                                                                 |
-| TRIMMOMATIC_memory  | int | Number of GBs used by Trimmomatic per thread                                                                                          |
-| TRIMMOMATIC_minlen  | int | It is automatically filled. Notice that changing this parameter will affect the already established perc_remaining_reads in QC_1.yaml |
+| TRIMMOMATIC_threads | _int_ | Number of threads used by **Trimmomatic**                                                                                                 |
+| TRIMMOMATIC_memory  | _int_ | Number of GBs used by **Trimmomatic** per thread                                                                                          |
+| TRIMMOMATIC_minlen  | _int_ | It is automatically filled. Notice that changing this parameter will affect the already established _perc_remaining_reads_ in `QC_1.yaml` |
 
-#### Pre-processing - host genome filtering. BWA maps reads to the host genome and the mapped reads are excluded from the FASTQ files by  Mseqtools.
+#### Pre-processing - host genome filtering.
+>BWA maps reads to the host genome and the mapped reads are excluded from the FASTQ files by  mseqtools.
 
-| Parameters       |     | Description                           |
+| Parameters       |   Value  | Description                           |
 |------------------|-----|---------------------------------------|
-| BWA_host_threads | int | Number of threads used by BWA.        |
-| BWA_host_memory  | int | Number of GBs used by BWA per thread. |
+| BWA_host_threads | _int_ | Number of threads used by **BWA**.        |
+| BWA_host_memory  | _int_ | Number of GBs used by **BWA** per thread. |
 
-#### Assembly-free taxonomy profiling. When <omics> = metaG, in <working_dir>/metaG/QC_2.yaml
+#### Assembly-free taxonomy profiling. 
+> When `omics: metaG`, in `working_dir/metaG/QC_2.yaml`
 
-| Parameters   |                                     | Description                                                                                                                                                                                                  |
+| Parameters   |             Value                        | Description                                                                                                                                                                                                  |
 |--------------|-------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| TAXA_threads | int                               | Number of threads used by the profiling tool                                                                                                                                                                 |
-| TAXA_memory  | int                               | Number of GBs per thread used by the profiling tool                                                                                                                                                          |
-| taxa_profile | <metaphlan, motus_rel or motus_raw> | High-quality filtered reads will be profiled by default with MetaPhlAn3 (metaphlan). An alternative tool is mOTUs2 in two different modes: relative abundance (motus_rel) or absolute abundance (motus_raw). |
+| TAXA_threads | _int_                               | Number of threads used by the profiling tool.                                                                                                                                                                 |
+| TAXA_memory  | _int_                               | Number of GBs per thread used by the profiling tool.                                                                                                                                                          |
+| taxa_profile | _metaphlan_, _motus_rel_ or _motus_raw_ | High-quality filtered reads will be profiled by default with **MetaPhlAn3** (_metaphlan_). An alternative tool is **mOTUs2** in two different modes: relative abundance (_motus_rel_) or absolute abundance (_motus_raw_). |
 
-#### Assembly-free taxonomy profiling. When <omics> = metaT, in <working_dir>/metaG/QC_2.yaml
+#### Assembly-free taxonomy profiling.
+> When `omics: metaT`, in `working_dir/metaT/QC_2.yaml`
 
-| Parameters        |        | Description                                                                       |
+| Parameters        |   Value     | Description                                                                       |
 |-------------------|--------|-----------------------------------------------------------------------------------|
-| sortmeRNA_threads | int  | Number of threads used by sortMeRNA.                                              |
-| sortmeRNA_memory  | int  | Number of GBs per thread used by sortMeRNA.                                       |
-| sortmeRNA_db      | path | Location where the SortMeRNA databases will be downloaded          |
-| sortmeRNA_db_idx  | path | Location where MIntO will output the indexed SortMeRNA databases and will be used |
+| sortmeRNA_threads | _int_  | Number of threads used by **sortMeRNA**.                                              |
+| sortmeRNA_memory  | _int_  | Number of GBs per thread used by **sortMeRNA**.                                       |
+| sortmeRNA_db      | _path_ | Location where the **SortMeRNA** rRNA database has been downloaded          |
+| sortmeRNA_db_idx  | _path_ | Path to the indexed rRNA database. If the rRNA database is not indexed, point to the location where MIntO will output the indexed **SortMeRNA** rRNA database database |
 
 
-QC_2.smk script can be run like:
+`QC_2.smk` can be run using `snakemake`:
 
-- snakemake --snakefile <PathToMIntO>/smk/QC_2.smk --quiet --cluster "qsub -pe smp {threads} -l h_vmem={resources.mem}G -N {name} -cwd" --latency-wait 30 --jobs <int> --configfile <working_dir>/<omics>/QC2.yaml --use-conda --conda-prefix <PathToTmpCondaEnv>/tmp
+    snakemake --snakefile <PathToMIntO>/MIntO/smk/QC_2.smk --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" --use-conda --restart-times 0 --keep-going --latency-wait 60 --jobs 4 --configfile <working_dir>/<omics>/QC_2.yaml --conda-prefix <PathToTmpCondaEnv>/tmp 
 
-### Parameters used in assembly.smk should be included in assemblies.yaml
 
-MIntO approach to reconstruct MAGs from high-quality host-free reads exploits metaG assembly of single samples as well as co-assembly of pre-defined sample groups followed by binning preparation and contig binning. 
+### Parameters used in assembly.smk should be included in assembly.yaml
 
-The assembly can be as input short-reads, long-reads or a combination of both (hybrid).
+MIntO approach to reconstruct MAGs from high-quality host-free reads exploits **metaG** _individual-assembly_ of samples as well as _co-assembly_ of pre-defined sample groups followed by _binning preparation_ and _contig binning_. 
 
-MIntO generates the required configuration file in <working_dir>/<omics>/assemblies.yaml
+The assembly can be as input _short-reads_, _long-reads_ or a combination of both (_hybrid_).
+
+MIntO generates the required configuration file in `working_dir/omics/assembly.yaml`
 
 #### MetaSPAdes settings - For the individual assembly of short-reads or hybrid reads.
 
-| Parameters                |                            | Description                                                                                                             |
+| Parameters                |         Value                   | Description                                                                                                             |
 |---------------------------|----------------------------|-------------------------------------------------------------------------------------------------------------------------|
 | METASPADES_qoffset        | <33 or 64> [default: auto] | PHRED quality offset in the input reads (33 or 64)                                                                      |
 | METASPADES_threads        | int                      | Number of threads used by MetaSPADES                                                                                    |
