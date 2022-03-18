@@ -259,8 +259,9 @@ MIntO generates the required configuration file in `working_dir/[metaG/metaT]/ma
 
 #### BWA-MEM2 Alignment
 > Alignment of **metaG** or **metaT** reads to reference.
-| Parameters       |               Value                       | Description                                                                               |
-|------------------|--------------------------------------|-------------------------------------------------------------------------------------------|
+
+| Parameters              |   Value  | Description|
+|-------------------------|-----|------------------------------------------------------------------------------------------------------------------------------|
 | map_reference    | _MAG_, _reference_genome_ or _genes_db_ | Select the mode that MIntO should be run depending on the input given by the user.|
 | PATH_reference   | _path_ | Point to the directory where all the publicly available genome’s directories are located (`map_reference: reference_genome`) or point to the directory where gene catalog FASTA file is located (`map_reference: _genes_db_`).|
 | NAME_reference | _str_ | File name of gene catalog FASTA file. MIntO will index it with same name by BWA (ONLY when `map_reference: _genes_db_`). |
@@ -273,7 +274,7 @@ MIntO generates the required configuration file in `working_dir/[metaG/metaT]/ma
 #### Alignment filtering
 > Filter BWA alignments by **msamtools**.
 
-| Parameters              |   Value  | Description                                                                                                                  |
+| Parameters              |   Value  | Description|
 |-------------------------|-----|------------------------------------------------------------------------------------------------------------------------------|
 | msamtools_filter_length | _int_ [default: 50] | min. length of alignment.                                                                                       |
 | alignment_identity      | _int_ [default: 95]| min. sequence identity of alignment, in percentage, integer between 0 and 100; requires NM field to be present. |
@@ -317,7 +318,7 @@ MIntO also outputs several plots as preliminary results to help the user in the 
 - (2) PCoA plots using the taxonomy, [gene profiles](https://github.com/arumugamlab/MIntO/blob/main/tutorial/visualization/GE.PCoA-bray.png)  or [function profiles](https://github.com/arumugamlab/MIntO/blob/main/tutorial/visualization/FE.dbCAN.enzclass.PCoA-bray.png) from the different databases.
 - (3) summary of genes and features per function database that are expressed in the data.
 
-> **Note:** After running MIntO, remember to delete the local directories (`/mypath/tmp/IBD_tutorial_metaG`, `/mypath/tmp/IBD_tutorial_metaT` and `/mypath/tmp/IBD_tutorial_integration`)
+> **Note:** After running MIntO, remember to delete the local directories (`local_dir`)
 
 
 ## Contributors
