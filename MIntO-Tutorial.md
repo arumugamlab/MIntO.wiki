@@ -1,8 +1,8 @@
 ## Example 
 
 For this tutorial, we are going to use a subset of 10 gut microbiome samples, matching Illumina metagenomic (`metaG`) and metatranscriptomic (**metaG**) data, to illustrate the use of MIntO. 
-- **metaG**) samples are composed of 7.7 million of inserts (between 628,436 and 834,494 inserts)
-- **metaT**) samples are composed of 11.5 million of inserts (between 466,724 and 1,602,400 inserts)
+- **metaG** samples are composed of 7.7 million of inserts (between 628,436 and 834,494 inserts)
+- **metaT** samples are composed of 11.5 million of inserts (between 466,724 and 1,602,400 inserts)
 
 > MIntO has been installed and the pipeline dependencies have been downloaded at `/mypath/MIntO` (take a look at [installation&dependencies](https://github.com/arumugamlab/MIntO/wiki/Installation&Dependencies)). 
 
