@@ -5,8 +5,9 @@ For this tutorial, we are going to use a subset of 10 gut microbiome samples, ma
 - **metaG** samples are composed of 7.7 million of inserts (between 628,436 and 834,494 inserts)
 - **metaT** samples are composed of 11.5 million of inserts (between 466,724 and 1,602,400 inserts)
 
-> The subset of 10 gut microbiome samples is available at Zenodo (IBD_tutorial_raw).  
-
+> The subset of 10 gut microbiome samples is available at Zenodo (IBD_tutorial_raw).
+> `IBD_tutorial_raw.tar.gz` comprises the raw reads to run this tutorial!
+> `IBD_tutorial_output.tar.gz` comprises the output, after running MIntO.  
 
 We benchmarked MIntO using a 64-bit Linux server with 2x AMD EPYC 7742 64-Core processors and 2 TB of memory. When restricting snakemake to use 700GB of memory and 96 CPUs, the running time was as follows (5 hours in total):
 
@@ -77,7 +78,7 @@ Samples from `CD1`: CD136, CD138, CD140, CD142, CD146.
 > MIntO expects FASTQ input files gzipped compressed with the extentions `.1.fq.gz` and `.2.fq.gz` for the forward and reverse reads, respectively!
 > MIntO expects the same sample ID in metaG and metaT reads to match the data and generate the gene and function expression profiles.
 
-Here, we are going to retrieve the MAGs from these metagenomes (_genome-based assembly-dependent_ mode). Let's go! 
+This samples have been filtered from the original ones and only include reads matching to 5 genomes (_Faecalibacterium prausnitzii_, _Parabacteroides distasonis_, _Bacteroides fragilis_, _Ruminococcus bromii_ and **Bacteroides_uniformis**). Here, we are going to retrieve these MAGs from the metagenomes (_genome-based assembly-dependent_ mode). Let's go! 
 
 
 ### STEP1: Quality Control - Part 1
