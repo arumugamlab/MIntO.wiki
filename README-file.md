@@ -315,9 +315,9 @@ Further analyses can be done using the output files. MIntO generates three diffe
 - (3) function profiles per database, including the function IDs, function description and function abundance, transcript or expression normalized counts. For an easier downstream analysis of these data, phyloseq objects are generated for the taxonomic, gene and function profiles.
 
 MIntO also outputs several plots as preliminary results to help the user in the downstream analysis: 
-- (1) [relative abundance of the top 15 genera from the assembly-free taxonomic profile](https://github.com/arumugamlab/MIntO/blob/main/tutorial/visualization/motus_rel.Top15genera.png) 
-- (2) PCoA plots using the taxonomy, [gene profiles](https://github.com/arumugamlab/MIntO/blob/main/tutorial/visualization/GE.PCoA-bray.png)  or [function profiles](https://github.com/arumugamlab/MIntO/blob/main/tutorial/visualization/FE.dbCAN.enzclass.PCoA-bray.png) from the different databases.
-- (3) summary of genes and features per function database that are expressed in the data.
+- (1) [relative abundance of the top 15 genera from the assembly-free taxonomic profile](https://github.com/arumugamlab/MIntO/blob/main/tutorial/visualization/motus_rel.Top15genera.pdf) 
+- (2) PCoA plots using the taxonomy, [gene profiles](https://github.com/arumugamlab/MIntO/blob/main/tutorial/visualization/GE.PCoA-bray.pdf)  or [function profiles](https://github.com/arumugamlab/MIntO/blob/main/tutorial/visualization/FE.dbCAN.enzclass.PCoA-bray.pdf) from the different databases.
+- (3) [summary of genes and features](https://github.com/arumugamlab/MIntO/blob/main/tutorial/visualization/GE_FE_features.pdf) per function database that are expressed in the data.
 
 > **Note:** After running MIntO, remember to delete the local directories (`local_dir`)
 
