@@ -7,7 +7,6 @@ For this tutorial, we are going to use a subset of 10 gut microbiome samples, ma
 
 > The subset of 10 gut microbiome samples is available at [Zenodo](https://doi.org/10.5281/zenodo.6369313).
 > * `IBD_tutorial_raw.tar.gz` comprises the raw reads to run this tutorial!
-
 > * `IBD_tutorial_output.tar.gz` comprises the output, after running MIntO.  
 
 We benchmarked MIntO using a 64-bit Linux server with 2x AMD EPYC 7742 64-Core processors and 2 TB of memory. When restricting snakemake to use 700GB of memory and 96 CPUs, the running time was as follows (5 hours in total):
