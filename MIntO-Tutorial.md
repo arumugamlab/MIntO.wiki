@@ -5,7 +5,7 @@ For this tutorial, we are going to use a subset of 10 gut microbiome samples, ma
 - **metaG** samples are composed of 7.7 million of inserts (between 628,436 and 834,494 inserts)
 - **metaT** samples are composed of 11.5 million of inserts (between 466,724 and 1,602,400 inserts)
 
-> The subset of 10 gut microbiome samples is available at Zenodo (IBD_tutorial_raw).
+> The subset of 10 gut microbiome samples is available at [Zenodo](https://doi.org/10.5281/zenodo.6369313).
 > `IBD_tutorial_raw.tar.gz` comprises the raw reads to run this tutorial!
 > `IBD_tutorial_output.tar.gz` comprises the output, after running MIntO.  
 
