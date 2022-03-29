@@ -84,9 +84,9 @@ This samples have been filtered from the original ones and only include reads ma
 ### STEP1: Quality Control - Part 1
 QC_1 stands for Quality Control 1, to first remove sequencing adapters and low quality bases! 
 
-`QC_1.smk` requires the configuration file `QC_1.yaml` which has to be filled out by the user. You can find this configuration file at `/mypath/MIntO/configuration/QC1.yaml` and the one used to run this tutorial [here](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaG/QC_1.yaml)! 
+`QC_1.smk` requires the configuration file `QC_1.yaml` which has to be filled out by the user. You can find this configuration file at `/mypath/MIntO/configuration/QC_1.yaml` and the one used to run this tutorial [here](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaG/QC_1.yaml)! 
 
-We will take a look into the `# General settings` and `# ILLUMINA` sections, please find out more about other parameters included in `QC_1.yaml` [here](https://github.com/arumugamlab/MIntO/wiki/Old-README-file#parameters-used-in-qc_1smk-should-be-included-in-qc_1yaml).
+We will take a look into the `# General settings` and `# ILLUMINA` sections, please find out more about other parameters included in `QC_1.yaml` [here](https://github.com/arumugamlab/MIntO/wiki/README-file#parameters-used-in-qc_1smk-should-be-included-in-qc_1yaml).
 
 `# General settings` for **metaG**:
 
@@ -152,7 +152,7 @@ Additionally, when **omics: metaG**, a _taxonomic profiling_ will be performed. 
 
 Before running `QC_2.smk`, the user has to finish to fill out the `QC_2.yaml` file with the threads and parameters required to run `Trimmomatic` , `BWA` and specify the path to the host genome FASTA file (here we will use /mypath/MIntO/tutorial/build_hg18_subset.fna).
 
-When **omics: metaG**, the user has to select the software to generate the [taxonomic profiling](https://github.com/arumugamlab/MIntO/wiki/Old-README-file-original#assembly-free-taxonomy-profiling-when---metag-in-working_dirmetagqc_2yaml) (`MetaPhlan` or `mOTUs2`). In this tutorial, the high-filtered reads are profiled by `mOTUs2` (**motus_rel**, relative abundance). Take a look at the complete `QC_2.yaml` file [here](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaG/QC_2.yaml).
+When **omics: metaG**, the user has to select the software to generate the [taxonomic profiling](https://github.com/arumugamlab/MIntO/wiki/README-file-original#assembly-free-taxonomy-profiling-when---metag-in-working_dirmetagqc_2yaml) (`MetaPhlan` or `mOTUs2`). In this tutorial, the high-filtered reads are profiled by `mOTUs2` (**motus_rel**, relative abundance). Take a look at the complete `QC_2.yaml` file [here](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaG/QC_2.yaml).
 
 Once the configuration file have been filled out for **metaG**, `QC_2.smk` can be launched: 
 
@@ -279,7 +279,7 @@ Finally, we arrived to the last part of MIntO... the most important! Where the d
 The [`data_integration.yaml`](https://github.com/arumugamlab/MIntO/blob/main/configuration/data_integration.yaml) is generated at `/mypath/IBD_tutorial_output/`.
 
 The complete `data_integration.yaml` file for this tutorial is [here](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/data_integration.yaml).
-> In `data_integration.yaml`, omics has to be metaG_metaT in the `# General parameters` in order to integrate metaG and metaT results! Read more about the required parameters [here](https://github.com/arumugamlab/MIntO/wiki/Old-README-file#parameters-used-in-integrationsmk-should-be-included-in-data_integrationyaml).
+> In `data_integration.yaml`, omics has to be metaG_metaT in the `# General parameters` in order to integrate metaG and metaT results! Read more about the required parameters [here](https://github.com/arumugamlab/MIntO/wiki/README-file#parameters-used-in-integrationsmk-should-be-included-in-data_integrationyaml).
 
 You can run `data_integration.smk` like this:
     snakemake --snakefile /mypath/MIntO/smk/data_integration.smk --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" --use-conda --restart-times 0 --keep-going --latency-wait 60 --jobs 4 --configfile /mypath/IBD_tutorial_output/data_integration.yaml --conda-prefix /mypath/MIntO/tmp_env
