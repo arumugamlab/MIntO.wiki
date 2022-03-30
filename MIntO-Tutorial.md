@@ -1,4 +1,4 @@
-## Example 
+## Before starting 
 > MIntO has been installed and the pipeline dependencies have been downloaded at `/mypath/MIntO` (take a look at [installation&dependencies](https://github.com/arumugamlab/MIntO/wiki/Installation&Dependencies)). 
 
 For this tutorial, we are going to use a subset of 10 gut microbiome samples, matching Illumina metagenomic (**metaG**) and metatranscriptomic (**metaT**) data, to illustrate the use of MIntO. 
@@ -81,7 +81,7 @@ Samples from `CD1`: CD136, CD138, CD140, CD142, CD146.
 This samples have been filtered from the original ones and only include reads matching to 5 genomes (_Faecalibacterium prausnitzii_, _Parabacteroides distasonis_, _Bacteroides fragilis_, _Ruminococcus bromii_ and **Bacteroides_uniformis**). Here, we are going to retrieve these MAGs from the metagenomes (_genome-based assembly-dependent_ mode). Let's go! 
 
 
-### STEP1: Quality Control - Part 1
+## STEP1: Quality Control - Part 1
 QC_1 stands for Quality Control 1, to first remove sequencing adapters and low quality bases! 
 
 `QC_1.smk` requires the configuration file `QC_1.yaml` which has to be filled out by the user. You can find this configuration file at `/mypath/MIntO/configuration/QC_1.yaml` and the one used to run this tutorial [here](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaG/QC_1.yaml)! 
@@ -144,7 +144,7 @@ For **metaT**, the `QC_1.smk` can be launched with the configuration file pointi
 
 After `QC_1.smk` finishes to run, MIntO generates the directory `/mypath/IBD_tutorial_output/metaG` (or `/mypath/IBD_tutorial_output/metaT`) and `QC_2.yaml` configuration file (partially filled out) to run the next step for each `omics`. [Here](https://github.com/arumugamlab/MIntO/blob/main/configuration/QC_2.yaml) you can see how it looks like. 
 
-### STEP2: Quality Control - Part 2
+## STEP2: Quality Control - Part 2
 The second part of the quality control is to remove reads that are too short and delete host-derived sequences.
 > The samples from this tutorial come from human fecal metagenomes already filtered by host-derived sequences. Thus, there is no need to index  the entire human genome (build hg38) and map the reads to it. For a fast test on how this step works, we will map the reads to a subset of the human genome (/mypath/MIntO/tutorial/build_hg18_subset.fna)
 
@@ -168,7 +168,7 @@ To launch `QC_2.smk` for metatranscriptomics, just change `--configfile /mypath/
 
 After the second quality control (`QC_2.smk`), the configuration file [`assmebly.yaml`](https://github.com/arumugamlab/MIntO/blob/main/configuration/assmebly.yaml) will be ONLY generated in the `/mypath/IBD_tutorial_output/metaG` directory. 
 
-### STEP3: Assembly and binning preparation (ONLY FOR METAG)
+## STEP3: Assembly and binning preparation (ONLY FOR METAG)
 This step assembles `metaG` reads into contigs and prepares them for the next step, which is the recovery of Metagenomic Assembled Genomes (MAGs). This step is only required in the _genome-based assembly-dependent_ mode.
 
 **Note:**
@@ -216,7 +216,7 @@ The complete `mags_generation.yaml` file for this tutorial is [here](https://git
     snakemake --snakefile /mypath/MIntO/smk/mags_generation.smk --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" --use-conda --restart-times 0 --keep-going --latency-wait 60 --jobs 4 --configfile /mypath/IBD_tutorial_output/metaG/mags_generation.yaml --conda-prefix /mypath/MIntO/tmp_env
 
 
-### STEP5: Annotation of genes and mapping
+## STEP5: Annotation of genes and mapping
 The configuration file [mapping.yaml](https://github.com/arumugamlab/MIntO/blob/main/configuration/mapping.yaml) will be generated after running `QC_2.smk`. STEP4 can be skipped if the reads are mapped to reference genomes or to a gene catalog without retrieving the MAGs. 
 This configuration file can be found in both `/mypath/IBD_tutorial_output/metaG` and `/mypath/IBD_tutorial_output/metaT` directories, which is used by `gene_annotation.smk` and `gene_abundace.smk`. 
 
@@ -273,7 +273,7 @@ When running the _gene-catalog based assembly-free_ mode (e.g. using the IGC), t
 
 Once `gene_abundance.smk` has finished to run, the configuration file [`data_integration.yaml`](https://github.com/arumugamlab/MIntO/blob/main/configuration/data_integration.yaml) will be available at `/mypath/IBD_tutorial_output/`.
 
-### STEP6: Data integration
+## STEP6: Data integration
 Finally, we arrived to the last part of MIntO... the most important! Where the data from `metaG` and `metaT` are integrated together.
 
 The [`data_integration.yaml`](https://github.com/arumugamlab/MIntO/blob/main/configuration/data_integration.yaml) is generated at `/mypath/IBD_tutorial_output/`.
@@ -287,7 +287,7 @@ You can run `data_integration.smk` like this:
    **Note:**
 This step has to be run once!
 
-### STEP7: Visualisation and outputs
+## STEP7: Visualisation and outputs
 All the relevant outputs for the user will be generated in the folder `/mypath/IBD_tutorial_output/outputs`:
 
  - assembly-free and assembly-based taxonomic profiles 
