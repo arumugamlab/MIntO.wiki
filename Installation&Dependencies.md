@@ -30,8 +30,10 @@ Snakemake can be downloaded and installed using `Conda`, following [these instru
 
 ## Automatic download (suggested!)
 MIntO uses several databases that can be downloaded using the smk script `dependencies.smk` and `dependencies.yaml` (check it [here](https://snakemake.readthedocs.io/en/stable/getting_started/installation.html)). 
+With `dependencies.smk` also the necessary environments to run all the pipeline will be downloaded and installed in the pathway the user wants them (in this case `/mypath/MIntO/tmp_env`). 
+**By default MIntO runs [vamb](https://github.com/RasmussenLab/vamb) without GPU, but if you want to use the GPU, please modify the environment `vamb.yaml` as your need**
 
-In this case, the user has only to specify the number of threads and GB per threads to use when downloading the databases and indexing the rRNA database. 
+To run `dependencies.smk` the user has only to specify the number of threads and GB per threads to use when downloading the databases and indexing the rRNA database. 
 
 > We benchmarked MIntO using a 64-bit Linux server with 2x AMD EPYC 7742 64-Core processors and 2 TB of memory. When restricting snakemake to use 10GB of memory and 96 CPUs, the running time was 160 minutes:
 
@@ -40,6 +42,18 @@ The snakemake file can be launched like this:
     snakemake --snakefile MIntO/smk/dependencies.smk --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" --use-conda --restart-times 0 --keep-going --latency-wait 60  --jobs 4 --configfile <PathToMIntO>/MIntO/configuration/dependencies.yaml --conda-prefix /mypath/MIntO/tmp_env
 
 > You can add `-np` to the snakemake command line for a **dry run**
+
+
+### vamb.yaml environment
+As explained before, `dependencies.smk` installs also the necessary conda environments. 
+By default MIntO uses an environment for vamb without gpu specification, thus it will run without GPU. 
+If you are using a computer with GPU, please check [this file](https://github.com/arumugamlab/MIntO/blob/main/envs/vamb.yaml) and change it accordingly with your specifications :blush:
+
+
+> Please note: 
+> If you have cuda 11, you can try to uncomment the line in the `vamb.yaml`. It should work! 
+    
+
 
 ## Manual download 
 
