@@ -8,7 +8,7 @@ Also if you like MIntO and you use it during your analysis, don't forget to cite
 
 
 ## Table of content
-* **[MIntO in Short](https://github.com/arumugamlab/MIntO/wiki/MIntO-in-Short)** 
+* **[MIntO in a nutshell](https://github.com/arumugamlab/MIntO/wiki/MIntO-in-Short)** 
 * **[Installation&Dependencies](https://github.com/arumugamlab/MIntO/wiki/Installation&Dependencies)**
 * **[MIntO Tutorial](https://github.com/arumugamlab/MIntO/wiki/MIntO-tutorial)** 
 * **[README file](https://github.com/arumugamlab/MIntO/wiki/README-file)**
