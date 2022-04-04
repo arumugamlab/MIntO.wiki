@@ -46,7 +46,7 @@ The snakemake file can be launched like this:
 
 ### vamb.yaml environment
 As explained before, `dependencies.smk` installs also the necessary conda environments. 
-By default MIntO uses an environment for vamb without gpu specification, thus it will run without GPU. 
+By default, MIntO uses a conda environment for VAMB without GPU specification, thus it will run without GPU (`VAMB_GPU: no` in `mags_generation.yaml`). 
 If you are using a computer with GPU, please check [this file](https://github.com/arumugamlab/MIntO/blob/main/envs/vamb.yaml) and change it accordingly with your specifications :blush:
 
 
