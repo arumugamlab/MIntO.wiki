@@ -98,7 +98,7 @@ We will take a look into the `# General settings` and `# ILLUMINA` sections, ple
     omics: metaG # we are working with metaG
     local_dir: /mypath/tmp/IBD_tutorial_metaG   # Local directory on the server (were writing files is faster). The analysis will be performed there and then moved to {working_dir}. If you have no idea about what I am talking about, local_dir can be a temporal directory :) 
     minto_dir: /mypath/MIntO # path where you have installed MIntO
-    METADATA: /mypath/metadata/tutorial_metadata.txt
+    METADATA: /mypath/MIntO/tutorial/metadata/tutorial_metadata.txt
     raw_reads_dir: /mypath/IBD_tutorial_raw/metaG   # location of the raw reads for the metagenomes 
 
 `# General settings` for **metaT**:
@@ -111,7 +111,7 @@ We will take a look into the `# General settings` and `# ILLUMINA` sections, ple
     omics: metaT # we are working with metaT! 
     local_dir: /mypath/tmp/IBD_tutorial_metaT   # This local directory is different than the one for metaG
     minto_dir: /mypath/MIntO # path where you have installed MIntO
-    METADATA: /mypath/metadata/tutorial_metadata.txt 
+    METADATA: /mypath/MIntO/tutorial/metadata/tutorial_metadata.txt
     raw_reads_dir: /mypath/IBD_tutorial_raw/metaT   # location of the raw reads for the metatranscriptomes 
 
 > REMEMBER! Replace `/mypath/` with your path!
