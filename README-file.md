@@ -302,7 +302,7 @@ MIntO generates the required configuration file in `working_dir/[metaG/metaT]/ma
 | MERGE_memory            | _int_ | Number of threads used to generate the gene and function profiles.         |
 | MERGE_threads           | _int_ | Number of GBs per thread used  to generate the gene and function profiles. |
 | ANNOTATION_file         | _path_ | Point to the file with gene annotations (ONLY when `map_reference: genes_db`). Columns should correspond to type of annotation and rows should correspond to gene IDs.|
-| ANNOTATION_ids          | _list_ | List annotation IDs matching to generate function profiles. The names should match the ANNOTATION_file column names. When `map_reference: MAG` or `map_reference: reference_genome`, this list corresponds to: 'eggNOG_OGs','KEGG_Pathway','KEGG_Module','merged_KO','PFAMs','dbCAN.mod' and 'dbCAN.enzclass'.|
+| ANNOTATION_ids          | _list_ | List annotation IDs matching to generate function profiles. The names should match the ANNOTATION_file column names. When `map_reference: MAG` or `map_reference: reference_genome`, this list corresponds to: 'eggNOG_OGs','KEGG_Pathway','KEGG_Module','KEGG_KO','PFAMs','dbCAN.mod' and 'dbCAN.enzclass'.|
 
 `data_integration.smk` can be run using `snakemake`:
 
