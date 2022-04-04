@@ -20,6 +20,8 @@ We benchmarked MIntO using a 64-bit Linux server with 2x AMD EPYC 7742 64-Core p
 - gene_abundance.smk - 7 minutes
 - integration.smk - 5 minutes
 
+> Our recommendation is to use a 64-bit linux server with at least 8 CPUs and 64 GB RAM. More CPUs and memory will result in shorter execution in real time.
+
 The subset of 10 metagenomes from the ​​Inflammatory Bowel Disease Multi’omics Database (IBDMDB) correspond to two participants with Crohn’s disease, (`CD1` and `CD2`). 
 
 Samples from `CD1`: CD136, CD138, CD140, CD142, CD146.
