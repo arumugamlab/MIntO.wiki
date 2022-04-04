@@ -130,7 +130,7 @@ We will take a look into the `# General settings` and `# ILLUMINA` sections, ple
     - CD242
     - CD244
 
-Once the configuration file [QC_1.yaml] (https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaG/QC_1.yaml) has been filled out, `QC_1.smk` can be launched for **metaG** with:
+Once the configuration file [QC_1.yaml](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaG/QC_1.yaml) has been filled out, `QC_1.smk` can be launched for **metaG** with:
 
     snakemake --snakefile /mypath/MIntO/smk/QC_1.smk --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" --use-conda --restart-times 0 --keep-going --latency-wait 60 --jobs 4 --configfile /mypath/MIntO/tutorial/configuration/metaG/QC_1.yaml --conda-prefix /mypath/MIntO/tmp_env 
 
