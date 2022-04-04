@@ -35,7 +35,8 @@ With `dependencies.smk` also the necessary environments to run all the pipeline 
 
 To run `dependencies.smk` the user has only to specify the number of threads and GB per threads to use when downloading the databases and indexing the rRNA database. 
 
-> We benchmarked MIntO using a 64-bit Linux server with 2x AMD EPYC 7742 64-Core processors and 2TB of memory. When restricting snakemake to use 10GB of memory and 96 CPUs, the running time was 160 minutes:
+> We benchmarked MIntO using a 64-bit Linux server with 2x AMD EPYC 7742 64-Core processors and 2TB of memory. When restricting snakemake to use 10GB of memory and 96 CPUs, the running time was 160 minutes.
+> Our recommendation is to use a 64-bit linux server with at least 8 CPUs and 64 GB RAM. More CPUs and memory will result in shorter execution in real time.
 
 The snakemake file can be launched like this:
 
