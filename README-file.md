@@ -263,8 +263,8 @@ MIntO generates the required configuration file in `working_dir/[metaG/metaT]/ma
 | Parameters              |   Value  | Description|
 |-------------------------|-----|------------------------------------------------------------------------------------------------------------------------------|
 | map_reference    | _MAG_, _reference_genome_ or _genes_db_ | Select the mode that MIntO should be run depending on the input given by the user.|
-| PATH_reference   | _path_ | Point to the directory where all the publicly available genome’s directories are located (`map_reference: reference_genome`) or point to the directory where gene catalog FASTA file is located (`map_reference: _genes_db_`).|
-| NAME_reference | _str_ | File name of gene catalog FASTA file. MIntO will index it with same name by BWA (ONLY when `map_reference: _genes_db_`). |
+| PATH_reference   | _path_ | Point to the directory where all the publicly available genome’s directories are located (`map_reference: reference_genome`) or point to the directory where gene catalog FASTA file is located (`map_reference: genes_db`).|
+| NAME_reference | _str_ | File name of gene catalog FASTA file. MIntO will index it with same name by BWA (ONLY when `map_reference: genes_db`). |
 | BWAindex_threads | _int_ | Number of threads used by **BWA** to generate the index.                                      |
 | BWAindex_memory: | _int_ | Number of GBs per thread used by **BWA** to generate the index.                               |
 | BWA_threads      | _int_ | Number of threads used by **BWA**.                                                            |
