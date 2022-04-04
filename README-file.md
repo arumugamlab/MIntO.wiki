@@ -36,7 +36,7 @@ MIntO requires a configuration file as an input which includes several parameter
 | omics       | _metaG_ or _metaT_ | Type of reads used as input. **metaG** for metagenomic reads. **metaT** for metatranscriptomic reads.                                                                                                  |
 | local_dir   | _path_  | Local directory where temporary files are generated while Snakemake rules are run. These temporary files are deleted when the rule has finished.                                                    |
 | minto_dir   | _path_  | Location where MIntO has been downloaded and installed.                                                                                                                                                          |
-| METADATA    | _path/file_ or None | Plain text metadata file with the first 3 columns as: sample ID, conditions and sample alias. This file is used to generate the output plots. If no metadata is provided, the sample IDs are used. |
+| METADATA    | _path/file_ or None | Plain text metadata file with the first 3 columns as: sample ID, conditions and sample alias. This file is used to generate the output plots. If no metadata is provided (METADATA: None), the sample IDs are used. |
 
 ### Parameters used in QC_1.smk should be included in QC_1.yaml
 
