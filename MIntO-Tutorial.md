@@ -81,7 +81,14 @@ Samples from `CD1`: CD136, CD138, CD140, CD142, CD146.
 
 > MIntO expects the same sample ID in metaG and metaT reads to match the data and generate the gene and function expression profiles.
 
-This samples have been filtered from the original ones and only include reads matching to 5 genomes (_Faecalibacterium prausnitzii_, _Parabacteroides distasonis_, _Bacteroides fragilis_, _Ruminococcus bromii_ and **Bacteroides_uniformis**). Here, we are going to retrieve these MAGs from the metagenomes (_genome-based assembly-dependent_ mode). Let's go! 
+This samples have been filtered from the original ones and only include reads matching to 5 genomes:
+* _Faecalibacterium prausnitzii_
+* _Parabacteroides distasonis_
+* _Bacteroides fragilis_
+* _Ruminococcus bromii_
+* _Bacteroides_uniformis_ 
+
+Here, we are going to retrieve these MAGs from the metagenomes (_genome-based assembly-dependent_ mode). Let's go! 
 
 
 ## STEP1: Quality Control - Part 1
