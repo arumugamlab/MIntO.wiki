@@ -32,10 +32,9 @@ Snakemake can be downloaded and installed using `Conda`, following [these instru
 MIntO uses several databases that can be downloaded using the smk script `dependencies.smk` and the configuration file `dependencies.yaml`. 
 > Check the [dependencies.smk](https://github.com/arumugamlab/MIntO/blob/main/smk/dependencies.smk) and the [dependencies.yaml](https://github.com/arumugamlab/MIntO/blob/main/configuration/dependencies.yaml) files.
 
-The `dependencies.smk` smk script downloads and installs the necessary environments to run all the pipeline in the directory specified in `dependencies.yaml` (in this case `/mypath/MIntO/tmp_env`). 
-**By default MIntO runs [vamb](https://github.com/RasmussenLab/vamb) without GPU, but if you want to use the GPU, please modify the environment `vamb.yaml` as your need**
+The `dependencies.smk` smk script downloads and installs the necessary environments to run all the pipeline in the directory specified in `dependencies.yaml` (in this case `/mypath/MIntO/tmp_env`). In addition, the user has to specify the number of threads and GB per threads to use when downloading the databases and indexing the rRNA database. 
 
-To run `dependencies.smk` the user has only to specify the number of threads and GB per threads to use when downloading the databases and indexing the rRNA database. 
+** Note that MIntO runs [VAMB](https://github.com/RasmussenLab/vamb) without GPU by default. To use VAMB with GPU, please modify the environment `vamb.yaml` following the [instructions](https://github.com/arumugamlab/MIntO/wiki/Installation&Dependencies#vambyaml-environment)**
 
 > We benchmarked MIntO using a 64-bit Linux server with 2x AMD EPYC 7742 64-Core processors and 2TB of memory. When restricting snakemake to use 10GB of memory and 96 CPUs, the running time was 160 minutes.
 
