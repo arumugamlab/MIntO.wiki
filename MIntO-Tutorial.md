@@ -148,9 +148,9 @@ After `QC_1.smk` finishes to run, MIntO generates the directory `/mypath/IBD_tut
 
 ## STEP2: Quality Control - Part 2
 The second part of the quality control is to remove reads that are too short and delete host-derived sequences.
-> The samples from this tutorial come from human fecal metagenomes already filtered by host-derived sequences. Thus, there is no need to index  the entire human genome (build hg38) and map the reads to it. For a fast test on how this step works, we will map the reads to a subset of the human genome (/mypath/MIntO/tutorial/build_hg18_subset.fna)
+> The samples from this tutorial come from human fecal metagenomes already filtered by host-derived sequences. Thus, there is no need to index  the entire human genome (build hg38) and map the reads to it. For a fast test on how this step works, we will map the reads to a [subset of the human genome](https://github.com/arumugamlab/MIntO/blob/main/tutorial/build_hg18_subset.fna) (/mypath/MIntO/tutorial/build_hg18_subset.fna).
 
-Additionally, when **omics: metaG**, a _taxonomic profiling_ will be performed. However, when **omics: metaT**, _ribosomal RNA sequences_ will be depleted.
+Additionally, when **omics: metaG**, a _taxonomic profiling_ will be performed. However, when **omics: metaT**, _ribosomal RNA sequences_ will be depleted from the metaT reads.
 
 Before running `QC_2.smk`, the user has to finish to fill out the `QC_2.yaml` file with the threads and parameters required to run `Trimmomatic` , `BWA` and specify the path to the host genome FASTA file (here we will use /mypath/MIntO/tutorial/build_hg18_subset.fna).
 
