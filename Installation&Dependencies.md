@@ -8,17 +8,17 @@ You can clone MIntO repository in your computer. This can be easily done with:
 
 # Dependencies
 
-MIntO has two dependencies: `Conda` and `FetchMGs`
+MIntO has two dependencies: `Conda` and `FetchMGs`.
 
 ## FetchMGs installation 
-FetchMGs can be downloaded and installed following the instruction at https://github.com/motu-tool/fetchMGs
+FetchMGs can be downloaded and installed following the instruction at https://github.com/motu-tool/fetchMGs.
 
 ## Anaconda installation
-Anaconda can be downloaded and installed following [these instructions](https://docs.conda.io/projects/conda/en/latest/user-guide/install/index.html) 
+Anaconda can be downloaded and installed following [these instructions](https://docs.conda.io/projects/conda/en/latest/user-guide/install/index.html).
 
 > Please note: 
 > - We tested out pipeline on a 64-bit Linux system using Anaconda3. 
-> - In order to download and install Anaconda, there should be a minimum of 3 GB disk space on your disk
+> - In order to download and install Anaconda, there should be a minimum of 3 GB disk space on your disk.
 > - After installing conda, please close the console for the changes to be active. You might have to open a new terminal.
 
 
@@ -44,17 +44,17 @@ The snakemake file can be launched like this:
 
     snakemake --snakefile MIntO/smk/dependencies.smk --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" --use-conda --restart-times 0 --keep-going --latency-wait 60  --jobs 4 --configfile <PathToMIntO>/MIntO/configuration/dependencies.yaml --conda-prefix /mypath/MIntO/tmp_env
 
-> You can add `-np` to the snakemake command line for a **dry run**
+> You can add `-np` to the snakemake command line for a **dry run**.
 
 
 ### vamb.yaml environment
-As explained before, `dependencies.smk` installs also the necessary conda environments. 
-By default, MIntO uses a conda environment for VAMB without GPU specification, thus it will run without GPU (`VAMB_GPU: no` in `mags_generation.yaml`). 
-If you are using a computer with GPU, please check [this file](https://github.com/arumugamlab/MIntO/blob/main/envs/vamb.yaml) and change it accordingly with your specifications :blush:
+As explained before, `dependencies.smk` installs the necessary conda environments. 
+By default, MIntO uses a conda environment for VAMB without GPU specification, thus it will run without GPU (`VAMB_GPU: no` in `mags_generation.yaml` configuration file). 
+If you are using a computer with GPU, please check [this file](https://github.com/arumugamlab/MIntO/blob/main/envs/vamb.yaml) and change it accordingly with your specifications :blush:.
 
 
 > Please note: 
-> If you have cuda 11, you can try to uncomment the line in the `vamb.yaml`. It should work! 
+> If you have cuda 11, you can try to uncomment the lines in the `vamb.yaml`. It should work! 
     
 
 
