@@ -296,7 +296,7 @@ MIntO generates the required configuration file in `working_dir/[metaG/metaT]/ma
 
 | Parameters              |           Value                           | Description                                                                |
 |-------------------------|--------------------------------------|----------------------------------------------------------------------------|
-| omics       | _metaG_, _metaT_ or _metaG_metaT_| Type of reads used as input. **metaG** for metagenomic reads. **metaT** for metatranscriptomic reads. **metaG_metaT** for performing the inetgration of metaG and metaT reads.                                                                                                 |
+| omics       | _metaG_, _metaT_ or _metaG_metaT_| Type of reads used as input. **metaG** for metagenomic reads. **metaT** for metatranscriptomic reads. **metaG_metaT** for performing the integration of metaG and metaT reads.                                                                                                 |
 | alignment_identity      | _int_  [default: 95] | min. sequence identity of alignment, in percentage, integer between 0 and 100; requires NM field to be present (**msamtools**)|
 | abundance_normalization | _TPM_ or _MG_                          | Type of abundance normalization (gene abundance or transcripts): _TPM_ (Transcripts Per Kilobase Million) or _MG_ (Marker Genes)|
 | map_reference           | _MAG_, _reference_genome_ or _genes_db_| Select the mode that MIntO should be run depending on the input given by the user. |
