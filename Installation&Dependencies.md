@@ -47,7 +47,7 @@ The snakemake file can be launched like this:
 > You can add `-np` to the snakemake command line for a **dry run**.
 
 
-### vamb.yaml environment
+### VAMB environment (vamb.yaml)
 As explained before, `dependencies.smk` installs the necessary conda environments. 
 By default, MIntO uses a conda environment for VAMB without GPU specification, thus it will run without GPU (`VAMB_GPU: no` in `mags_generation.yaml` configuration file). 
 If you are using a computer with GPU, please check [this file](https://github.com/arumugamlab/MIntO/blob/main/envs/vamb.yaml) and change it accordingly with your specifications :blush:.
