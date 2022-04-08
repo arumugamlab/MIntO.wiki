@@ -96,4 +96,4 @@ The user should:
 
 The user should follow [these instructions](https://github.com/linnabrown/run_dbcan) to install the database. 
 
-The generated files should be then copied in `MIntO/data/dbCAN_db`
+The generated files should be then copied to `MIntO/data/dbCAN_db`
