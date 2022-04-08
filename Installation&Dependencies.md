@@ -1,14 +1,14 @@
 In order to use MIntO, you have to prepare all the necessary dependencies and to download the databases that the pipeline uses. 
 
 # Preliminary step 
-You have to clone MIntO repository in your computer. This can be easily done with:
+You can clone MIntO repository in your computer. This can be easily done with:
 
     git clone https://github.com/arumugamlab/MIntO.git
 
 
 # Dependencies
 
-MIntO has two dependencies: Conda and FetchMGs
+MIntO has two dependencies: `Conda` and `FetchMGs`
 
 ## FetchMGs installation 
 FetchMGs can be downloaded and installed following the instruction at https://github.com/motu-tool/fetchMGs
