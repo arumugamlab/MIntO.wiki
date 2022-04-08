@@ -19,7 +19,7 @@ Anaconda can be downloaded and installed following [these instructions](https://
 > Please note: 
 > - We tested out pipeline on a 64-bit Linux system using Anaconda3. 
 > - In order to download and install Anaconda, there should be a minimum of 3 GB disk space on your disk
-> - After installing conda, please close the console for the changes to be active. You might gave to open a new terminal.
+> - After installing conda, please close the console for the changes to be active. You might have to open a new terminal.
 
 
 ## Snakemake installation
