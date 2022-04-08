@@ -105,11 +105,11 @@ We will take a look into the `# General settings` and `# ILLUMINA` sections, ple
     ######################
     PROJECT: IBD_tutorial   # a significant name for you
     working_dir: /mypath/IBD_tutorial_output   # path where MIntO will generate the outputs and folders
-    omics: metaG # we are working with metaG
-    local_dir: /mypath/tmp/IBD_tutorial_metaG   # Local directory on the server (were writing files is faster). The analysis will be performed there and then moved to {working_dir}. If you have no idea about what I am talking about, local_dir can be a temporal directory :) 
+    omics: metaG # we are working with metaG samples!
+    local_dir: /mypath/tmp/IBD_tutorial_metaG   # Local directory on the server (where writing files is faster). The analysis will be performed there and then moved to {working_dir}. If you have no idea about what I am talking about, local_dir can be a temporal directory :) 
     minto_dir: /mypath/MIntO # path where you have installed MIntO
     METADATA: /mypath/MIntO/tutorial/metadata/tutorial_metadata.txt
-    raw_reads_dir: /mypath/IBD_tutorial_raw/metaG   # location of the raw reads for the metagenomes 
+    raw_reads_dir: /mypath/IBD_tutorial_raw/metaG   # location of the metaG raw reads
 
 `# General settings` for **metaT**:
 
@@ -118,11 +118,11 @@ We will take a look into the `# General settings` and `# ILLUMINA` sections, ple
     ######################
     PROJECT: IBD_tutorial
     working_dir: /mypath/IBD_tutorial_output   # Same path than the one for metaG
-    omics: metaT # we are working with metaT! 
+    omics: metaT # we are working with metaT samples! 
     local_dir: /mypath/tmp/IBD_tutorial_metaT   # This local directory is different than the one for metaG
     minto_dir: /mypath/MIntO # path where you have installed MIntO
     METADATA: /mypath/MIntO/tutorial/metadata/tutorial_metadata.txt
-    raw_reads_dir: /mypath/IBD_tutorial_raw/metaT   # location of the raw reads for the metatranscriptomes 
+    raw_reads_dir: /mypath/IBD_tutorial_raw/metaT   # location of the meetaT raw reads 
 
 > REMEMBER! Replace `/mypath/` with your path!
 
@@ -140,7 +140,7 @@ We will take a look into the `# General settings` and `# ILLUMINA` sections, ple
     - CD242
     - CD244
 
-Once the configuration file [QC_1.yaml](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaG/QC_1.yaml) has been filled out, `QC_1.smk` can be launched for **metaG** with:
+Once the configuration file [QC_1.yaml](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaG/QC_1.yaml) has been filled out, `QC_1.smk` can be launched for **metaG**:
 
     snakemake --snakefile /mypath/MIntO/smk/QC_1.smk --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" --use-conda --restart-times 0 --keep-going --latency-wait 60 --jobs 4 --configfile /mypath/MIntO/tutorial/configuration/metaG/QC_1.yaml --conda-prefix /mypath/MIntO/tmp_env 
 
@@ -150,9 +150,9 @@ For **metaT**, the `QC_1.smk` can be launched with the configuration file pointi
   
   In the example, we used slurm (`sbatch`) to launch MIntO from the cluster. You can have a better look on how to launch MIntO with different clusters in the [snakemake  documentation](https://snakemake.readthedocs.io/en/stable/executing/cluster.html).
 
-> You can add `-np` to the snakemake command line for a **dry run**
+> You can add `-np` to the snakemake command line for a **dry run**.
 
-After `QC_1.smk` finishes to run, MIntO generates the directory `/mypath/IBD_tutorial_output/metaG` (or `/mypath/IBD_tutorial_output/metaT`) and `QC_2.yaml` configuration file (partially filled out) to run the next step for each `omics`. [Here](https://github.com/arumugamlab/MIntO/blob/main/configuration/QC_2.yaml) you can see how it looks like. 
+Once `QC_1.smk` finishes to run, MIntO generates the directory `/mypath/IBD_tutorial_output/metaG` (or `/mypath/IBD_tutorial_output/metaT`) and `QC_2.yaml` configuration file (partially filled out) to run the next step for each `omics`. [Here](https://github.com/arumugamlab/MIntO/blob/main/configuration/QC_2.yaml) you can see how `QC_2.yaml` file looks like. 
 
 ## STEP2: Quality Control - Part 2
 The second part of the quality control is to remove reads that are too short and delete host-derived sequences.
@@ -162,7 +162,7 @@ Additionally, when **omics: metaG**, a _taxonomic profiling_ will be performed. 
 
 Before running `QC_2.smk`, the user has to finish to fill out the `QC_2.yaml` file with the threads and parameters required to run `Trimmomatic` , `BWA` and specify the path to the host genome FASTA file (here we will use /mypath/MIntO/tutorial/build_hg18_subset.fna).
 
-When **omics: metaG**, the user has to select the software to generate the [taxonomic profiling](https://github.com/arumugamlab/MIntO/wiki/README-file-original#assembly-free-taxonomy-profiling-when---metag-in-working_dirmetagqc_2yaml) (`MetaPhlan` or `mOTUs2`). In this tutorial, the high-filtered reads are profiled by `mOTUs2` (**motus_rel**, relative abundance). Take a look at the complete `QC_2.yaml` file [here](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaG/QC_2.yaml).
+When **omics: metaG**, the user has to select the [taxonomic profiling](https://github.com/arumugamlab/MIntO/wiki/README-file-original#assembly-free-taxonomy-profiling-when---metag-in-working_dirmetagqc_2yaml) tool (`MetaPhlan` or `mOTUs2`). In this tutorial, the high-filtered reads are profiled by `mOTUs2` (**motus_rel**, relative abundance). Take a look at the complete `QC_2.yaml` file [here](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaG/QC_2.yaml).
 
 Once the configuration file has been filled out for **metaG**, `QC_2.smk` can be launched: 
 
@@ -173,10 +173,10 @@ When `omics: metaT`, the user has to specify the path to the ribosomal RNA datab
 Take a look at the complete `QC_2.yaml` file [here](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaT/QC_2.yaml).
  
    **Note:**
-Here, the `QC_2.yaml` is generated at `working_dir/omics` (/mypath/IBD_tutorial_output/metaG or /mypath/IBD_tutorial_output/metaT)
+Here, `QC_2.yaml` files are generated at `working_dir/omics` (/mypath/IBD_tutorial_output/metaG or /mypath/IBD_tutorial_output/metaT)
 To launch `QC_2.smk` for metatranscriptomics, just change `--configfile /mypath/IBD_tutorial_output/metaT/QC_2.yaml`.
 
-After the second quality control (`QC_2.smk`), the configuration file [`assmebly.yaml`](https://github.com/arumugamlab/MIntO/blob/main/configuration/assmebly.yaml) will be ONLY generated in the `/mypath/IBD_tutorial_output/metaG` directory. 
+After the second quality control (`QC_2.smk`), the configuration file [`assmebly.yaml`](https://github.com/arumugamlab/MIntO/blob/main/configuration/assembly.yaml) will be ONLY generated in the `/mypath/IBD_tutorial_output/metaG` directory. 
 
 ## STEP3: Assembly and binning preparation (ONLY FOR METAG)
 This step assembles `metaG` reads into contigs and prepares them for the next step, which is the recovery of Metagenomic Assembled Genomes (MAGs). This step is only required in the _genome-based assembly-dependent_ mode.
