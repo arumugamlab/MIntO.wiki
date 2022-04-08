@@ -2,14 +2,14 @@
 > MIntO has been installed and the pipeline dependencies have been downloaded at `/mypath/MIntO` (take a look at [installation&dependencies](https://github.com/arumugamlab/MIntO/wiki/Installation&Dependencies)). 
 
 For this tutorial, we are going to use a subset of 10 gut microbiome samples, matching Illumina metagenomic (**metaG**) and metatranscriptomic (**metaT**) data, to illustrate the use of MIntO. 
-- **metaG** samples are composed of 7.7 million of inserts (between 628,436 and 834,494 inserts)
-- **metaT** samples are composed of 11.5 million of inserts (between 466,724 and 1,602,400 inserts)
+- **metaG** samples are composed of 7.7 million of inserts (between 628,436 and 834,494 inserts).
+- **metaT** samples are composed of 11.5 million of inserts (between 466,724 and 1,602,400 inserts).
 
 > The subset of 10 gut microbiome samples is available at [Zenodo](https://doi.org/10.5281/zenodo.6369313).
 > * `IBD_tutorial_raw.tar.gz` comprises the raw reads to run this tutorial!
 > * `IBD_tutorial_output.tar.gz` comprises the output, after running MIntO.  
 
-We benchmarked MIntO using a 64-bit Linux server with 2x AMD EPYC 7742 64-Core processors and 2 TB of memory. When restricting snakemake to use 700GB of memory and 96 CPUs, the running time was as follows (5 hours in total):
+We benchmarked MIntO using a 64-bit Linux server with 2x AMD EPYC 7742 64-Core processors and 2TB of memory. When restricting snakemake to use 700GB of memory and 96 CPUs, the running time was as follows (5 hours in total):
 
 - QC_1.smk - 4 minutes
 - QC_2.smk - 20 minutes
@@ -22,7 +22,7 @@ We benchmarked MIntO using a 64-bit Linux server with 2x AMD EPYC 7742 64-Core p
 
 > Our recommendation is to use a 64-bit linux server with at least 8 CPUs and 64 GB RAM. More CPUs and memory will result in shorter execution in real time.
 
-The subset of 10 metagenomes from the ​​Inflammatory Bowel Disease Multi’omics Database (IBDMDB) correspond to two participants with Crohn’s disease, (`CD1` and `CD2`). 
+The subset of 10 **metaG** from the ​​Inflammatory Bowel Disease Multi’omics Database (IBDMDB) corresponds to two participants with Crohn’s disease, (`CD1` and `CD2`). 
 
 Samples from `CD1`: CD136, CD138, CD140, CD142, CD146.
 
@@ -50,7 +50,7 @@ Samples from `CD1`: CD136, CD138, CD140, CD142, CD146.
     /mypath/IBD_tutorial_raw/metaG/CD244/CD244.1.fq.gz
     /mypath/IBD_tutorial_raw/metaG/CD244/CD244.2.fq.gz
    
-   And their respective metatranscriptomes for both participants:
+   And their respective **metaT** for both participants:
 
     /mypath/IBD_tutorial_raw/metaT/CD136/CD136.1.fq.gz
     /mypath/IBD_tutorial_raw/metaT/CD136/CD136.2.fq.gz
@@ -75,9 +75,10 @@ Samples from `CD1`: CD136, CD138, CD140, CD142, CD146.
     /mypath/IBD_tutorial_raw/metaT/CD244/CD244.2.fq.gz
    
    **To Remember:**
-
-> MIntO expects each pair of reads should be grouped per sample ID in a separate directory with the corresponding sample ID name.
 > MIntO expects FASTQ input files gzipped compressed with the extentions `.1.fq.gz` and `.2.fq.gz` for the forward and reverse reads, respectively!
+
+> MIntO expects each pair of reads (`.1.fq.gz` and `.2.fq.gz`) to be grouped per sample ID in a separate directory with the corresponding sample ID name.
+
 > MIntO expects the same sample ID in metaG and metaT reads to match the data and generate the gene and function expression profiles.
 
 This samples have been filtered from the original ones and only include reads matching to 5 genomes (_Faecalibacterium prausnitzii_, _Parabacteroides distasonis_, _Bacteroides fragilis_, _Ruminococcus bromii_ and **Bacteroides_uniformis**). Here, we are going to retrieve these MAGs from the metagenomes (_genome-based assembly-dependent_ mode). Let's go! 
