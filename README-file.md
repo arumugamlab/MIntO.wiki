@@ -32,7 +32,7 @@ MIntO requires a configuration file as an input which includes several parameter
 | Parameters     |  Value  | Description                                                                                                                                                                               |
 |-------------|---|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | PROJECT     | _str_  | Name of the project.                                                                                                                                                                               |
-| working_dir |  _path_ | Path where MIntO will generate the output directories and files.                                                                                                                      |
+| working_dir |  _path_ | Path where MIntO will generate the output directories and files.                                                                                                                    |
 | omics       | _metaG_ or _metaT_ | Type of reads used as input. **metaG** for metagenomic reads. **metaT** for metatranscriptomic reads.                                                                                                  |
 | local_dir   | _path_  | Local directory where temporary files are generated while Snakemake rules are run. These temporary files are deleted when the rule has finished.                                                    |
 | minto_dir   | _path_  | Location where MIntO has been downloaded and installed.                                                                                                                                                          |
@@ -296,6 +296,7 @@ MIntO generates the required configuration file in `working_dir/[metaG/metaT]/ma
 
 | Parameters              |           Value                           | Description                                                                |
 |-------------------------|--------------------------------------|----------------------------------------------------------------------------|
+| omics       | _metaG_, _metaT_ or _metaG_metaT_| Type of reads used as input. **metaG** for metagenomic reads. **metaT** for metatranscriptomic reads. **metaG_metaT** for performing the inetgration of metaG and metaT reads.                                                                                                 |
 | alignment_identity      | _int_  [default: 95] | min. sequence identity of alignment, in percentage, integer between 0 and 100; requires NM field to be present (**msamtools**)|
 | abundance_normalization | _TPM_ or _MG_                          | Type of abundance normalization (gene abundance or transcripts): _TPM_ (Transcripts Per Kilobase Million) or _MG_ (Marker Genes)|
 | map_reference           | _MAG_, _reference_genome_ or _genes_db_| Select the mode that MIntO should be run depending on the input given by the user. |
