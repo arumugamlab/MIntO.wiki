@@ -88,7 +88,7 @@ This samples have been filtered from the original ones and only include reads ma
 * _Ruminococcus bromii_
 * _Bacteroides_uniformis_ 
 
-Here, we are going to retrieve these MAGs from the metagenomes (_genome-based assembly-dependent_ mode). Let's go! 
+Here, we are going to retrieve these MAGs from **metaG** using the _genome-based assembly-dependent_ mode. Let's go! 
 
 
 ## STEP1: Quality Control - Part 1
