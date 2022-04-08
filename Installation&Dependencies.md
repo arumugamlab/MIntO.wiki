@@ -31,6 +31,7 @@ Snakemake can be downloaded and installed using `Conda`, following [these instru
 ## Automatic download (suggested!)
 MIntO uses several databases that can be downloaded using the smk script `dependencies.smk` and the configuration file `dependencies.yaml`. 
 > Check the [dependencies.smk](https://github.com/arumugamlab/MIntO/blob/main/smk/dependencies.smk) and the [dependencies.yaml](https://github.com/arumugamlab/MIntO/blob/main/configuration/dependencies.yaml) files.
+
 The `dependencies.smk` smk script downloads and installs the necessary environments to run all the pipeline in the directory specified in `dependencies.yaml` (in this case `/mypath/MIntO/tmp_env`). 
 **By default MIntO runs [vamb](https://github.com/RasmussenLab/vamb) without GPU, but if you want to use the GPU, please modify the environment `vamb.yaml` as your need**
 
