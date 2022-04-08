@@ -94,6 +94,5 @@ The user should:
 ### dbCAN
 [run_dbCAN](https://github.com/linnabrown/run_dbcan) tool is used to download the dbCAN database.
 
-The user should follow [these instructions](https://github.com/linnabrown/run_dbcan) to install the database. 
-
-The generated files should be then copied to `MIntO/data/dbCAN_db`
+ 1. The user should follow [these instructions](https://github.com/linnabrown/run_dbcan) to install the database. 
+ 2. The generated files should be then copied to `MIntO/data/dbCAN_db`
