@@ -73,7 +73,7 @@ The user can also download the required databases manually.
 
 SortMeRNA databases can be downloaded [here](https://github.com/biocore/sortmerna/tree/master/data/rRNA_databases).
  
-### EggNOG (emapperdb) 
+### EggNOG
 [EggNOG-mapper](https://github.com/eggnogdb/eggnog-mapper/) is used to download the eggNOG database. 
 The user should:
 
@@ -92,7 +92,7 @@ The user should:
  3. Copy the `ko_list` file to `MIntO/data/kofam_db`
 
 ### dbCAN
-dbCAN database can be found [here](https://github.com/linnabrown/run_dbcan).
+[run_dbCAN](https://github.com/linnabrown/run_dbcan) tool is used to download the dbCAN database.
 
 The user should follow [these instructions](https://github.com/linnabrown/run_dbcan) to install the database. 
 
