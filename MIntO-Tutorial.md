@@ -156,7 +156,7 @@ Before running `QC_2.smk`, the user has to finish to fill out the `QC_2.yaml` fi
 
 When **omics: metaG**, the user has to select the software to generate the [taxonomic profiling](https://github.com/arumugamlab/MIntO/wiki/README-file-original#assembly-free-taxonomy-profiling-when---metag-in-working_dirmetagqc_2yaml) (`MetaPhlan` or `mOTUs2`). In this tutorial, the high-filtered reads are profiled by `mOTUs2` (**motus_rel**, relative abundance). Take a look at the complete `QC_2.yaml` file [here](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaG/QC_2.yaml).
 
-Once the configuration file have been filled out for **metaG**, `QC_2.smk` can be launched: 
+Once the configuration file has been filled out for **metaG**, `QC_2.smk` can be launched: 
 
     snakemake --snakefile /mypath/MIntO/smk/QC_2.smk --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" --use-conda --restart-times 0 --keep-going --latency-wait 60 --jobs 4 --configfile /mypath/IBD_tutorial_output/metaG/QC_2.yaml --conda-prefix /mypath/MIntO/tmp_env 
    
