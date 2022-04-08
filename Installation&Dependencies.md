@@ -74,22 +74,22 @@ The user can also download the required databases manually.
 SortMeRNA databases can be downloaded [here](https://github.com/biocore/sortmerna/tree/master/data/rRNA_databases).
  
 ### EggNOG (emapperdb) 
-EggNOG can be found [here](https://github.com/eggnogdb/eggnog-mapper/). 
+[EggNOG-mapper](https://github.com/eggnogdb/eggnog-mapper/) is used to download the eggNOG database. 
 The user should:
 
- 1. Download `emapperdb` using `download_eggnog_data.py` available [here](https://github.com/eggnogdb/eggnog-mapper/) into the folder `MIntO/data/eggnog_data/data`
- 2. Create a conda environment that will be used for download the data `conda create env MIntO/envs/py38_env.yml --name`
+ 1. Download `emapperdb` using `download_eggnog_data.py` into the folder `MIntO/data/eggnog_data/data`. The python scrript is available [here](https://github.com/eggnogdb/eggnog-mapper/).
+ 2. Create a conda environment that will be used to download the eggNOG database `conda create env MIntO/envs/py38_env.yml --name`
  3. Activate the environment and download the database `conda activate  
 python3 download_eggnog_data.py --data_dir MIntO/data/eggnog_data/data/ -P -M -f`
 
 ### KOfam 
-KOfam tool can be found [here](https://github.com/takaram/kofam_scan). 
+[KOfamScan](https://github.com/takaram/kofam_scan) is used to download the KOfam database. 
 
 The user should:
 
- 1. Download KOfam database from ftp://ftp.genome.jp/pub/db/kofam/ and decompress it 
- 2. Copy the profile HMMs in the `profiles` directory into `MIntO/data/kofam_db/profiles` 
- 3. Copy the `ko_list` file in `MIntO/data/kofam_db`
+ 1. Download KOfam database from ftp://ftp.genome.jp/pub/db/kofam/ and decompress it.
+ 2. Copy the HMMs profiles in the `profiles` directory into `MIntO/data/kofam_db/profiles` 
+ 3. Copy the `ko_list` file to `MIntO/data/kofam_db`
 
 ### dbCAN
 dbCAN database can be found [here](https://github.com/linnabrown/run_dbcan).
