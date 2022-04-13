@@ -193,11 +193,9 @@ In `assmebly.yaml` there are different fields to set up, (have a look [here](htt
  
 > Here, only the first two steps will be run because there are only short-reads. **MEGAHIT** is used to run the co-assembly of all reads (**Full*) and the co-assembly per participant (**CD1* and **CD2*).
 
- Also, **BWA** and **SAMTOOLS** parameters have to be set up to map back the reads on the assemblies (performed by `binning_preparation.smk`)
+ Also, **BWA** and **SAMTOOLS** parameters have to be set up to map back the reads to the assemblies (performed by `binning_preparation.smk`)
 
-The complete `assmebly.yaml` file for this tutorial is [here](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaG/assmebly.yaml)
-
-You can launch `assembly.smk` using:
+The complete `assmebly.yaml` file for this tutorial is [here](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaG/assembly.yaml). You can launch `assembly.smk` using:
 
     snakemake --snakefile /mypath/MIntO/smk/assembly.smk --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" --use-conda --use-singularity --restart-times 2 --keep-going --latency-wait 60 --jobs 4 --configfile /mypath/IBD_tutorial_output/metaG/assembly.yaml --conda-prefix /mypath/MIntO/tmp_env 
 
@@ -218,7 +216,7 @@ In the config file [`mags_generation.yaml`](https://github.com/arumugamlab/MIntO
  - **Taxonomy annotation** with `PhyloPhlAn`
 
 **Note:**
-> The following steps in the pipeline require `Prokka` output.
+> The following steps in the pipeline to generate the gene and functiona profiles require `Prokka` output.
 > Thus, in the configuration file `mags_generation.yaml`, the parameter `RUN_PROKKA` should be set to `yes`.
 
 The complete `mags_generation.yaml` file for this tutorial is [here](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaG/mags_generation.yaml), where `Prokka` and `PhyloPhlAn` are set to `yes`.
@@ -227,7 +225,7 @@ The complete `mags_generation.yaml` file for this tutorial is [here](https://git
 
 
 ## STEP5: Annotation of genes and mapping
-The configuration file [mapping.yaml](https://github.com/arumugamlab/MIntO/blob/main/configuration/mapping.yaml) will be generated after running `QC_2.smk`. STEP4 can be skipped if the reads are mapped to reference genomes or to a gene catalog without retrieving the MAGs. 
+The configuration file [mapping.yaml](https://github.com/arumugamlab/MIntO/blob/main/configuration/mapping.yaml) will be generated after running `QC_2.smk`. STEP4 can be skipped if the reads are mapped to reference genomes or to a gene catalog (without retrieving the MAGs). 
 This configuration file can be found in both `/mypath/IBD_tutorial_output/metaG` and `/mypath/IBD_tutorial_output/metaT` directories, which is used by `gene_annotation.smk` and `gene_abundace.smk`. 
 
 The `gene_annotation.smk` script can be launched if genomes are used as reference (ONLY in _genome-based_ mode: retrieved MAGs or the reference genomes). In fact, this step is useful to annotate the genes from the genomes using different databases: eggNOG, KEGG and dbCAN. 
