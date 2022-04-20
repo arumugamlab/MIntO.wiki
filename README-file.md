@@ -269,7 +269,7 @@ MIntO generates the required configuration file in `working_dir/[metaG/metaT]/ma
 | BWAindex_memory: | _int_ | Number of GBs per thread used by **BWA** to generate the index.                               |
 | BWA_threads      | _int_ | Number of threads used by **BWA**.                                                            |
 | BWA_memory       | _int_ | Number of GBs per thread used by **BWA**.                                                     |
-| MIN_mapped_reads | _int_ | Filter the aligned reads by establishing the minimum number of mapped reads to a gene.|
+| MIN_mapped_reads | _int_ | Filter the aligned reads by establishing the minimum number of mapped reads to a gene. The default value of this parameter at 0, we recommend that users set this threshold to a minimum of 10 mapped reads to a gene for metagenomes with 10 million paired-end reads. |
 | ILLUMINA         | _list_ | List of Illumina samples that will be aligned individually to the reference. |
 
 #### Alignment filtering
