@@ -290,6 +290,7 @@ The complete `data_integration.yaml` file for this tutorial is [here](https://gi
 > In `data_integration.yaml`, omics has to be metaG_metaT in the `# General parameters` in order to integrate metaG and metaT results! Read more about the required parameters [here](https://github.com/arumugamlab/MIntO/wiki/README-file#parameters-used-in-integrationsmk-should-be-included-in-data_integrationyaml).
 
 You can run `data_integration.smk` like this:
+
     snakemake --snakefile /mypath/MIntO/smk/data_integration.smk --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" --use-conda --restart-times 0 --keep-going --latency-wait 60 --jobs 4 --configfile /mypath/IBD_tutorial_output/data_integration.yaml --conda-prefix /mypath/MIntO/tmp_env
 
    **Note:**
