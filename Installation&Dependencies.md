@@ -25,6 +25,8 @@ Anaconda can be downloaded and installed following [these instructions](https://
 ## Snakemake installation
 Snakemake can be downloaded and installed using `Conda`, following [these instructions](https://snakemake.readthedocs.io/en/stable/getting_started/installation.html).
 
+## Samtools installation
+Samtools (http://www.htslib.org/download/) can be downloaded and installed using `Conda`, following [these instructions] (https://anaconda.org/bioconda/samtools)
 
 # Download Databases
 
