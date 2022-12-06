@@ -42,16 +42,18 @@ MIntO requires a configuration file as an input which includes several parameter
 
 In the pre-processing of metaG and metaT data, the first step is the quality reads filtering. In order to keep as many sequences as possible, the raw reads are filtered first by sequencing adapters and low quality bases using **Trimmomatic**. The distribution of the cumulative reads per base position on all the trimmed by quality paired-read fastq files can be checked in:
 
-`working_dir/output/1-trimmed/[metaG/metaT]._cumulative_read_lenght_cutoff.pdf`
+`working_dir/output/1-trimmed/[metaG/metaT]._cumulative_read_length_cutoff.pdf`
 
-| Parameters           |            Value                | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-|----------------------|----------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| raw_reads_dir        | _path_                       | Directory where the raw paired-reads are located. Each pair of reads should be grouped per sample ID in a separate directory with the corresponding sample ID name. FASTQ input files should be gzipped compressed with the _.1.fq.gz_ extension for forward reads and _.2.fq.gz_ extension for reverse reads.                                                                                                                                                                                                                                           |
-| trimmomatic_adaptors | _adapters.fa_, _False_ or _Skip_ | **adapters.fa**, sequence adapters file path to be used by **Trimmomatic**. **False**, if there is no sequence adapters file, a custom script retrieves the adapters by selecting the most abundant index in the first 10,000 headers of the raw fastq files. The user should provide two files: a fasta file with the adapter sequences named as _`omics.adapters.fa.in`_ and a file with the list of headers in _`omics.adapters.fa.in`_. This file should be called _`omics.palindrome.list`_ (Replace omics by metag or metaT!). **Skip**, do not run this step if adapter sequences have already been removed. |
-| perc_remaining_reads | _int_ [default: _95_]           | The _MINLEN_ parameter in **Trimmomatic** (used in QC_2.smk) is used to remove the reads that are too short. This cutoff is estimated as the maximum length above which a predefined percentage of the reads from the previous step are retained. If the estimated read length cutoff is below _50bp_, trimmomatic will use 50bp as the minimum sequence length.                                                                                                                                                                                              |
-| TRIMMOMATIC_threads  | _int_                        | Number of threads used to run **Trimmomatic**.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| TRIMMOMATIC_memory   | _int_                        | Number of GBs used to run **Trimmomatic** per thread.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| ILLUMINA             | _list_                           | List of sample IDs. The names should match with the sample directories in the _raw_reads_dir_ parameter.                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| Parameters | Value | Description |
+|------------|-------|-------------|
+| raw_reads_dir              | `<path>` | Directory where the raw paired-reads are located. Each pair of reads should be grouped per sample ID in a separate directory with the corresponding sample ID name. FASTQ input files should be gzipped compressed with  `.1.fq.gz` extension for forward reads and `.2.fq.gz` extension for reverse reads. |
+| trimmomatic_adaptors       | `<path>`, _Quality_ or _Skip_ | **\<path\>** : Use this sequence adapters fasta file as input to **Trimmomatic**. <br /> **Quality** : Perform only quality trimming. <br /> **Skip** : Do not run **Trimmomatic**. |
+| TRIMMOMATIC_index_barcodes | `<path>`, _Infer_ | **\<path\>** : Use this file containing index barcodes for all samples. <br/> **Infer** : Infer index barcodes by selecting the most abundant index in the first 10,000 headers of the raw fastq files. Fastq headers are expected to be in the following format in the forward reads: <br/> `@<read-id-without-spaces> 1:N:0:GCTCGATT+GGTAGATC` |
+| TRIMMOMATIC_simple_clip_threshold | _int_ [default: `10`] | Minimum score threshold for simple-clip mode of **Trimmomatic** |
+| TRIMMOMATIC_threads        | _int_ | Number of threads used to run **Trimmomatic**. |
+| TRIMMOMATIC_memory         | _int_ | Number of GBs used to run **Trimmomatic** per thread. |
+| perc_remaining_reads       | _int_ [default: `95`] | The _MINLEN_ parameter in **Trimmomatic** (used in QC_2.smk) is used to remove the reads that are too short. This cutoff is estimated as the maximum length above which a predefined percentage of the reads from the previous step are retained. If the estimated read length cutoff is below _50bp_, trimmomatic will use 50bp as the minimum sequence length. |
+| ILLUMINA | _list_ | List of sample IDs. The names should match with the sample directories in the _raw_reads_dir_ parameter. |
 
 > [Here](https://github.com/arumugamlab/MIntO/wiki/MIntO-Tutorial#step1-quality-control---part-1) you can see how ILLUMINA list should look like and a completed [QC_1.yaml](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaG/QC_1.yaml).
 
@@ -70,10 +72,10 @@ MIntO generates the required configuration file at `working_dir/[metaG/metaT]/QC
 > Trimmomatic filters sequences by read length
 
 | Parameters          |  Value   | Description                                                                                                                           |
-|---------------------|-----|---------------------------------------------------------------------------------------------------------------------------------------|
-| TRIMMOMATIC_threads | _int_ | Number of threads used by **Trimmomatic**                                                                                                 |
-| TRIMMOMATIC_memory  | _int_ | Number of GBs used by **Trimmomatic** per thread                                                                                          |
-| TRIMMOMATIC_minlen  | _int_ | It is automatically filled. Notice that changing this parameter will affect the already established _perc_remaining_reads_ in `QC_1.yaml` |
+|---------------------|----------|---------------------------------------------------------------------------------------------------------------------------------------|
+| TRIMMOMATIC_threads | _int_    | Number of threads used by **Trimmomatic**                                                                                                 |
+| TRIMMOMATIC_memory  | _int_    | Number of GBs used by **Trimmomatic** per thread                                                                                          |
+| TRIMMOMATIC_minlen  | _int_    | It is automatically filled. Notice that changing this parameter will affect the already established _perc_remaining_reads_ in `QC_1.yaml` |
 
 #### Pre-processing - host genome filtering.
 >BWA maps reads to the host genome and the mapped reads are excluded from the FASTQ files by  mseqtools.
@@ -81,18 +83,28 @@ MIntO generates the required configuration file at `working_dir/[metaG/metaT]/QC
 | Parameters       |   Value  | Description                           |
 |------------------|-----|---------------------------------------|
 | PATH_host_genome | _path_ | Path to the directory where host genome FASTA file is located.|
-| NAME_host_genome  | _str_ | File name of the host genome FASTA file. |
+| NAME_host_genome | _str_ | File name of the host genome FASTA file. |
 | BWA_host_threads | _int_ | Number of threads used by **BWA**.        |
 | BWA_host_memory  | _int_ | Number of GBs used by **BWA** per thread. |
 
 #### Assembly-free taxonomy profiling. 
 > When `omics: metaG`, in `working_dir/metaG/QC_2.yaml`
 
-| Parameters   |             Value                        | Description                                                                                                                                                                                                  |
+| Parameters   |             Value                   | Description                                                                                                                                                                                                  |
 |--------------|-------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | TAXA_threads | _int_                               | Number of threads used by the profiling tool.                                                                                                                                                                 |
 | TAXA_memory  | _int_                               | Number of GBs per thread used by the profiling tool.                                                                                                                                                          |
-| taxa_profile | _metaphlan_, _motus_rel_ or _motus_raw_ | High-quality filtered reads will be profiled by default with **MetaPhlAn3** (_metaphlan_). An alternative tool is **mOTUs2** in two different modes: relative abundance (_motus_rel_) or absolute abundance (_motus_raw_). |
+| taxa_profile | `metaphlan`, `motus_rel`, `motus_raw` | High-quality filtered reads will be profiled by default with **MetaPhlAn3** (`metaphlan`). <br />An alternative tool is **mOTUs3** in two different modes: relative abundance (`motus_rel`) or absolute abundance (`motus_raw`). |
+
+#### Plotting taxonomy profiling results.
+
+> When `omics: metaG`, in `working_dir/metaG/QC_2.yaml`, the following settings can use variable/columns in the metadata file to enhance plot outputs.
+
+| Parameters   |  Value  | Description                                                                                                                                                                                                  |
+|--------------|---------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| PLOT_factor  |  _str_  | Variable/Column in the metadata file to be used as the main factor of analysis. In visualization different values for this variable will be shown in different colors. |
+| PLOT_factor2 |  _str_  | Optional variable/column in the metadata file to be used as the secondary factor of analysis. In visualization different values for this variable will be shown in different shapes. |
+| PLOT_time    |  _str_  | Optional variable/column in the metadata file to be used as the time factor if this is longitudinal data. Alpha-diversity plots can be shown with time as x-axis and beta-diversity plots can mark time as label. |
 
 #### Assembly-free taxonomy profiling.
 > When `omics: metaT`, in `working_dir/metaT/QC_2.yaml`
@@ -126,17 +138,17 @@ MIntO generates the required configuration file in `working_dir/[metaG/metaT]/as
 | METASPADES_qoffset        | _33_ or _64_ [default: _auto_] | PHRED quality offset in the input reads (_33_ or _64_)                                                                      |
 | METASPADES_threads        | _int_                      | Number of threads used by **MetaSPADES**                                                                                    |
 | METASPADES_memory         | _int_                      | Number of GBs per thread used by **MetaSPADES**                                                                             |
-| METASPADES_hybrid_max_k   | _33_, _55_, _77_, _99_ or _127_    | Maximum k-mer size (must be odd and less than 128). The minimum is set to 21. Option when running hybrid assembly.      |
-| METASPADES_illumina_max_k | _33_, _55_, _77_, _99_ or _127_    | Maximum k-mer size (must be odd and less than 128). The minimum is set to 21. Option when running short-reads assembly. |
+| METASPADES_hybrid_max_k   | _int_    | Maximum k-mer size (must be odd and less than 128). The minimum is set to 21. Option when running hybrid assembly.      |
+| METASPADES_illumina_max_k | _int_    | Maximum k-mer size (must be odd and less than 128). The minimum is set to 21. Option when running short-reads assembly. |
 
 ##### MEGAHIT settings.
 > _Co-assembly_.
 
-| Parameters      |               Value                  | Description                                                                                                                                                                                                                                                                                                       |
-|-----------------|---------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Parameters      |               Value             | Description |
+|-----------------|---------------------------------|-------------|
 | MEGAHIT_threads | _int_                          | Number of threads used by **MEGAHIT**. |
-| MEGAHIT_memory | _int_ [default:_5_]                         | Total used memory by **MEGAHIT** is not given here but calculated to be 10G per sample in the coassembly. Default parameter is _5_ for metaG samples with 10M reads. Please make sure that there is enough RAM on the server.|
-| MEGAHIT_presets |  _list_ (default:_meta-sensitive_ and _meta-large_) | List of **MEGAHIT** parameters to run per co-assembly. By default **MEGAHIT** is run with two preset parameters: _meta-sensitive_: '--min-count 1 --k-list 21,29,39,49,...,129,141', and                                        _meta-large_: '--k-min 27 --k-max 127 --k-step 10'. For more details, please check **MEGAHIT** manual. |
+| MEGAHIT_memory  | _int_ [default:_5_]            | Total used memory by **MEGAHIT** is not given here but calculated to be 10G per sample in the coassembly. Default parameter is _5_ for metaG samples with 10M reads. Please make sure that there is enough RAM on the server.|
+| MEGAHIT_presets |  _list_ (default:_meta-sensitive_ and _meta-large_) | List of **MEGAHIT** parameters to run per co-assembly. By default **MEGAHIT** is run with two preset parameters: <br/>_meta-sensitive_: '--min-count 1 --k-list 21,29,39,49,...,129,141'<br/> _meta-large_: '--k-min 27 --k-max 127 --k-step 10'. <br/>For more details, please check **MEGAHIT** manual. |
 
 > **Note:** Each _MEGAHIT_presets_ parameter will be applied to each sample.			
 
