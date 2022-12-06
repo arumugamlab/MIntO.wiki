@@ -1,42 +1,60 @@
 ## Understanding MIntO workflow
-MIntO (Microbiome Integrated Meta-Omics) is a highly versatile pipeline that uses `conda` environments, `singularity` containers and `snakemake` to run a combination of custom scripts and external softwares for the seven steps of the analysis: 
 
-1. Quality control and pre-processing (`QC_1.smk` and `QC_2.smk`) 
-2. Assembly-free taxonomy profiling (`QC_2.smk`)
-3. Recovery of MAGs and taxonomic annotation (`assembly.smk`, `binning_preparation.smk` and `mags_generation.smk`) 
-> ONLY run in _genome-based assembly-dependent_ mode
+MIntO (Microbiome Integrated Meta-Omics) is a highly versatile pipeline that uses `conda` environments, `singularity` containers and `snakemake` to run a combination of custom scripts and external softwares.
+The structure of the pipeline is shown in **Fig. 1**.
 
-4. Gene prediction and functional annotation (`gene_annotation.smk`)
-> ONLY run in _genome-based_ modes
+<p>
+    <figure style="align:center; text-align:center">
+        <img src="https://www.frontiersin.org/files/Articles/846922/fbinf-02-846922-HTML-r1/image_m/fbinf-02-846922-g001.jpg" width="600px" style="border:2px solid black" />
+        <figcaption>Fig. 1 - Schematic overview of MIntO pipeline (linked to figure from Saenz et al 2022)</figcaption>
+    </figure>
+</p>
 
-5. Alignment and normalization (`gene_abundance.smk`)
+The analysis is broken into the following seven steps.
 
-   A. _genome-based_ mode: read alignment to recovered MAG or publicly available genomes
+### Step 1. Quality control and pre-processing
+> Uses `QC_1.smk` and `QC_2.smk`.
 
-   B. _gene-based_ mode: read alignment to gene catalog
+### Step 2. Assembly-free taxonomy profiling
+> Uses `QC_2.smk`.
 
-6. Integration: Gene and functional profiling (`data_integration.smk`)
+### Step 3. Recovery of MAGs and taxonomic annotation
+> Uses `assembly.smk`, `binning_preparation.smk` and `mags_generation.smk`.<br/>
+> ONLY run in _genome-based assembly-dependent_ mode.
+
+### Step 4. Gene prediction and functional annotation
+> Uses `gene_annotation.smk`.<br/>
+> ONLY run in _genome-based_ modes.
+
+### Step 5. Alignment and normalization
+> Uses `gene_abundance.smk`.<br/>
+>   A. _genome-based_ mode: read alignment to recovered MAG or publicly available genomes.<br/>
+>   B. _gene-based_ mode: read alignment to gene catalog
+
+### Step 6. Integration: Gene and functional profiling 
+> Uses `data_integration.smk`.<br/>
 > _Assembly-dependent_ or _assembly-free_ modes
 
-7. Visualization and reporting
+### Step 7. Visualization and reporting
 
   
-  
-
-You can see MIntO as a pipeline that is built along the way: 
-> only when a step is finished without errors, the user can fill out the required configuration file to launch the next step.
+## MIntO uses configuration files to specify data and parameters but also to communicate between steps
 
 MIntO requires a configuration file as an input which includes several parameters used in each step by `snakemake` (e.g. number of available threads, memory limit). 
-Each configuration file is generated when running the previous `snakemake` script. The configuration file should be partially filled out by the user with the correct parameters and required paths.
+Each configuration file is generated when running the previous step's `snakemake` script. 
+The configuration file should be partially filled out by the user with the correct parameters and required paths relevant for the next step.
 
 The configuration files are generated in the `working_dir/omics` (specified by the user). Only the last configuration file `data_integration.yaml`, required to run `data_integration.smk` will be created in the `working_dir` folder, because it uses both metagenomics (metaG) and metatranscriptomics (metaT) outputs from the previous runs. 
+
+You can see MIntO as a pipeline that is built to clearly show you the way: 
+> only when a step is finished without errors, the configuration file for the next step will be created. Then the user can fill out the required configuration file to launch the next step.
 
 ---
 **PRECIOUS TIP:**
 Having separate `yaml` files and `snakemake` scripts for running the pipeline is useful. For example, when the user already has high-quality reads, `assembly.smk` or `gene abundance.smk` can be directly launched, skipping the first steps of the pipeline. 
 **Depending on user's preference and available data, MIntO can be used in different ways!** 
 
-## 3 different modes
+## MIntO can run in 3 different modes
 
 The modular design of MIntO enables the user to run the pipeline using 3 available modes based on the input data and the experiment design:
 
