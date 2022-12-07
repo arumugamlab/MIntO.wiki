@@ -1,14 +1,18 @@
 ## Understanding MIntO workflow
 
 MIntO (Microbiome Integrated Meta-Omics) is a highly versatile pipeline that uses `conda` environments, `singularity` containers and `snakemake` to run a combination of custom scripts and external softwares.
-The structure of the pipeline is shown in **Fig. 1**.
+The structure of the pipeline is shown in **Fig. 1** below.
 
 <p>
     <figure style="align:center; text-align:center">
         <img src="https://www.frontiersin.org/files/Articles/846922/fbinf-02-846922-HTML-r1/image_m/fbinf-02-846922-g001.jpg" width="600px" style="border:2px solid black" />
-        <figcaption>Fig. 1 - Schematic overview of MIntO pipeline (linked to figure from Saenz et al 2022)</figcaption>
+        <br />
+        <figcaption>Fig. 1 - Schematic overview of MIntO pipeline (linked to figure from Saenz et al 2022).</figcaption>
+        <br />
     </figure>
 </p>
+
+<br />
 
 The analysis is broken into the following seven steps.
 
@@ -44,7 +48,7 @@ MIntO requires a configuration file as an input which includes several parameter
 Each configuration file is generated when running the previous step's `snakemake` script. 
 The configuration file should be partially filled out by the user with the correct parameters and required paths relevant for the next step.
 
-The configuration files are generated in the `working_dir/omics` (specified by the user). Only the last configuration file `data_integration.yaml`, required to run `data_integration.smk` will be created in the `working_dir` folder, because it uses both metagenomics (metaG) and metatranscriptomics (metaT) outputs from the previous runs. 
+Based on the values for `working_dir` (the base directory for the study) and `omics` (the omic type used for the current run) in the current script's configuration file, the next script's configuration files are generated in the `<working_dir>/<omics>` directory. Only the last configuration file `data_integration.yaml`, required to run `data_integration.smk` will be created in the `<working_dir>` directory, because it uses both metagenomics (metaG) and metatranscriptomics (metaT) outputs from the previous runs. 
 
 You can see MIntO as a pipeline that is built to clearly show you the way: 
 > only when a step is finished without errors, the configuration file for the next step will be created. Then the user can fill out the required configuration file to launch the next step.
