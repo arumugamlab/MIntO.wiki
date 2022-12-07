@@ -97,12 +97,14 @@ MIntO uses several databases that can be downloaded using the Snakemake script `
 
 The Snakemake script can be launched like this:
 ```
-snakemake --snakefile $MINTO_DIR/smk/dependencies.smk --use-conda --restart-times 0 --keep-going --latency-wait 60  --jobs 4 --configfile $MINTO_DIR/configuration/dependencies.yaml --conda-prefix $MINTO_DIR/conda_env --cores 8 
+$ conda activate MIntO
+$ snakemake --snakefile $MINTO_DIR/smk/dependencies.smk --use-conda --restart-times 0 --keep-going --latency-wait 60  --jobs 4 --configfile $MINTO_DIR/configuration/dependencies.yaml --conda-prefix $MINTO_DIR/conda_env --cores 8 
 ```
 
 If you have the `slurm` queuing system, you could let `slurm` manage the tasks for you by launching it as:
 ```
-snakemake --snakefile $MINTO_DIR/smk/dependencies.smk --use-conda --restart-times 0 --keep-going --latency-wait 60  --jobs 4 --configfile $MINTO_DIR/configuration/dependencies.yaml --conda-prefix $MINTO_DIR/conda_env --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" 
+$ conda activate MIntO
+$ snakemake --snakefile $MINTO_DIR/smk/dependencies.smk --use-conda --restart-times 0 --keep-going --latency-wait 60  --jobs 4 --configfile $MINTO_DIR/configuration/dependencies.yaml --conda-prefix $MINTO_DIR/conda_env --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" 
 ```
 
 The `dependencies.smk` smk script downloads and installs the necessary conda environments in the directory specified in `dependencies.yaml` (in this case `/server/apps/MIntO/conda_env`). 
