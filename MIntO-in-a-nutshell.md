@@ -16,30 +16,31 @@ The structure of the pipeline is shown in **Fig. 1** below.
 
 The analysis is broken into the following seven steps.
 
-### Step 1. Quality control and pre-processing
-> Uses `QC_1.smk` and `QC_2.smk`.
+<dl>
+<dt>Step 1. Quality control and pre-processing</dt>
+<dd>Uses <tt>QC_1.smk</tt> and <tt>QC_2.smk</tt>.</dd>
 
-### Step 2. Assembly-free taxonomy profiling
-> Uses `QC_2.smk`.
+<dt><b>Step 2.</b> Assembly-free taxonomy profiling</dt>
+<dd>Uses <tt>QC_2.smk</tt>.</dd>
 
-### Step 3. Recovery of MAGs and taxonomic annotation
-> Uses `assembly.smk`, `binning_preparation.smk` and `mags_generation.smk`.<br/>
-> ONLY run in _genome-based assembly-dependent_ mode.
+<dt>Step 3. Recovery of MAGs and taxonomic annotation</dt>
+<dd>Uses <tt>assembly.smk</tt>, <tt>binning_preparation.smk</tt> and <tt>mags_generation.smk</tt>.<br/>
+ONLY run in <i>genome-based assembly-dependent</i> mode.</dd>
 
-### Step 4. Gene prediction and functional annotation
-> Uses `gene_annotation.smk`.<br/>
-> ONLY run in _genome-based_ modes.
+<dt>Step 4. Gene prediction and functional annotation</dt>
+<dd>Uses <tt>gene_annotation.smk</tt>.<br/>
+ONLY run in <i>genome-based</i> modes.</dd>
 
-### Step 5. Alignment and normalization
-> Uses `gene_abundance.smk`.<br/>
->   A. _genome-based_ mode: read alignment to recovered MAG or publicly available genomes.<br/>
->   B. _gene-based_ mode: read alignment to gene catalog
+<dt>Step 5. Alignment and normalization</dt>
+<dd>Uses <tt>gene_abundance.smk</tt>.<br/>
+A. <i>genome-based</i> mode: read alignment to recovered MAG or publicly available genomes.<br/>
+B. <i>gene-based</i> mode: read alignment to gene catalog</dd>
 
-### Step 6. Integration: Gene and functional profiling 
-> Uses `data_integration.smk`.<br/>
-> _Assembly-dependent_ or _assembly-free_ modes
+<dt>Step 6. Integration: Gene and functional profiling</dt>
+<dd>Uses <tt>data_integration.smk</tt>.<br/>
+<i>Assembly-dependent</i> or <i>assembly-free</i> modes</dd>
 
-### Step 7. Visualization and reporting
+<dt>Step 7. Visualization and reporting</dt>
 
   
 ## MIntO uses configuration files to specify data and parameters but also to communicate between steps
