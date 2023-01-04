@@ -1,4 +1,6 @@
 # 1. Before starting 
+
+We assume that:
 > MIntO has been installed at `/server/apps/MIntO` and the pipeline dependencies have been downloaded using `dependencies.smk` (take a look at [installation&dependencies](https://github.com/arumugamlab/MIntO/wiki/Installation&Dependencies)).
 
 > We will denote this installation directory as `$MINTO_DIR` in this tutorial.
@@ -81,7 +83,7 @@ metaG/CD146/CD146.2.fq.gz  metaG/CD244/CD244.2.fq.gz  metaT/CD146/CD146.2.fq.gz 
 
 ## 2.2. Data description
 
-The files listed in Section 2.1 are from a subset of 10 samples from the ​​Inflammatory Bowel Disease Multi’omics Database (IBDMDB) corresponds to two participants with Crohn’s disease, (`CD1` and `CD2`). 
+The files listed in Section 2.1 are from a subset of 10 samples from the Inflammatory Bowel Disease Multi’omics Database (IBDMDB) corresponds to two participants with Crohn’s disease, (`CD1` and `CD2`). 
 
 **metaG** samples from `CD1`: CD136, CD138, CD140, CD142, CD146,
 ```
@@ -234,10 +236,10 @@ The different variables or fields are described below.
 
 > Use **same** locations for `working_dir` for both **metaG** and **metaT** from the same study for integrating them to gene expression.
 
-### "Pre-processing - host genome filtering" section for **metaG** and **metaT**
+### "Read quality filtering" section for **metaG** and **metaT**
 
 ```
-# Pre-processing - quality reads filtering
+# Read quality filtering
 trimmomatic_adaptors: 
 TRIMMOMATIC_simple_clip_threshold: 7
 TRIMMOMATIC_index_barcodes:
@@ -299,37 +301,38 @@ Importantly, `QC_1.smk` estimates the value for `TRIMMOMATIC_minlen` field in `Q
 
 The second part of the quality control is to remove reads that are shorter than `TRIMMOMATIC_minlen` and delete host-derived sequences.
 
-Let us look at the structure of `QC_2.yaml`.
+It uses a `yaml` file that we typically name as `QC_2.yaml`. Take a look at the complete `QC_2.yaml` file [here](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaT/QC_2.yaml). Let us look at the structure of `QC_2.yaml`.
 
 ### "General settings" section
 
 For both **metaG** and **metaT**, this section is identical to that in `QC_1.yaml`. This is also autofilled by `QC_1.smk` for you. Normally, you need not edit these fields at this step.
 
-### "Pre-processing - read length filtering" section
+### "Read length filtering" section
 
 This section sets the parameters for length trimming using **Trimmomatic**. This is also autofilled by `QC_1.smk` for you. Normally, you need not edit these fields at this step.
 
-### "Pre-processing - host genome filtering" section
+### "Host genome filtering" section
 
 This section sets the parameters for filtering host reads. Here's an example:
 ```
-# Pre-processing - host genome filtering
+# Host genome filtering
 PATH_host_genome: /mypath/IBD_tutorial
 NAME_host_genome: build_hg18_subset.fna
-BWA_index_host_memory: 5
-BWA_host_threads: 4
-BWA_host_memory: 5
+BWA_index_host_memory: 40
+BWA_host_threads: 8
+BWA_host_memory: 40
 ```
 Let us dissect this.
 
-| Field | Description |
-|-------|-------------|
-| PATH_host_genome | Location of the host genome bwa2 database.<br/> We highly recommend to use a local disk for the host genome database. This will make the alignments much faster. |
-| NAME_host_genome | Name of the database (prefix used when building index with `bwa-mem2 index`) |
-| BWA_index_host_memory | Estimated memory usage by `bwa-mem2 index` |
-| BWA_host_threads | Number of threads when aligning using `bwa-mem2 mem` |
-| BWA_host_memory | Estimated memory usage by `bwa-mem2 mem` |
+| Field | Auto-filled? | Description |
+|-------|--------------|-------------|
+| PATH_host_genome      | No  | Location of the host genome bwa2 database.<br/> We highly recommend to use a local disk for the host genome database. This will make the alignments much faster. |
+| NAME_host_genome      | No  | Name of the database (prefix used when building index with `bwa-mem2 index`) |
+| BWA_index_host_memory | Yes | Estimated memory usage (in GB) by `bwa-mem2 index` |
+| BWA_host_threads      | Yes | Number of threads when aligning using `bwa-mem2 mem` |
+| BWA_host_memory       | Yes | Estimated memory usage by `bwa-mem2 mem` |
 
+**BWA** program parameters (`BWA_*` fields) are autofilled with by `QC_1.smk` with default values corresponding to filtering against human genome. Normally, you need not edit these fields. However, `host_genome` fields need to be filled by the user.
 There are two scenarios that can happen with host genome filtering.
 
 <dl>
@@ -346,35 +349,56 @@ The samples for this tutorial come from human fecal metagenomes already filtered
 [user@server IBD_tutorial]$ cp $MINTO_DIR/tutorial/build_hg18_subset.fna /mypath/IBD_tutorial
 ```
 
-Finally, `BWA_*` parameters here are minimal as the database is small. If you were really aligning to the full human genome, we would recommend `16` threads and `30` GB memory.
+### "Ribosomal RNA depletion" section
 
-### "ribosomal RNA depletion" section
-
-For **omics: metaT**, _ribosomal RNA sequences_ will be removed from the metaT reads using **sortmeRNA** software. For this, the user has to specify the path to the ribosomal RNA database. 
-> If the ribosomal RNA database has been downloaded using [`dependencies.smk`](https://github.com/arumugamlab/MIntO/wiki/Installation&Dependencies), the database will be located at `$MINTO_DIR/data/rRNA_databases` and the database index at `$MINTO_DIR/data/rRNA_databases/idx`. 
-Take a look at the complete `QC_2.yaml` file [here](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaT/QC_2.yaml).
+For **omics: metaT**, _ribosomal RNA sequences_ will be removed from the metaT reads using **sortmeRNA** software. For this, the user has to specify the path to the ribosomal RNA database. Here are the fields:
 
 ```
-# ribosomal RNA depletion
+# Ribosomal RNA depletion
 sortmeRNA_threads: 4
 sortmeRNA_memory: 5
 sortmeRNA_db: /server/apps/MIntO/data/rRNA_databases
 sortmeRNA_db_idx: /server/apps/MIntO/data/rRNA_databases/idx
-
 ```
+
+> If the ribosomal RNA database has been downloaded using [`dependencies.smk`](https://github.com/arumugamlab/MIntO/wiki/Installation&Dependencies), the database will be located at `$MINTO_DIR/data/rRNA_databases` and the database index at `$MINTO_DIR/data/rRNA_databases/idx`. These values are autofilled by `QC_1.smk`. If you downloaded them manually, please update these fields accordingly.
 
 ### "Assembly-free taxonomy profiling" section
 
-The user has to select the [taxonomic profiling](https://github.com/arumugamlab/MIntO/wiki/README-file-original#assembly-free-taxonomy-profiling-when---metag-in-working_dirmetagqc_2yaml) tool (`MetaPhlan` or `mOTUs3`). In this tutorial, the filtered reads are profiled by `mOTUs3` (**motus_rel**, relative abundance). Take a look at the complete `QC_2.yaml` file [here](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaG/QC_2.yaml).
+The user has to select the [taxonomic profiling](https://github.com/arumugamlab/MIntO/wiki/README-file-original#assembly-free-taxonomy-profiling-when---metag-in-working_dirmetagqc_2yaml) tool (`MetaPhlan` or `mOTUs3`). By default, `QC_1.smk` autofills profiler name as `mOTUs3` (**motus_rel**, relative abundance), which will be used by this tutorial.
 
 ```
 # Assembly-free taxonomy profiling
-TAXA_threads: 4
-TAXA_memory: 5
+TAXA_threads: 8
+TAXA_memory: 10
 taxa_profile: motus_rel
 ```
 
 > While taxonomy profiling is normally performed for **metaG**, MIntO can perform this also for **metaT** data. If you do not need this for **metaT**, just remove the section from `QC_2.yaml`.
+
+### "Plotting parameters" section
+
+At the end of **QC_2** step, alpha- and beta-diversity plots will be generated. Visualization can be enhanced using metadata variables, e.g. coloring using some feature. 
+The main variable/factor of interest in the study will be used to color the points, and the second factor to shape the points. The column headers or variable names in the **metadata** file denoted by `METADATA` field can be passed via `QC_2.yaml` for this purpose.
+For example, in a case-control cohort, `PLOT_factor` could be `disease_status`, and `PLOT_factor2` could be `sample_site`. For time-series data, visualizing metrics over time can be useful.
+
+| Field        | Auto-filled? | Description |
+|--------------|--------------|-------------|
+| PLOT_factor  | No           | the main factor in the metadata file to differentiate in visualization (using color) |
+| PLOT_factor2 | No           | the second factor in the metadata file to differentiate in visualization (using shape) |
+| PLOT_time    | No           | name of the factor in the metadata file denoting time (e.g. hour, day) |
+
+In this tutorial, we will use subject (variable `participant_ID2`) as `PLOT_factor` and week (variable `week_n`) as `PLOT_time`.
+
+```
+#####################
+# Plotting parameters
+#####################
+
+PLOT_factor: participant_ID2
+PLOT_factor2:
+PLOT_time: week_n
+```
 
 ### "ILLUMINA" section
 
@@ -456,7 +480,7 @@ The complete `mags_generation.yaml` file for this tutorial is [here](https://git
 (MIntO) [user@server metaG]$ snakemake --snakefile $MINTO_DIR/smk/mags_generation.smk --use-conda --use-singularity --restart-times 0 --keep-going --latency-wait 60 --configfile mags_generation.yaml --conda-prefix $MINTO_DIR/conda_env --jobs 4 --cores 8
 ```
 
-# STEP5: Annotation of genes and mapping
+## 3.5. STEP5: Annotation of genes and mapping
 The configuration file [mapping.yaml](https://github.com/arumugamlab/MIntO/blob/main/configuration/mapping.yaml) will be generated after running `QC_2.smk`. STEP4 can be skipped if the reads are mapped to reference genomes or to a gene catalog (without retrieving the MAGs). 
 This configuration file can be found in both `/mypath/IBD_tutorial/metaG` and `/mypath/IBD_tutorial/metaT` directories, which is used by `gene_annotation.smk` and `gene_abundace.smk`. 
 
@@ -520,7 +544,7 @@ When running the _gene-catalog based assembly-free_ mode (e.g. using the IGC), t
 
 Once `gene_abundance.smk` has finished to run, the configuration file [`data_integration.yaml`](https://github.com/arumugamlab/MIntO/blob/main/configuration/data_integration.yaml) will be available at `/mypath/IBD_tutorial/`.
 
-# STEP6: Data integration
+## 3.6. STEP6: Data integration
 Finally, we arrived to the last part of MIntO... the most important! Where the data from `metaG` and `metaT` are integrated together.
 
 The [`data_integration.yaml`](https://github.com/arumugamlab/MIntO/blob/main/configuration/data_integration.yaml) is generated at `/mypath/IBD_tutorial/`.
@@ -539,7 +563,7 @@ You can run `data_integration.smk` like this:
    **Note:**
 This step has to be run once!
 
-# STEP7: Visualisation and outputs
+## 3.7. STEP7: Visualisation and outputs
 All the relevant outputs for the user will be generated in the folder `/mypath/IBD_tutorial/outputs`:
 
  - assembly-free and assembly-based taxonomic profiles 
