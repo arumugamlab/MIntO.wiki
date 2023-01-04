@@ -51,7 +51,7 @@ In the pre-processing of metaG and metaT data, the first step is the quality rea
 | TRIMMOMATIC_index_barcodes | `<path>`, _Infer_ | **\<path\>** : Use this file containing index barcodes for all samples. <br/> **Infer** : Infer index barcodes by selecting the most abundant index in the first 10,000 headers of the raw fastq files. Fastq headers are expected to be in the following format in the forward reads: <br/> `@<read-id-without-spaces> 1:N:0:GCTCGATT+GGTAGATC` |
 | TRIMMOMATIC_simple_clip_threshold | _int_ [default: `10`] | Minimum score threshold for simple-clip mode of **Trimmomatic** |
 | TRIMMOMATIC_threads        | _int_ | Number of threads used to run **Trimmomatic**. |
-| TRIMMOMATIC_memory         | _int_ | Number of GBs used to run **Trimmomatic** per thread. |
+| TRIMMOMATIC_memory         | _int_ | Memory in GB used by **Trimmomatic** (total usage, not per thread). |
 | perc_remaining_reads       | _int_ [default: `95`] | The _MINLEN_ parameter in **Trimmomatic** (used in QC_2.smk) is used to remove the reads that are too short. This cutoff is estimated as the maximum length above which a predefined percentage of the reads from the previous step are retained. If the estimated read length cutoff is below _50bp_, trimmomatic will use 50bp as the minimum sequence length. |
 | ILLUMINA | _list_ | List of sample IDs. The names should match with the sample directories in the _raw_reads_dir_ parameter. |
 
@@ -68,13 +68,13 @@ In the pre-processing of metaG and metaT data, the second step is the read lengt
 
 MIntO generates the required configuration file at `working_dir/[metaG/metaT]/QC_2.yaml`
 
-#### Pre-processing - length reads filtering.
+#### Pre-processing - read length filtering.
 > Trimmomatic filters sequences by read length
 
 | Parameters          |  Value   | Description                                                                                                                           |
 |---------------------|----------|---------------------------------------------------------------------------------------------------------------------------------------|
 | TRIMMOMATIC_threads | _int_    | Number of threads used by **Trimmomatic**                                                                                                 |
-| TRIMMOMATIC_memory  | _int_    | Number of GBs used by **Trimmomatic** per thread                                                                                          |
+| TRIMMOMATIC_memory  | _int_    | Memory (in GB) used by **Trimmomatic** (total usage, not per thread) |
 | TRIMMOMATIC_minlen  | _int_    | It is automatically filled. Notice that changing this parameter will affect the already established _perc_remaining_reads_ in `QC_1.yaml` |
 
 #### Pre-processing - host genome filtering.
@@ -85,16 +85,16 @@ MIntO generates the required configuration file at `working_dir/[metaG/metaT]/QC
 | PATH_host_genome | _path_ | Path to the directory where host genome FASTA file is located.|
 | NAME_host_genome | _str_ | File name of the host genome FASTA file. |
 | BWA_host_threads | _int_ | Number of threads used by **BWA**.        |
-| BWA_host_memory  | _int_ | Number of GBs used by **BWA** per thread. |
+| BWA_host_memory  | _int_ | Memory in GB used by **BWA** (total usage, not per thread). |
 
 #### Assembly-free taxonomy profiling. 
 > When `omics: metaG`, in `working_dir/metaG/QC_2.yaml`
 
-| Parameters   |             Value                   | Description                                                                                                                                                                                                  |
-|--------------|-------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| TAXA_threads | _int_                               | Number of threads used by the profiling tool.                                                                                                                                                                 |
-| TAXA_memory  | _int_                               | Number of GBs per thread used by the profiling tool.                                                                                                                                                          |
-| taxa_profile | `metaphlan`, `motus_rel`, `motus_raw` | High-quality filtered reads will be profiled by default with **MetaPhlAn3** (`metaphlan`). <br />An alternative tool is **mOTUs3** in two different modes: relative abundance (`motus_rel`) or absolute abundance (`motus_raw`). |
+| Parameters   |             Value                   | Description |
+|--------------|-------------------------------------|-------------|
+| TAXA_threads | _int_                               | Number of threads used by the profiling tool. |
+| TAXA_memory  | _int_                               | Memory (in GB) used by the profiling tool (total usage, not per thread) |
+| taxa_profile | `metaphlan`, `motus_rel`, `motus_raw` | High-quality filtered reads will be profiled by default with **MetaPhlAn3** (`metaphlan`). <br />An alternative tool is **mOTUs3** in two different modes: relative abundance (`motus_rel`) or absolute abundance (`motus_raw`). <br/>Comma-separated list of multiple profilers can be used. E.g. `metaphlan,motus_rel`|
 
 #### Plotting taxonomy profiling results.
 
@@ -106,13 +106,14 @@ MIntO generates the required configuration file at `working_dir/[metaG/metaT]/QC
 | PLOT_factor2 |  _str_  | Optional variable/column in the metadata file to be used as the secondary factor of analysis. In visualization different values for this variable will be shown in different shapes. |
 | PLOT_time    |  _str_  | Optional variable/column in the metadata file to be used as the time factor if this is longitudinal data. Alpha-diversity plots can be shown with time as x-axis and beta-diversity plots can mark time as label. |
 
-#### Assembly-free taxonomy profiling.
+#### Depleting ribosomal RNA reads.
+
 > When `omics: metaT`, in `working_dir/metaT/QC_2.yaml`
 
 | Parameters        |   Value     | Description                                                                       |
 |-------------------|--------|-----------------------------------------------------------------------------------|
 | sortmeRNA_threads | _int_  | Number of threads used by **sortMeRNA**.                                              |
-| sortmeRNA_memory  | _int_  | Number of GBs per thread used by **sortMeRNA**.                                       |
+| sortmeRNA_memory  | _int_  | Memory in GB used by **sortMeRNA** (total usage, not per thread) |
 | sortmeRNA_db      | _path_ | Location where the **SortMeRNA** rRNA database has been downloaded          |
 | sortmeRNA_db_idx  | _path_ | Path to the indexed rRNA database. If the rRNA database is not indexed, point to the location where MIntO will output the indexed **SortMeRNA** rRNA database database |
 
