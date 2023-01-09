@@ -168,6 +168,14 @@ Let's go!
 
 # 3. Analysis with MIntO
 
+## Tips on running `Snakemake`:
+
+> In this tutorial, we provide commands to perform analysis on a standalone server without a queuing system. If you have `slurm` on your cluster, you can replace `--cores 8` with `--cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" --local-cores 8` in all `Snakemake` commands to let `slurm` manage your jobs. This will create error and output files for each `Snakemake` rule run via slurm as `slurm-<rulename>.o<JobID>` and `slurm-<rulename>.e<JobID>`, respectively.
+
+> You can have a better look at how to launch MIntO with different clusters in the [snakemake  documentation](https://snakemake.readthedocs.io/en/stable/executing/cluster.html).
+
+> You can add `--dry-run -p` to the snakemake command line for a **dry run** listing what will happen.
+
 ## 3.1. STEP1: Quality Control - Part 1 (QC_1)
 QC_1 stands for Quality Control Part 1, to first remove sequencing adapters and low quality bases.
 
@@ -284,13 +292,6 @@ For **metaT**, the `QC_1.smk` can be launched after copying the configuration fi
 [user@server metaT]$ conda activate MIntO
 (MIntO) [user@server metaT]$ snakemake --snakefile $MINTO_DIR/smk/QC_1.smk --use-conda --restart-times 0 --keep-going --latency-wait 60 --configfile QC_1.yaml --conda-prefix $MINTO_DIR/conda_env --jobs 4 --cores 8
 ```
-  
-### Note:
-> If you have `slurm` on your cluster, you can replace `--cores 8` with `--cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" --local-cores 8` in all Snakemake commands to let `slurm` manage your jobs.
-
-> You can have a better look on how to launch MIntO with different clusters in the [snakemake  documentation](https://snakemake.readthedocs.io/en/stable/executing/cluster.html).
-
-> You can add `--dry-run -p` to the snakemake command line for a **dry run** listing what will happen.
 
 ### When QC_1 finishes
 
@@ -376,26 +377,26 @@ taxa_profile: motus_rel
 
 > While taxonomy profiling is normally performed for **metaG**, MIntO can perform this also for **metaT** data. If you do not need this for **metaT**, just remove the section from `QC_2.yaml`.
 
-### "Plotting parameters" section
+### "Analysis parameters" section
 
-At the end of **QC_2** step, alpha- and beta-diversity plots will be generated. Visualization can be enhanced using metadata variables, e.g. coloring using some feature. 
-The main variable/factor of interest in the study will be used to color the points, and the second factor to shape the points. The column headers or variable names in the **metadata** file denoted by `METADATA` field can be passed via `QC_2.yaml` for this purpose.
-For example, in a case-control cohort, `PLOT_factor` could be `disease_status`, and `PLOT_factor2` could be `sample_site`. For time-series data, visualizing metrics over time can be useful.
+At the end of **QC_2** step, alpha- and beta-diversity plots will be generated. Visualization can be enhanced using metadata variables, e.g. coloring using some feature. Also, further `yaml` files for other steps will be created using the main analysis variable. These need to be defined in `QC_2.yaml`.
+The main variable/factor of interest in the study will be used to define co-assemblies, and to color the points in visualization. This is a **required variable** and must be defined in the metadata file also. Other variables are optional. The second factor will be used to shape the points. The column headers or variable names in the **metadata** file denoted by `METADATA` field can be passed via `QC_2.yaml` for this purpose.
+For example, in a case-control cohort, `MAIN_factor` could be `disease_status`, and `PLOT_factor2` could be `sample_site`. For time-series data, visualizing metrics over time can be useful.
 
-| Field        | Auto-filled? | Description |
-|--------------|--------------|-------------|
-| PLOT_factor  | No           | the main factor in the metadata file to differentiate in visualization (using color) |
-| PLOT_factor2 | No           | the second factor in the metadata file to differentiate in visualization (using shape) |
-| PLOT_time    | No           | name of the factor in the metadata file denoting time (e.g. hour, day) |
+| Field        | Required | Auto-filled? | Description |
+|--------------|----------|--------------|-------------|
+| MAIN_factor  | Yes      | No           | the main factor in the metadata file to differentiate in visualization (using color) |
+| PLOT_factor2 | No       | No           | the second factor in the metadata file to differentiate in visualization (using shape) |
+| PLOT_time    | No       | No           | name of the factor in the metadata file denoting time (e.g. hour, day) |
 
-In this tutorial, we will use subject (variable `participant_ID2`) as `PLOT_factor` and week (variable `week_n`) as `PLOT_time`.
+In this tutorial, we will use subject (variable `participant_ID2`) as `MAIN_factor` and week (variable `week_n`) as `PLOT_time`.
 
 ```
 #####################
-# Plotting parameters
+# Analysis parameters
 #####################
 
-PLOT_factor: participant_ID2
+MAIN_factor: participant_ID2
 PLOT_factor2:
 PLOT_time: week_n
 ```
@@ -418,7 +419,7 @@ For **metaT**:
 ```console
 [user@server mypath]$ cd /mypath/IBD_tutorial/metaT
 [user@server metaT]$ conda activate MIntO
-(MIntO) [user@server metaT]$ snakemake --snakefile $MINTO_DIR/smk/QC_2.smk --use-conda --restart-times 0 --keep-going --latency-wait 60 --configfile QC_2.yaml --conda-prefix /mypath/MIntO/tmp_env --jobs 4 --cores 8
+(MIntO) [user@server metaT]$ snakemake --snakefile $MINTO_DIR/smk/QC_2.smk --use-conda --restart-times 0 --keep-going --latency-wait 60 --configfile QC_2.yaml --conda-prefix $MINTO_DIR/conda_env --jobs 4 --cores 8
 ```
 
 After the second quality control (`QC_2.smk`), the configuration file [`assembly.yaml`](https://github.com/arumugamlab/MIntO/blob/main/configuration/assembly.yaml) will be ONLY generated in the `/mypath/IBD_tutorial/metaG` directory. 
