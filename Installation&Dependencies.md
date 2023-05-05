@@ -55,7 +55,7 @@ $ MINTO_DIR=/server/apps/MIntO
 ```
 
 
-## 3. Download MIntO dependencies and databases - the easy way
+## 3. Download MIntO dependencies and databases
 
 MIntO uses compartmentalized conda environments with software relevant for the individual steps in the workflow. Therefore, you need all the necessary software dependencies and need to download the databases that they use. Luckily, we provide a script that can do that automatically for you.
 
@@ -102,53 +102,6 @@ The `dependencies.smk` smk script downloads and installs the necessary conda env
 
 ### 3.3. Enabling the use of GPUs for VAMB (vamb.yaml)
 
-For generating metagenome-assembled genomes (MAGs), MIntO uses [VAMB](https://github.com/RasmussenLab/vamb) (), which is among the best MAG-generation tools out there. By default, MIntO uses a conda environment for the non-GPU version of VAMB, thus it will run without GPU (`VAMB_GPU: no` in `mags_generation.yaml` configuration file). If you are using a computer with GPU, please check [this file](https://github.com/arumugamlab/MIntO/blob/main/envs/vamb.yaml) and change it accordingly with your specifications. You may have to play with this a little bit, as driver-mismatches are common issues with getting things to work.
+For generating metagenome-assembled genomes (MAGs), MIntO uses [VAMB](https://github.com/RasmussenLab/vamb) (Nissen *et al*, Nature biotech 2021), which is among the best MAG-generation tools out there. By default, MIntO uses a conda environment for the non-GPU version of VAMB, thus it will run without GPU (`VAMB_GPU: no` in `mags_generation.yaml` configuration file). If you are using a computer with GPU, please check [this file](https://github.com/arumugamlab/MIntO/blob/main/envs/vamb.yaml) and change it accordingly with your specifications. You may have to play with this a little bit, as driver-mismatches are common issues with getting things to work.
 > Please note:
 > If you have cuda 11, you can try to uncomment the lines in the `vamb.yaml`. It should work in most cases!
-
-
-## 4. Download MIntO dependencies and databases - the hard way
-
-For the brave at heart who insist on installing everything manually, here are the instructions.
-
-> **SortMeRNA**  database should be downloaded before running `QC_2.smk`.
->**eggNOG**, **KOfam** and **dbCAN** should be downloaded before running `gene_annotation.smk`.
-
-### 4.1. SortMeRNA
-
-SortMeRNA databases need to be downloaded for removing rRNA reads from metatranscriptomic data.
-The user should:
-1. Download all the files from [here](https://github.com/biocore/sortmerna/tree/master/data/rRNA_databases).
-2. Copy the files into `$MINTO_DIR/data/rRNA_databases`
-
-### 4.2. eggNOG
-
-A script from [eggNOG-mapper](https://github.com/eggnogdb/eggnog-mapper/) is used to download the eggNOG database.
-The user should:
- 1. Download `emapperdb` using `download_eggnog_data.py` into the folder `$MINTO_DIR/data/eggnog_data/data`. The python script is available [here](https://github.com/eggnogdb/eggnog-mapper/).
- 2. Create a conda environment that will be used to download the eggNOG database `conda create env $MINTO_DIR/envs/py38_env.yml --name py38`
- 3. Activate the environment and download the database `conda activate py38 && python3 download_eggnog_data.py --data_dir $MINTO_DIR/data/eggnog_data/data/ -P -M -f && conda deactivate`
-
-### 4.3. KOfam
-
-[KOfamScan](https://github.com/takaram/kofam_scan) is used to download the KOfam database.
-The user should:
- 1. Download KOfam database from ftp://ftp.genome.jp/pub/db/kofam/ and decompress it.
- 2. Copy the HMMs profiles in the `profiles` directory into `$MINTO_DIR/data/kofam_db/profiles`
- 3. Copy the `ko_list` file to `$MINTO_DIR/data/kofam_db`
-
-### 4.4. dbCAN
-
-[run_dbCAN](https://github.com/linnabrown/run_dbcan) tool is used to download the dbCAN database.
-The user should:
- 1. Follow [these instructions](https://github.com/linnabrown/run_dbcan) to install the database.
- 2. Copy the generated files to `$MINTO_DIR/data/dbCAN_db`
-
-### 4.5. FetchMGs
-
-FetchMGs can be downloaded and installed from [fetchMG website](https://github.com/motu-tool/fetchMGs).
-The user should:
- 1. Download fetchMGs v1.2 from https://github.com/motu-tool/fetchMGs/archive/refs/tags/v1.2.tar.gz and extract contents.
- 2. Copy the `fetchMGs-1.2` directory into `$MINTO_DIR/data/`
- 3. Now `$MINTO_DIR/data/fetchMGs-1.2` can be used in the `fetchMGs_dir` field for `mapping.yaml` files.
-
