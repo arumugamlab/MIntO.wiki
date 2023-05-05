@@ -518,7 +518,7 @@ In addition, the user can choose which databases use for the annotation: `eggNOG
 ```console
 [user@server mypath]$ cd /mypath/IBD_tutorial/metaG
 [user@server metaG]$ conda activate MIntO
-(MIntO) [user@server metaG]$ snakemake --snakefile /mypath/MIntO/smk/gene_annotation.smk --use-conda --restart-times 0 --keep-going --latency-wait 60 --configfile mapping.yaml --conda-prefix $MINTO_DIR/conda_env --jobs 4 --cores 8
+(MIntO) [user@server metaG]$ snakemake --snakefile $MINTO_DIR/smk/gene_annotation.smk --use-conda --restart-times 0 --keep-going --latency-wait 60 --configfile mapping.yaml --conda-prefix $MINTO_DIR/conda_env --jobs 4 --cores 8
 ```
 
 When running `gene_annotation.smk`, a new directory will be generated called `/mypath/IBD_tutorial/DB` (database), which includes the result of gene annotation using the different databases (`eggNOG`, `KEGG` and/or `dbCAN`).
@@ -530,7 +530,7 @@ When running `gene_annotation.smk`, a new directory will be generated called `/m
 ```console
 [user@server mypath]$ cd /mypath/IBD_tutorial/metaG
 [user@server metaG]$ conda activate MIntO
-(MIntO) [user@server metaG]$ snakemake --snakefile /mypath/MIntO/smk/gene_abundance.smk --use-conda --restart-times 0 --keep-going --latency-wait 60 --configfile mapping.yaml --conda-prefix $MINTO_DIR/conda_env --jobs 4 --cores 8
+(MIntO) [user@server metaG]$ snakemake --snakefile $MINTO_DIR/smk/gene_abundance.smk --use-conda --restart-times 0 --keep-going --latency-wait 60 --configfile mapping.yaml --conda-prefix $MINTO_DIR/conda_env --jobs 4 --cores 8
 ```
 
    **Note:**
@@ -558,7 +558,7 @@ You can run `data_integration.smk` like this:
 ```console
 [user@server mypath]$ cd /mypath/IBD_tutorial
 [user@server IBD_tutorial]$ conda activate MIntO
-(MIntO) [user@server IBD_tutorial]$ snakemake --snakefile /mypath/MIntO/smk/data_integration.smk --use-conda --restart-times 0 --keep-going --latency-wait 60 --configfile data_integration.yaml --conda-prefix $MINTO_DIR/conda_env --jobs 4 --cores 8
+(MIntO) [user@server IBD_tutorial]$ snakemake --snakefile $MINTO_DIR/smk/data_integration.smk --use-conda --restart-times 0 --keep-going --latency-wait 60 --configfile data_integration.yaml --conda-prefix $MINTO_DIR/conda_env --jobs 4 --cores 8
 ```
 
    **Note:**
