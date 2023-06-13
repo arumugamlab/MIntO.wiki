@@ -47,7 +47,7 @@ In the pre-processing of metaG and metaT data, the first step is the quality rea
 | Parameters | Value | Description |
 |------------|-------|-------------|
 | raw_reads_dir              | `<path>` | Directory where the raw paired-reads are located. Each pair of reads should be grouped per sample ID in a separate directory with the corresponding sample ID name. FASTQ input files should be gzipped compressed with  `.1.fq.gz` extension for forward reads and `.2.fq.gz` extension for reverse reads. |
-| trimmomatic_adaptors       | `<path>`, _Quality_ or _Skip_ | **\<path\>** : Use this sequence adapters fasta file as input to **Trimmomatic**. <br /> **Quality** : Perform only quality trimming. <br /> **Skip** : Do not run **Trimmomatic**. |
+| TRIMMOMATIC_adaptors       | `<path>`, _Quality_ or _Skip_ | **\<path\>** : Use this sequence adapters fasta file as input to **Trimmomatic**. <br /> **Quality** : Perform only quality trimming. <br /> **Skip** : Do not run **Trimmomatic**. |
 | TRIMMOMATIC_index_barcodes | `<path>`, _Infer_ | **\<path\>** : Use this file containing index barcodes for all samples. <br/> **Infer** : Infer index barcodes by selecting the most abundant index in the first 10,000 headers of the raw fastq files. Fastq headers are expected to be in the following format in the forward reads: <br/> `@<read-id-without-spaces> 1:N:0:GCTCGATT+GGTAGATC` |
 | TRIMMOMATIC_simple_clip_threshold | _int_ [default: `10`] | Minimum score threshold for simple-clip mode of **Trimmomatic** |
 | TRIMMOMATIC_threads        | _int_ | Number of threads used to run **Trimmomatic**. |
@@ -69,32 +69,30 @@ In the pre-processing of metaG and metaT data, the second step is the read lengt
 MIntO generates the required configuration file at `working_dir/[metaG/metaT]/QC_2.yaml`
 
 #### Pre-processing - read length filtering.
-> Trimmomatic filters sequences by read length
+> Filter sequences by read length
 
 | Parameters          |  Value   | Description                                                                                                                           |
 |---------------------|----------|---------------------------------------------------------------------------------------------------------------------------------------|
-| TRIMMOMATIC_threads | _int_    | Number of threads used by **Trimmomatic**                                                                                                 |
-| TRIMMOMATIC_memory  | _int_    | Memory (in GB) used by **Trimmomatic** (total usage, not per thread) |
-| TRIMMOMATIC_minlen  | _int_    | It is automatically filled. Notice that changing this parameter will affect the already established _perc_remaining_reads_ in `QC_1.yaml` |
+| READ_minlen  | _int_    | It is automatically filled. Notice that changing this parameter will affect the already established _perc_remaining_reads_ in `QC_1.yaml` |
 
 #### Pre-processing - host genome filtering.
 >BWA maps reads to the host genome and the mapped reads are excluded from the FASTQ files by  mseqtools.
 
-| Parameters       |   Value  | Description                           |
-|------------------|-----|---------------------------------------|
+| Parameters       | Value  | Description                           |
+|------------------|--------|---------------------------------------|
 | PATH_host_genome | _path_ | Path to the directory where host genome FASTA file is located.|
-| NAME_host_genome | _str_ | File name of the host genome FASTA file. |
-| BWA_host_threads | _int_ | Number of threads used by **BWA**.        |
-| BWA_host_memory  | _int_ | Memory in GB used by **BWA** (total usage, not per thread). |
+| NAME_host_genome | _str_  | File name of the host genome FASTA file. |
+| BWA_host_threads | _int_  | Number of threads used by **BWA**.        |
+| BWA_host_memory  | _int_  | Memory in GB used by **BWA** (total usage, not per thread). |
 
 #### Assembly-free taxonomy profiling. 
 > When `omics: metaG`, in `working_dir/metaG/QC_2.yaml`
 
-| Parameters   |             Value                   | Description |
-|--------------|-------------------------------------|-------------|
-| TAXA_threads | _int_                               | Number of threads used by the profiling tool. |
-| TAXA_memory  | _int_                               | Memory (in GB) used by the profiling tool (total usage, not per thread) |
-| taxa_profile | `metaphlan`, `motus_rel`, `motus_raw` | High-quality filtered reads will be profiled by default with **MetaPhlAn3** (`metaphlan`). <br />An alternative tool is **mOTUs3** in two different modes: relative abundance (`motus_rel`) or absolute abundance (`motus_raw`). <br/>Comma-separated list of multiple profilers can be used. E.g. `metaphlan,motus_rel`|
+| Parameters    |             Value                   | Description |
+|---------------|-------------------------------------|-------------|
+| TAXA_threads  | _int_                               | Number of threads used by the profiling tool. |
+| TAXA_memory   | _int_                               | Memory (in GB) used by the profiling tool (total usage, not per thread) |
+| TAXA_profiler | `metaphlan`, `motus_rel`, `motus_raw` | High-quality filtered reads will be profiled by default with **MetaPhlAn3** (`metaphlan`). <br />An alternative tool is **mOTUs3** in two different modes: relative abundance (`motus_rel`) or absolute abundance (`motus_raw`). <br/>Comma-separated list of multiple profilers can be used. E.g. `metaphlan,motus_rel`|
 
 #### Plotting taxonomy profiling results.
 
@@ -102,7 +100,7 @@ MIntO generates the required configuration file at `working_dir/[metaG/metaT]/QC
 
 | Parameters   |  Value  | Description                                                                                                                                                                                                  |
 |--------------|---------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| PLOT_factor  |  _str_  | Variable/Column in the metadata file to be used as the main factor of analysis. In visualization different values for this variable will be shown in different colors. |
+| MAIN_factor  |  _str_  | Variable/Column in the metadata file to be used as the main factor of analysis. In visualization different values for this variable will be shown in different colors. |
 | PLOT_factor2 |  _str_  | Optional variable/column in the metadata file to be used as the secondary factor of analysis. In visualization different values for this variable will be shown in different shapes. |
 | PLOT_time    |  _str_  | Optional variable/column in the metadata file to be used as the time factor if this is longitudinal data. Alpha-diversity plots can be shown with time as x-axis and beta-diversity plots can mark time as label. |
 
@@ -136,7 +134,7 @@ MIntO generates the required configuration file in `working_dir/[metaG/metaT]/as
 
 | Parameters                |         Value                   | Description                                                                                                             |
 |---------------------------|----------------------------|-------------------------------------------------------------------------------------------------------------------------|
-| METASPADES_qoffset        | _33_ or _64_ [default: _auto_] | PHRED quality offset in the input reads (_33_ or _64_)                                                                      |
+| METASPADES_qoffset        | _33_ or _64_ [default: `auto`] | PHRED quality offset in the input reads (`33` or `64`)                                                                      |
 | METASPADES_threads        | _int_                      | Number of threads used by **MetaSPADES**                                                                                    |
 | METASPADES_memory         | _int_                      | Number of GBs per thread used by **MetaSPADES**                                                                             |
 | METASPADES_hybrid_max_k   | _int_    | Maximum k-mer size (must be odd and less than 128). The minimum is set to 21. Option when running hybrid assembly.      |
@@ -148,29 +146,29 @@ MIntO generates the required configuration file in `working_dir/[metaG/metaT]/as
 | Parameters      |               Value             | Description |
 |-----------------|---------------------------------|-------------|
 | MEGAHIT_threads | _int_                          | Number of threads used by **MEGAHIT**. |
-| MEGAHIT_memory  | _int_ [default:_5_]            | Total used memory by **MEGAHIT** is not given here but calculated to be 10G per sample in the coassembly. Default parameter is _5_ for metaG samples with 10M reads. Please make sure that there is enough RAM on the server.|
-| MEGAHIT_presets |  _list_ (default:_meta-sensitive_ and _meta-large_) | List of **MEGAHIT** parameters to run per co-assembly. By default **MEGAHIT** is run with two preset parameters: <br/>_meta-sensitive_: '--min-count 1 --k-list 21,29,39,49,...,129,141'<br/> _meta-large_: '--k-min 27 --k-max 127 --k-step 10'. <br/>For more details, please check **MEGAHIT** manual. |
+| MEGAHIT_memory  | _int_ [default:`5`]            | Total used memory by **MEGAHIT** is not given here but calculated to be 10G per sample in the coassembly. Default parameter is _5_ for metaG samples with 10M reads. Please make sure that there is enough RAM on the server.|
+| MEGAHIT_presets |  _list_ (default:`meta-sensitive` and `meta-large`) | List of **MEGAHIT** parameters to run per co-assembly. By default **MEGAHIT** is run with two preset parameters: <br/>_meta-sensitive_: '--min-count 1 --k-list 21,29,39,49,...,129,141'<br/> _meta-large_: '--k-min 27 --k-max 127 --k-step 10'. <br/>For more details, please check **MEGAHIT** manual. |
 
-> **Note:** Each _MEGAHIT_presets_ parameter will be applied to each sample.			
+> **Note:** Each `MEGAHIT_presets` parameter will be applied to each sample.
 
 
 #### MetaFlye settings.
 > Individual assembly of _long-reads_.
 
-| Parameters       |         Value                        | Description                                                                                                                                                                                                                                                                                                       |
+| Parameters       |         Value                        | Description     |
 |------------------|---------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| METAFLYE_presets | _str_ [default: _tres-o3000-3x: --min-overlap 3000 --iterations 3_]       | List of **Flye** parameters to run per long-read assembly. By default **Flye** is run with one parameter: 'tres-o3000-3x: --min-overlap 3000 --iterations 3'. For more details, please check **Flye** manual.                                                                                                                                           |
+| METAFLYE_presets | _str_ [default: `tres-o3000-3x: --min-overlap 3000 --iterations 3`]       | List of **Flye** parameters to run per long-read assembly. By default **Flye** is run with one parameter: 'tres-o3000-3x: --min-overlap 3000 --iterations 3'. For more details, please check **Flye** manual.                                                                                                                                           |
 
 > **Notes:**
-> 1. Each _METAFLYE_presets_ parameter will be applied to each sample. 
-> 2. If _METAFLYE_presets_ is empty, **MetaFlye** won't be run.
+> 1. Each `METAFLYE_presets` parameter will be applied to each sample.
+> 2. If `METAFLYE_presets` is empty, **MetaFlye** won't be run.
 
 #### Input data
 
 | Parameters |       Value            | Description                                                                                                                                                                                                                                |
 |------------|-------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| HYBRID   | _name: sample_      | **MetaSPAdes** hybrid assembly. Each nanopore sample is in the LHS, and corresponding illumina sample(s) are in RHS (delimited by '+'). Hybrid assemblies will be performed for each combination of nanopore and illumina samples. E.g.: 'N1: I3+I4'. This will result in 2 hybrid assemblies: 'N1-I3' and 'N1-I4'. 
-| COASSEMBLY | _name: sample_ | Illumina samples that will be co-assembled together using **MEGAHIT**. By default, all the Illumina samples will be used. E.g.: the following definition: 'Subject1: I3+I4' will result in 1 co-assembly: 'Subject1' using I3 and I4 data. |
+| HYBRID   | _name: sample-definition_ | **MetaSPAdes** hybrid assembly. Each nanopore sample is in the LHS, and corresponding illumina sample(s) are in RHS (delimited by '+'). Hybrid assemblies will be performed for each combination of nanopore and illumina samples. E.g.: 'N1: I3+I4'. This will result in 2 hybrid assemblies: 'N1-I3' and 'N1-I4'.
+| COASSEMBLY | _name: sample-definition_ | Illumina samples that will be co-assembled together using **MEGAHIT**. By default, MIntO will create one coassembly named `Full` where all the Illumina samples will be used. E.g.: the following definition: 'Subject1: I3+I4' will result in 1 co-assembly: 'Subject1' using I3 and I4 data. |
 | NANOPORE   | _list_      | List of nanopore samples that will be assembled individually using **MetaFlye**.|
 | ILLUMINA   | _list_      | List of Illumina samples that will be assembled individually using **MetaSPADES**.|
 
@@ -180,7 +178,7 @@ MIntO generates the required configuration file in `working_dir/[metaG/metaT]/as
 
 ### Parameters used in binning_preparation.smk should be included in assembly.yaml
 
-Contigs longer than 2500bp from all the combinations of assemblies in assembly.smk are combined together in preparation for binning. **metaG** reads from individual short-read metagenomes are first mapped to this set of contigs using **BWA** aligner in paired-end mode. Sequencing depth of the contigs in each sample is estimated by _jgi_summarize_bam_contig_depths_ program included in **MetaBAT2**.
+Contigs longer than 2500bp from all the combinations of assemblies in assembly.smk are combined together in preparation for binning. **metaG** reads from individual short-read metagenomes are first mapped to this set of contigs using **BWA** aligner in paired-end mode. Sequencing depth of the contigs in each sample is estimated by `jgi_summarize_bam_contig_depths` program included in **MetaBAT2**.
 
 #### BWA settings.
 > Used to map reads back to the contigs.
@@ -220,27 +218,26 @@ MIntO generates the required configuration file in `working_dir/metaG/mags_gener
 
 | Parameters           |     Value     | Description                                                                                                                                                                                          |
 |----------------------|----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| BINNERS              | _str_    | The user can choose between: _vamb_256_, _vamb_384_, _vamb_512_ and _vamb_768_. default: run all of them                                                                                                     |
+| BINNERS              | _str_    | The user can choose between: `vae256`, `vae384`, `vae512`, `vae768`, `aaey`, or `aaez`. default: `aaey`, `aaez` and `vae384`|
 | VAMB_THREADS         | _int_ | The user can choose the number of threads that **VAMB** should use. If the GPU is not active, we recommend using a higher number of cores, to decrease the time of binning.|
 | VAMB_memory          | _int_ | number of GB to use for the memory.|
-| VAMB_GPU             | _yes_/_no_ [default: no] | if MIntO has to use the _GPU_ or not.|
-| MIN_FASTA_LENGTH     | _str_ [default: _500,000_]   | Minimum length of a bin to be kept in the next steps.|
-| CHECKM_THREADS       | _int_    | Threads to be used by **CheckM**|
-| CHECKM_memory        | _int_    | Gb used by **CheckM**.                                                                                                                                                                       |
+| VAMB_GPU             | _yes_/_no_ [default: no] | if **VAMB** has to use the _GPU_ or not.|
+| MIN_MAG_LENGTH       | _int_ [default: `500,000`]   | Minimum length of a MAG to consider.|
+| MIN_FASTA_LENGTH     | _int_ [default: `2,500`]   | Minimum length of an assembled contig/scaffold sequence to be included in binning.|
+| CHECKM_THREADS       | _int_    | Threads to be used by **CheckM2**|
+| CHECKM_memory        | _int_    | Gb used by **CheckM2**.|
+| CHECKM_BATCH_SIZE    | _int_    | Run **CheckM2** in batches of this size.|
+| CHECKM_DATABASE      | _file_   | **CheckM2** database file.|
 | CHECKM_COMPLETENESS  | int    | Only genomes with a completeness higher than this will be considered in the next steps default: 90                                                                                                   |
 | CHECKM_CONTAMINATION | int    | Only genomes with a contamination lower than this will be considered default: 5                                                                                                                      |
-| CLEAN_CHECKM         | _yes_/_no_ | Clean **CheckM** intermediates file.                                                                                                                                                 |
 | COVERM_THREADS       | _int_    | Cores to be used by **CoverM**.                                                                                                                                                            |
 | COVERM_memory        | _int_    | memory to be used by **CheckM**.|
 | SCORE_METHOD         | _checkm_ | This can only be checkm at the moment!|
-| RUN_PROKKA           | _yes_/_no_ | Run **Prokka** on the retrieved genomes. The following steps in the pipeline require Prokka output.|
-| PROKKA_CPUS          | _int_    | Number of threads used by **Prokka**|
-| PROKKA_memory        | _int_    | Number of GBs per thread used by **Prokka**|
 | RUN_TAXONOMY         | _yes_/_no_ | Run taxonomy labelling of the unique set of genomes using **PhyloPhlAn3**|
 | TAXONOMY_DATABASE    | _str_ [default: _SGB.Jan20_]   | Database name to download or to be used by **PhyloPhlAn3**|
+| TAXONOMY_DATABASE_FOLDER | _str_  | Path to the directory where PhyloPhlAn3 database is located, or will be downloaded. |
 | TAXONOMY_CPUS        | _int_    | Number of threads used by **PhyloPhlAn3**|
 | TAXONOMY_memory      | _int_    | Number of GBs per thread used by **PhyloPhlAn3**|
-| DATABASE_FOLDER      | _str_    | Path to the directory where PhyloPhlAn3 database is located, or will be downloaded. |
 
 `mags_generation.smk` can be run using `snakemake`:
 
@@ -248,19 +245,19 @@ MIntO generates the required configuration file in `working_dir/metaG/mags_gener
 
 ### Parameters used in gene_annotation.smk should be included in mapping.yaml
 
-> The `gene_annotation.smk` script can be launched if genomes are used as reference (ONLY in _genome-based_ mode: retrieved MAGs or the reference genomes). It combines .faa and .bed files from the given/recovered genomes followed by function annotation. There are three tools used (EggNOG-mapper, KofamScan and dbCAN2) to annotate the genes with seven different functional databases: **EggNOG** (Yin et al. 2012; Huerta-Cepas et al. 2019), **KEGG Pathways**, **Modules** and **KOs** (Kanehisa and Goto 2000), **dbCAN modules** and **enzyme** classes (Yin et al. 2012), and **Pfam** (Mistry et al. 2021).
+> The `gene_annotation.smk` script can be launched if genomes are used as reference (ONLY in `genome-based` mode: retrieved MAGs or the reference genomes). It first runs **prokka** on all genomes. Then it combines .faa and .bed files from the given/recovered genomes followed by function annotation. There are three tools used (EggNOG-mapper, KofamScan and dbCAN2) to annotate the genes with seven different functional databases: **EggNOG** (Yin et al. 2012; Huerta-Cepas et al. 2019), **KEGG Pathways**, **Modules** and **KOs** (Kanehisa and Goto 2000), **dbCAN modules** and **enzyme** classes (Yin et al. 2012), and **Pfam** (Mistry et al. 2021).
 
-> If `map_reference = reference_genome` (_genome-based assembly-free_ mode) the user is using publicly available genomes. The required files are genome (.fna),  amino acid sequences of protein-coding genes (.faa) and genome features (.gff) files per genome. These files should be grouped per genome in a separate directory labeled as the corresponding genome name. [Here](https://github.com/arumugamlab/MIntO/wiki/MIntO-Tutorial#step5-annotation-of-genes-and-mapping) there is an example of the files distribution.
+> If `map_reference = reference_genome` (`genome-based assembly-free` mode) the user is using publicly available genomes. The required files are genome (.fna),  amino acid sequences of protein-coding genes (.faa) and genome features (.gff) files per genome. These files should be grouped per genome in a separate directory labeled as the corresponding genome name. [Here](https://github.com/arumugamlab/MIntO/wiki/MIntO-Tutorial#step5-annotation-of-genes-and-mapping) there is an example of the files distribution.
 
 MIntO generates the required configuration file in `working_dir/[metaG/metaT]/mapping.yaml`
 
 | Parameters    | Value  | Description                                                                               |
 |---------------|---|-------------------------------------------------------------------------------------------|
-| map_reference | _MAG_ or _reference_genome_ | Select the mode that MIntO should be run depending on the input given by the user.|
-| ANNOTATION | _list_ [_eggNOG_, _KEGG_ and _dbCAN_] | List the databases use to annotate the genes.|
-| PATH_reference | _path_  | Point to the directory where all the publicly available genome’s directories are located if running reference_genome mode. [ONLY when `map_reference: reference_genome`] |
+| map_reference | `MAG` or `reference_genome` | Select the mode that MIntO should be run depending on the input given by the user.|
+| ANNOTATION | _list_ [`eggNOG`, `KEGG` and `dbCAN`] | List the databases use to annotate the genes.|
+| PATH_reference | _path_  | Point to the directory where all the publicly available genome’s directories are located if running `reference_genome` mode. [ONLY when `map_reference: reference_genome`] |
 
-> This smk script uses between 5 and 9 threads and between 5 and 10 GB per thread. In addition, to performe the annotation, MIntO expects to have KEGG, eggNOG, Pfam and/or dbCAN databases in {minto_dir}/data/. Take a look at [installation&dependencies](https://github.com/arumugamlab/MIntO/wiki/Installation&Dependencies)
+> This smk script uses between 5 and 9 threads and between 5 and 10 GB per thread. In addition, to perform the annotation, MIntO expects to have KEGG, eggNOG, Pfam and/or dbCAN databases in `{minto_dir}/data/`. Take a look at [installation&dependencies](https://github.com/arumugamlab/MIntO/wiki/Installation&Dependencies)
 
 `gene_annotation.smk` can be run using `snakemake`:
 
@@ -275,7 +272,7 @@ MIntO generates the required configuration file in `working_dir/[metaG/metaT]/ma
 
 | Parameters              |   Value  | Description|
 |-------------------------|-----|------------------------------------------------------------------------------------------------------------------------------|
-| map_reference    | _MAG_, _reference_genome_ or _genes_db_ | Select the mode that MIntO should be run depending on the input given by the user.|
+| map_reference    | `MAG`, `reference_genome` or `genes_db` | Select the mode that MIntO should be run depending on the input given by the user.|
 | PATH_reference   | _path_ | Point to the directory where all the publicly available genome’s directories are located (`map_reference: reference_genome`) or point to the directory where gene catalog FASTA file is located (`map_reference: genes_db`).|
 | NAME_reference | _str_ | File name of gene catalog FASTA file. MIntO will index it with same name by BWA (ONLY when `map_reference: genes_db`). |
 | BWAindex_threads | _int_ | Number of threads used by **BWA** to generate the index.                                      |
@@ -297,8 +294,8 @@ MIntO generates the required configuration file in `working_dir/[metaG/metaT]/ma
 
 | Parameters              |             | Description                                                     |
 |-------------------------|-------------|-----------------------------------------------------------------|
-| abundance_normalization | _TPM_ or _MG_ | Type of abundance normalization (gene abundance or transcripts): _TPM_ (Transcripts Per Kilobase Million) or _MG_ (Marker Genes) |
-| fetchMGs_dir | _path_ | Point to the directory where fetchMGs.pl is located (ONLY when `map_reference: MAG` or `map_reference: reference_genome` and `abundance_normalization: MG`). When `map_reference: genes_db`, _TPM_ is only available normalization. |
+| abundance_normalization | `TPM` or `MG` | Type of abundance normalization (gene abundance or transcripts): `TPM` (Transcripts Per Kilobase Million) or `MG` (Marker Genes) |
+| fetchMGs_dir | _path_ | Point to the directory where fetchMGs.pl is located (ONLY when `map_reference: MAG` or `map_reference: reference_genome` and `abundance_normalization: MG`). When `map_reference: genes_db`, `TPM` is only available normalization. |
 
 `gene_abundance.smk` can be run using `snakemake`:
 
@@ -309,10 +306,10 @@ MIntO generates the required configuration file in `working_dir/[metaG/metaT]/ma
 
 | Parameters              |           Value                           | Description                                                                |
 |-------------------------|--------------------------------------|----------------------------------------------------------------------------|
-| omics       | _metaG_, _metaT_ or _metaG_metaT_| Type of reads used as input. **metaG** for metagenomic reads. **metaT** for metatranscriptomic reads. **metaG_metaT** for performing the integration of metaG and metaT reads.                                                                                                 |
+| omics       | `metaG`, `metaT` or `metaG_metaT`| Type of reads used as input. **metaG** for metagenomic reads. **metaT** for metatranscriptomic reads. **metaG_metaT** for performing the integration of metaG and metaT reads.                                                                                                 |
 | alignment_identity      | _int_  [default: 95] | min. sequence identity of alignment, in percentage, integer between 0 and 100; requires NM field to be present (**msamtools**)|
-| abundance_normalization | _TPM_ or _MG_                          | Type of abundance normalization (gene abundance or transcripts): _TPM_ (Transcripts Per Kilobase Million) or _MG_ (Marker Genes)|
-| map_reference           | _MAG_, _reference_genome_ or _genes_db_| Select the mode that MIntO should be run depending on the input given by the user. |
+| abundance_normalization | `TPM` or `MG`                          | Type of abundance normalization (gene abundance or transcripts): `TPM` (Transcripts Per Kilobase Million) or `MG` (Marker Genes)|
+| map_reference           | `MAG`, `reference_genome` or `genes_db`| Select the mode that MIntO should be run depending on the input given by the user. |
 | MERGE_memory            | _int_ | Number of threads used to generate the gene and function profiles.         |
 | MERGE_threads           | _int_ | Number of GBs per thread used  to generate the gene and function profiles. |
 | ANNOTATION_file         | _path_ | Point to the file with gene annotations (ONLY when `map_reference: genes_db`). Columns should correspond to type of annotation and rows should correspond to gene IDs.|
