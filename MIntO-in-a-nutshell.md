@@ -20,7 +20,7 @@ The analysis is broken into the following seven steps.
 <dt>Step 1. Quality control and pre-processing</dt>
 <dd>Uses <tt>QC_1.smk</tt> and <tt>QC_2.smk</tt>.</dd>
 
-<dt><b>Step 2.</b> Assembly-free taxonomy profiling</dt>
+<dt>Step 2. Assembly-free taxonomy profiling</dt>
 <dd>Uses <tt>QC_2.smk</tt>.</dd>
 
 <dt>Step 3. Recovery of MAGs and taxonomic annotation</dt>
@@ -45,9 +45,9 @@ B. <i>gene-based</i> mode: read alignment to gene catalog</dd>
   
 ## MIntO uses configuration files to specify data and parameters but also to communicate between steps
 
-MIntO requires a configuration file as an input which includes several parameters used in each step by `snakemake` (e.g. number of available threads, memory limit). 
-Each configuration file is generated when running the previous step's `snakemake` script. 
-The configuration file should be partially filled out by the user with the correct parameters and required paths relevant for the next step.
+MIntO requires a configuration file as an input which includes several parameters used in each step by `Snakemake` (e.g. MIntO installation location, directory on fast local disk for heavy I/O tasks, number of available threads, memory limit). 
+Each configuration file is generated when running the previous step's `Snakemake` script. 
+Most fields in the configuration file are filled out by MIntO using default values or using values passed on from previous steps. The user should check and provide missing values with the correct parameters and required paths relevant for the next step.
 
 Based on the values for `working_dir` (the base directory for the study) and `omics` (the omic type used for the current run) in the current script's configuration file, the next script's configuration files are generated in the `<working_dir>/<omics>` directory. Only the last configuration file `data_integration.yaml`, required to run `data_integration.smk` will be created in the `<working_dir>` directory, because it uses both metagenomics (metaG) and metatranscriptomics (metaT) outputs from the previous runs. 
 
@@ -56,15 +56,17 @@ You can see MIntO as a pipeline that is built to clearly show you the way:
 
 ---
 **PRECIOUS TIP:**
-Having separate `yaml` files and `snakemake` scripts for running the pipeline is useful. For example, when the user already has high-quality reads, `assembly.smk` or `gene abundance.smk` can be directly launched, skipping the first steps of the pipeline. 
+Having separate `yaml` files and `Snakemake` scripts for running the pipeline is useful. For example, when the user already has high-quality reads, `assembly.smk` or `gene abundance.smk` can be directly launched, skipping the first steps of the pipeline. 
 **Depending on user's preference and available data, MIntO can be used in different ways!** 
 
 ## MIntO can run in 3 different modes
 
-The modular design of MIntO enables the user to run the pipeline using 3 available modes based on the input data and the experiment design:
+The modular design of MIntO enables the user to run the pipeline using 3 available modes based on the input data and the experiment design.
 
-- **_Genome-based assembly-dependent_** mode recovers MAGs from metagenomic samples. The required inputs are metagenomic and/or metatranscriptomic raw reads and `snakemake` configuration file for `QC_1.smk`
-- **_Genome-based assembly-free_** mode uses publicly available genomes provided by the user. In addition to **_genome-based assembly-dependent_** mode requirements, the user should provide as input the genomes as fasta files, genome features as GFF files, and amino acid sequences of protein-coding genes as fasta files.
-- **_Gene-catalog-based assembly-free_** mode requires a gene catalog provided by the user. In addition to **_genome-based assembly-dependent_** mode requirements, the user should provide as input a multi FASTA file with the nucleotide sequences of the genes.
+All three modes require inputs that are metagenomic and/or metatranscriptomic raw reads. The user should also fill in the `snakemake` configuration file for `QC_1.smk`. See example at
 
-In the three modes, the pipeline workflow includes quality control and preprocessing; assembly-free taxonomy profiling of high quality metagenomic reads by identifying phylogenetic markers; alignment and normalization; integration: gene and function profiling; and visualization and reporting. The gene prediction and functional annotation step is run using the recovered MAGs or publicly available genomes. 
+- **_Genome-based assembly-dependent_** mode generates *de novo* MAGs from given data, annotates these genomes and profiles each sample for species, gene and/or functional abundances.
+- **_Genome-based assembly-free_** mode takes user-provided genomes, annotates these genomes and profiles each sample for species, gene and/or functional abundances. The user should provide as input the genomes as fasta files.
+- **_Gene-catalog-based assembly-free_** mode takes a user-provided gene catalog. The user should provide as input a multi FASTA file with the nucleotide sequences of the genes.
+
+In the three modes, the pipeline workflow includes quality control and preprocessing; assembly-free taxonomy profiling of high quality metagenomic/metatranscriptomic reads by identifying phylogenetic markers; alignment and normalization; gene and function profiling; metagenomic/metatranscriptomic data integration and visualization and reporting. The gene prediction and functional annotation step is run using the recovered MAGs or user-provided genomes. 
