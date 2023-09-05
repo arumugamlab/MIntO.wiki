@@ -15,9 +15,8 @@ For this tutorial, we are going to use a subset of 10 gut microbiome samples, ma
 - **metaG** samples are composed of 7.7 million inserts (between 628,436 and 834,494 inserts).
 - **metaT** samples are composed of 11.5 million inserts (between 466,724 and 1,602,400 inserts).
 
-> The subset of 10 gut microbiome samples is available at [Zenodo](https://doi.org/10.5281/zenodo.6369313).
-> * `IBD_tutorial_raw.tar.gz` comprises the raw reads to run this tutorial!
-> * `IBD_tutorial_output.tar.gz` comprises the output, after running MIntO.
+> The subset of 10 gut microbiome samples is available at [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.8320216.svg)](https://doi.org/10.5281/zenodo.8320216)
+> * `IBD_tutorial_raw_v2.0.0.tar.gz` comprises the raw reads to run this tutorial
 
 ## 1.3. Input data format
 
@@ -74,29 +73,29 @@ Let us download the data to our working directory `/mypath`.
 
 The following commands will prepare the data for you.
 
-```bash
+```console
 cd /mypath
-wget https://zenodo.org/record/6369313/files/IBD_tutorial_raw.tar.gz
-tar xfz IBD_tutorial_raw.tar.gz
+wget https://zenodo.org/record/8320216/files/IBD_tutorial_raw_v2.0.0.tar.gz
+tar xfz IBD_tutorial_raw_v2.0.0.tar.gz
 ```
 
 The output looks like this:
 
 ```console
 [user@server /]$ cd /mypath
-[user@server mypath]$ wget https://zenodo.org/record/6369313/files/IBD_tutorial_raw.tar.gz
---2023-01-03 16:15:28--  https://zenodo.org/record/6369313/files/IBD_tutorial_raw.tar.gz
+[user@server mypath]$ wget --no-verbose https://zenodo.org/record/8320216/files/IBD_tutorial_raw_v2.0.0.tar.gz
+--2023-09-05 23:14:13--  https://zenodo.org/record/8320216/files/IBD_tutorial_raw_v2.0.0.tar.gz
 Resolving zenodo.org (zenodo.org)... 188.185.124.72
 Connecting to zenodo.org (zenodo.org)|188.185.124.72|:443... connected.
 HTTP request sent, awaiting response... 200 OK
-Length: 2175843932 (2.0G) [application/octet-stream]
-Saving to: ‘IBD_tutorial_raw.tar.gz’
+Length: 2175851966 (2.0G) [application/octet-stream]
+Saving to: IBD_tutorial_raw_v2.0.0.tar.gz’
 
-IBD_tutorial_raw.tar.gz  100%[===============================================>]   2.03G  55.7MB/s    in 2m 18s
+IBD_tutorial_raw_v2.0.0.tar.gz  100%[===============================================>]   2.03G  68.9MB/s    in 4m 15s
 
-2023-01-03 16:17:47 (15.1 MB/s) - ‘IBD_tutorial_raw.tar.gz’ saved [2175843932/2175843932]
+2023-09-05 23:18:29 (8.13 MB/s) - ‘IBD_tutorial_raw_v2.0.0.tar.gz’ saved [2175851966/2175851966]
 
-[user@server mypath]$ tar xfz IBD_tutorial_raw.tar.gz
+[user@server mypath]$ tar xfz IBD_tutorial_raw_v2.0.0.tar.gz
 [user@server mypath]$ cd IBD_tutorial_raw
 [user@server IBD_tutorial_raw]$ ls
 metaG  metaT
@@ -286,7 +285,6 @@ And here's the `#General settings` section for **metaT** analysis.
 PROJECT: IBD_tutorial
 working_dir: /mypath/IBD_tutorial
 omics: metaT
-local_dir: /scratch/johndoe/IBD_tutorial
 minto_dir: /server/apps/MIntO
 METADATA: /mypath/IBD_tutorial/tutorial_metadata.txt
 raw_reads_dir: /mypath/IBD_tutorial_raw/metaT
@@ -374,7 +372,15 @@ For both **metaG** and **metaT**, this section is identical to that in `QC_1.yam
 
 ### "Read length filtering" section
 
-This section sets the `READ_minlen` parameter for length trimming using `seqkit` package. This is also autofilled by `QC_1.smk` for you. Normally, you need not edit these fields at this step.
+This section sets the `READ_minlen` parameter for length trimming using `seqkit` package. This is also autofilled by `QC_1.smk` for you. Normally, you need not edit these fields at this step. For the tutorial, the cut-off is 134.
+
+```
+#########################
+# Read length filtering
+#########################
+
+READ_minlen: 134
+```
 
 ### "Host genome filtering" section
 
@@ -404,7 +410,7 @@ There are two scenarios that can happen with host genome filtering.
   <dt><b>Scenario 1</b> - <code>&lt;PATH_host_genome&gt;/BWA_index/&lt;NAME_host_genome&gt;.bwt.2bit.64</code> exists</dt>
   <dd>Since index exists, it will not be created. Alignment can proceed.</dd>
   <dt><b>Scenario 2</b> - <code>&lt;PATH_host_genome&gt;/&lt;NAME_host_genome&gt;</code> exists</dt>
-  <dd>If the `.bwt.2bit.64` file (and others) are missing, then `bwa-mem2 index` will be used to create the database at <code>&lt;PATH_host_genome&gt;/BWA_index/&lt;NAME_host_genome&gt;.bwt.2bit.64</code>.</dd>
+  <dd>If the <code>.bwt.2bit.64</code> file (and others) are missing, then <code>bwa-mem2 index</code> will be used to create the database at <code>&lt;PATH_host_genome&gt;/BWA_index/&lt;NAME_host_genome&gt;.bwt.2bit.64</code>.</dd>
 </dl>
 
 The samples for this tutorial come from human fecal metagenomes already filtered by host-derived sequences. Thus, there is no need to index the entire human genome (build hg38) and map the reads to it. For a fast test on how this step works, we will map the reads to a [subset of the human genome](https://github.com/arumugamlab/MIntO/blob/main/tutorial/build_hg18_subset.fna) (`$MINTO_DIR/tutorial/build_hg18_subset.fna`).
@@ -430,7 +436,7 @@ sortmeRNA_db_idx: /server/apps/MIntO/data/rRNA_databases/idx
 
 ### "Assembly-free taxonomy profiling" section
 
-The user has to select the [taxonomic profiling](https://github.com/arumugamlab/MIntO/wiki/README-file-original#assembly-free-taxonomy-profiling-when---metag-in-working_dirmetagqc_2yaml) tool (`MetaPhlan` or `mOTUs3`). By default, `QC_1.smk` autofills profiler name as `mOTUs3,metaphlan` (**motus_rel** - relative abundance; **metaphlan** - relative abundance), which will be used by this tutorial.
+The user has to select the [taxonomic profiling](https://github.com/arumugamlab/MIntO/wiki/README-file-original#assembly-free-taxonomy-profiling-when---metag-in-working_dirmetagqc_2yaml) tool (`MetaPhlan` or `mOTUs3`). By default, `QC_1.smk` autofills profiler name as `motus_rel,metaphlan` (**motus_rel** - relative abundance; **metaphlan** - relative abundance), which will be used by this tutorial. A third option, `motus_raw`, reports estimated raw read counts for each species from mOTUs3.
 
 ```
 # Assembly-free taxonomy profiling
@@ -469,7 +475,7 @@ PLOT_time: week_n
 
 For both **metaG** and **metaT**, this section is identical to that in `QC_1.yaml`. This is also autofilled by `QC_1.smk` for you. Normally, you need not edit these fields at this step.
 
-### Launcing QC_2 jobs
+### Launching QC_2 jobs
 
 Once the configuration file has been filled out for **metaG**, `QC_2.smk` can be launched: 
 ```console
@@ -551,7 +557,7 @@ METAFLYE_presets:
 
  ```
 
-> Here, only the first two steps will be run because there are only short-reads.
+> In this tutorial, only the first two steps will be run because there are only short-reads.
 
 ### Coassembly
 
@@ -576,7 +582,7 @@ COASSEMBLY:
   CD2: CD237+CD238+CD240+CD242+CD244
 ```
 
-Please note the `enable_COASSEMBLY` field. For large datasets with 100s of samples, enabling coassembly may not be a good idea. It will take too much time and resources. By default, MIntO generates these coassembly definitions, but sets `enable_COASSEMBLY` to `no`. You can turn this on by changing it to `yes`. If you have time-series data with 1000 samples where per-participant coassemblies are manageable (not more than 20-30 samples), then you can just remove the `Full` coassembly of all samples and leave the rest.
+Please note the `enable_COASSEMBLY` field. For large datasets with 100s of samples, enabling coassembly may not be a good idea. It will take too much time and resources. By default, MIntO generates these coassembly definitions, but sets `enable_COASSEMBLY` to `no`. You can turn this on by changing it to `yes`. If you have time-series data with 1000+ samples where per-participant coassemblies are manageable (not more than 20-30 samples), then you can just remove the `Full` coassembly of all samples and leave the rest.
 
 The complete `assembly.yaml` file for this tutorial is [here](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaG/assembly.yaml). 
 
@@ -593,7 +599,7 @@ You can launch `assembly.smk` using:
 
 This step is run after the previous assembly step finishes successfully. It maps reads from each sample to all assemblies from the previous step to prepare a contig depth file for MAG reconstruction. This step is only required in the _genome-based assembly-dependent_ mode.
 
-The `assembly.yaml` file **is shared between the previous step and this step** (`assembly.smk` and `binning_preparation.smk`).
+> The `assembly.yaml` file **is shared between the previous step and this step** (`assembly.smk` and `binning_preparation.smk`).
 
 ### Binning preparation parameters
 
@@ -701,7 +707,7 @@ MIN_MAG_LENGTH: 500000
 BINSPLIT_CHAR: _
 ```
 
-This tells the workflow to use sequences longer than `2500bp` for binning, use `'-'` as the binsplit character and only forward MAGs over `500kb` for the next steps.
+This tells the workflow to use sequences longer than `2500bp` for binning, use `'_'` as the binsplit character and only forward MAGs over `500kb` for the next steps.
 
 ### Options for AVAMB
 
@@ -772,9 +778,10 @@ TAXONOMY_memory: 5
 
 # PHYLOPHLAN METAGENOMICS settings
 #
-TAXONOMY_DATABASE: SGB.Jan20
+TAXONOMY_DATABASE: SGB.Jul20
 TAXONOMY_DATABASE_FOLDER: /mypath/MIntO/data
 ```
+The above parameters will run PhyloPhlAn with `SGB.Jul20` taxonomy. The field `TAXONOMY_DATABASE_FOLDER` is autofilled by MIntO to point to `$MINTO_DIR/data`. When you run this step for the first time, PhyloPhlAn's taxonomy database files will be downloaded to this location.
 
 The complete `mags_generation.yaml` file for this tutorial is [here](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaG/mags_generation.yaml), where `PhyloPhlAn` are set to `yes`.
 
@@ -802,7 +809,8 @@ If you have generated MAGs, MIntO knows where to look for them. You just need to
 # Annotation settings
 ######################
 
-# Where should we map reads to? MAG, reference_genomes, reference_genomes
+# Where should we map reads to?
+# MAG, reference_genomes, reference_genomes
 map_reference: MAG
 
 # Which omics for MAGs?
@@ -818,7 +826,7 @@ NAME_reference:
 ### Own reference genomes
 If you are using your own set of reference genomes (_genome-based assembly-free_ mode), you should place them in a directory as FASTA files (`.fna`). 
 
-For this tutorial, we will use reference genomes distributed with MIntO.
+For this tutorial, we will use reference genomes distributed with MIntO. These correspond to the 5 species included in the tutorial dataset.
 ```console
 [user@server mypath]$ tar xfz $MINTO_DIR/tutorial/genomes.tar.gz
 [user@server mypath]$ ls genomes/
@@ -831,7 +839,8 @@ We can then tell MIntO to find these reference genomes in `/mypath/genomes`. In 
 # Annotation settings
 ######################
 
-# Where should we map reads to? MAG, reference_genomes, reference_genomes
+# Where should we map reads to?
+# MAG, reference_genomes, reference_genomes
 map_reference: reference_genome
 
 # Which omics for MAGs?
@@ -955,7 +964,7 @@ Take a look at the complete `mapping.yaml` file for **metaG** [here](https://git
 Once `gene_abundance.smk` has finished to run, the configuration file [`data_integration.yaml`](https://github.com/arumugamlab/MIntO/blob/main/configuration/data_integration.yaml) will be available at `/mypath/IBD_tutorial/`.
 
 ## 3.8. STEP8: Data integration
-Finally, we arrived to the last part of MIntO... the most important! Where the data from `metaG` and `metaT` are integrated together.
+Finally, we arrived to the last part of MIntO... the most important step! Where the data from `metaG` and `metaT` are integrated together.
 
 The [`data_integration.yaml`](https://github.com/arumugamlab/MIntO/blob/main/configuration/data_integration.yaml) is generated at `/mypath/IBD_tutorial/`.
 
