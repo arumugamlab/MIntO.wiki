@@ -36,7 +36,7 @@ MIntO requires a configuration file as an input which includes several parameter
 | omics       | _metaG_ or _metaT_ | Type of reads used as input. **metaG** for metagenomic reads. **metaT** for metatranscriptomic reads.                                                                                                  |
 | local_dir   | _path_  | Local directory where temporary files are generated while Snakemake rules are run. These temporary files are deleted when the rule has finished.                                                    |
 | minto_dir   | _path_  | Location where MIntO has been downloaded and installed.                                                                                                                                                          |
-| METADATA    | _path/file_ or None | Plain text metadata file with the first 3 columns as: sample ID, conditions and sample alias. This file is used to generate the output plots. If no metadata is provided (METADATA: None), the sample IDs are used. |
+| METADATA    | _file_ or None | Plain text metadata file with the first 3 columns as: sample ID, conditions and sample alias. This file is used to generate the output plots. If no metadata is provided (METADATA: None), the sample IDs are used. |
 
 ### Parameters used in QC_1.smk should be included in QC_1.yaml
 
@@ -47,8 +47,9 @@ In the pre-processing of metaG and metaT data, the first step is the quality rea
 | Parameters | Value | Description |
 |------------|-------|-------------|
 | raw_reads_dir              | `<path>` | Directory where the raw paired-reads are located. Each pair of reads should be grouped per sample ID in a separate directory with the corresponding sample ID name. FASTQ input files should be gzipped compressed with  `.1.fq.gz` extension for forward reads and `.2.fq.gz` extension for reverse reads. |
-| TRIMMOMATIC_adaptors       | `<path>`, _Quality_ or _Skip_ | **\<path\>** : Use this sequence adapters fasta file as input to **Trimmomatic**. <br /> **Quality** : Perform only quality trimming. <br /> **Skip** : Do not run **Trimmomatic**. |
-| TRIMMOMATIC_index_barcodes | `<path>`, _Infer_ | **\<path\>** : Use this file containing index barcodes for all samples. <br/> **Infer** : Infer index barcodes by selecting the most abundant index in the first 10,000 headers of the raw fastq files. Fastq headers are expected to be in the following format in the forward reads: <br/> `@<read-id-without-spaces> 1:N:0:GCTCGATT+GGTAGATC` |
+| TRIMMOMATIC_adaptors       | `<file>`, _Quality_ or _Skip_ | **\<file\>** : Use this sequence adapters fasta file as input to **Trimmomatic**. <br /> **Quality** : Perform only quality trimming. <br /> **Skip** : Do not run **Trimmomatic**. <br /><br />See `configuration` directory for example files for Illumina's `TruSeq` and MGI's `MGIEasy` library preparation. |
+| TRIMMOMATIC_palindrome  | `<file>` or empty| **\<file\>** : Use this file containing the names of adapter sequences in the adapter file above, which should be used in the palindrome mode of Trimmomatic. <br/><br/> See `configuration` directory for example file for Illumina's `TruSeq` library preparation. |
+| TRIMMOMATIC_index_barcodes | `<file>`, _Infer_ | **\<file\>** : Use this file containing index barcodes for all samples. <br/> **Infer** : Infer index barcodes by selecting the most abundant index in the first 10,000 headers of the raw fastq files. Fastq headers are expected to be in the following format in the forward reads: <br/> `@<read-id-without-spaces> 1:N:0:GCTCGATT+GGTAGATC` |
 | TRIMMOMATIC_simple_clip_threshold | _int_ [default: `10`] | Minimum score threshold for simple-clip mode of **Trimmomatic** |
 | TRIMMOMATIC_threads        | _int_ | Number of threads used to run **Trimmomatic**. |
 | TRIMMOMATIC_memory         | _int_ | Memory in GB used by **Trimmomatic** (total usage, not per thread). |
@@ -183,16 +184,17 @@ Contigs longer than 2500bp from all the combinations of assemblies in assembly.s
 #### BWA settings.
 > Used to map reads back to the contigs.
 
-| Parameters  |   Value    | Description                   |
+| Parameters  | Value | Description |
 |-------------|-------|-------------------------------|
-| BWA_threads | _int_ | Number of threads used by **BWA** |
+| BWA_threads | _int_ | Number of threads used by **BWA**.|
+| BWA_memory  | _int_ | Number of GBs per thread used by **BWA**.|
 
 #### samtools settings - Used when sorting bam files
 
 | Parameters              |    Value   | Description                               |
 |-------------------------|-------|-------------------------------------------|
 | SAMTOOLS_sort_threads   | _int_ | Number of threads used by **samtools**        |
-| SAMTOOLS_sort_memory_gb | _int_ | Number of GBs per thread used by **samtools** |
+| SAMTOOLS_sort_perthread_memgb | _int_ | Number of GBs per thread used by **samtools** |
 
 
 `binning_preparation.smk` can be run using `snakemake`:
