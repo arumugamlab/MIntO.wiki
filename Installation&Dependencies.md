@@ -11,7 +11,7 @@ Our recommendation is to use a 64-bit linux server with at least 16 CPUs and 64 
 
 > We benchmarked MIntO using a 64-bit Linux server with 2x AMD EPYC 7742 64-Core processors and 2TB of memory ([Saenz et al, 2022](https://doi.org/10.3389/fbinf.2022.846922)). When restricting `Snakemake` to use 700GB of memory and 96 CPUs, the running time for processing the tutorial dataset was 160 minutes.
 
-> For Danish **computerome** supercomputer users, we also benchmarked MIntO using a single dedicated node (type: `thinnode`) that offers 40 CPUs and 188GB memory. 
+> For Danish **computerome** supercomputer users, we also benchmarked MIntO using a single dedicated node (type: `thinnode`) that offers 40 CPUs and 188GB memory.
 
 
 ### 1.2. Software requirements
@@ -90,21 +90,36 @@ rRNA_index_threads: 2
 MIntO uses several databases that can be downloaded using the `Snakemake` script `dependencies.smk` and the configuration file `dependencies.yaml`.
 > Check the repository-version of the [dependencies.smk](https://github.com/arumugamlab/MIntO/blob/main/smk/dependencies.smk) and the [dependencies.yaml](https://github.com/arumugamlab/MIntO/blob/main/configuration/dependencies.yaml) files.
 
-We will use the following `Snakemake` arguments:
-> `--use-conda --restart-times 1 --keep-going --latency-wait 60`
+#### 3.2.1. MIntO uses `conda`
 
-These options tell `Snakemake` to 
-1. use `conda` environments (MIntO uses them a lot!), 
-2. try rerunning a failed rule a second time (just in case!), 
-3. continue running the workflow even if some rules fail (imagine going home for the night and coming back the next day to find that workflow quit 10 minutes after you left?),
-4. wait for 60 seconds before giving up on an output file being produced (this could be due to NFS delays).
+MIntO extensively uses `conda` environments to manage different tasks that need different packages.
+1. We specify `--use-conda` in the commandline to `Snakemake` to enable that.
+2. We will also specify `--conda-prefix` to tell `Snakemake` where all the conda environments within MIntO should be installed.
 
-We will use:
-* `--jobs 4` to ask `Snakemake` to run maximum 4 jobs at a time,
-* `--cores 16` to ask `Snakemake` to use maximum 16 CPUs at any time (this limit is across entire workflow at any given time),
-* `--conda-prefix` to specify where to install the `conda` environments.
+This part looks like: `--use-conda --conda-prefix $MINTO_DIR/conda_env`
+
+**NOTE:**
+> The location for `--conda-prefix` should not be confused with your system `conda` installation or environment location. This is just a folder where `Snakemake` will organize all environments on behalf of MIntO. We recommend that you **do not** use the system directories here. Our recommendation is to use `--conda-prefix $MINTO_DIR/conda_env`
+
+#### 3.2.2. MIntO uses **shadow** directive
 
 We will also use the shadow-directive from `Snakemake`, which is a very elegant way to run I/O intensive tasks in a local disk of an execution server. See [`Snakemake` shadow rule documentation](https://snakemake.readthedocs.io/en/stable/snakefiles/rules.html#shadow-rules). For this to work, the user should  provide a temporary location in the local disk with enough space using `--shadow-prefix` option. Many compute clusters provide a fast disk in `/scratch`. `Snakemake` will use a unique directory for each rule. The advantage of using shadow-directive is that you do not need to clean up after you are done - the entire directory will be deleted after the rule completes.
+
+#### 3.2.3. Other `Snakemake` arguments
+
+We will use the following `Snakemake` arguments:
+> `--restart-times 1 --keep-going --latency-wait 60`
+
+These options tell `Snakemake` to:
+1. try rerunning a failed rule a second time (just in case!),
+2. continue running the workflow even if some rules fail (imagine going home for the night and coming back the next day to find that workflow quit 10 minutes after you left?),
+3. wait for 60 seconds before giving up on an output file being produced (this could be due to NFS delays).
+
+We will also use:
+* `--jobs 4` to ask `Snakemake` to run maximum 4 jobs at a time,
+* `--cores 16` to ask `Snakemake` to use maximum 16 CPUs at any time (this limit is across entire workflow at any given time).
+
+#### 3.2.4. The final `Snakemake` commandline
 
 Finally, we will specify the `Snakemake` script using `--snakefile` and configuration file using `--configfile`.
 
@@ -113,6 +128,8 @@ Using these constructions, the `Snakemake` script can be launched like this:
 snakemake --use-conda --restart-times 1 --keep-going --latency-wait 60 --jobs 4 --cores 16 --conda-prefix $MINTO_DIR/conda_env --shadow-prefix /scratch/johndoe --snakefile $MINTO_DIR/smk/dependencies.smk --configfile $MINTO_DIR/configuration/dependencies.yaml
 ```
 
+#### 3.2.5. `Snakemake` and MIntO can work with some queuing systems
+
 If you have a queuing system like `slurm`, you could let it manage the tasks for you by specifying `--cluster`:
 ```
 snakemake --use-conda --restart-times 1 --keep-going --latency-wait 60 --jobs 4 --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" --conda-prefix $MINTO_DIR/conda_env --shadow-prefix /scratch/johndoe --snakefile $MINTO_DIR/smk/dependencies.smk --configfile $MINTO_DIR/configuration/dependencies.yaml
@@ -120,13 +137,15 @@ snakemake --use-conda --restart-times 1 --keep-going --latency-wait 60 --jobs 4 
 In the above example, we use the `sbatch` command from `slurm`.
 
 In summary, the `dependencies.smk` smk script downloads and installs the necessary conda environments in the directory specified in `dependencies.yaml` (in this case `/server/apps/MIntO/conda_env`).
+
+**TIP:**
 > You can add `--dry-run -p` to the snakemake command line for a **dry run** showing the commands that would be run, but without actually doing anything.
 
 ### 3.3. Enabling the use of GPUs for AVAMB (avamb.yaml)
 
 For generating metagenome-assembled genomes (MAGs), MIntO uses [AVAMB](https://github.com/RasmussenLab/vamb) (Nissen *et al*, Nature biotech 2021), which is among the best MAG-generation tools out there. AVAMB uses `pytorch` and will be significantly faster if you run it on a GPU. But this needs to be set up properly.
 
-By default, MIntO uses a conda environment for the non-GPU version of AVAMB, thus it will run without GPU (`'VAMB_GPU: no'` in `mags_generation.yaml` configuration file). If you want to run AVAMB with GPU, you should 
+By default, MIntO uses a conda environment for the non-GPU version of AVAMB, thus it will run without GPU (`'VAMB_GPU: no'` in `mags_generation.yaml` configuration file). If you want to run AVAMB with GPU, you should:
 1. run `dependencies.smk` on a computer that has GPU(s) and CUDA libraries installed, which will in turn install GPU version of `pytorch`,
 2. change `'VAMB_GPU: yes'` when running MAG generation step.
 
