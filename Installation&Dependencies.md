@@ -30,13 +30,18 @@ MIntO uses `Snakemake` as the workflow software.
 
 ### 2.1. Install Snakemake
 
-We recommend that you create a `conda` environment only for MIntO that includes `Snakemake`. This way, you can mess with all the configurations within that `conda` environment. You can install `Snakemake` as follows:
+We recommend that you create a `conda` environment exclusively for MIntO that includes `Snakemake`. This way, you can mess with all the configurations within that `conda` environment. You can install `Snakemake` as follows:
 ```
 $ conda create -c conda-forge -n MIntO mamba
 $ conda activate MIntO
-$ mamba install -c conda-forge -c bioconda snakemake
+$ mamba install -c conda-forge -c bioconda snakemake=7.26.0
 ```
-Check the official [`Snakemake` installation instructions](https://snakemake.readthedocs.io/en/stable/getting_started/installation.html) if you need further details.
+
+> Please note:
+> - We have fixed the version os `Snakemake` so that your version matches our development version.
+> - Since features could change between `Snakemake` versions, this ensures that MIntO works as intended in your hands.
+
+Check the official [`Snakemake` v7.26.0 installation instructions](https://snakemake.readthedocs.io/en/v7.26.0/getting_started/installation.html) if you need further details.
 
 ### 2.2. Choose MIntO installation location
 
