@@ -43,7 +43,7 @@ $ conda activate MIntO
 $ mamba install -c conda-forge -c bioconda snakemake=7
 ```
 
-Check the official [`Snakemake` v7.32.4 installation instructions](https://snakemake.readthedocs.io/en/v7.32.4/getting_started/installation.html) if you need further details.
+Check the official [`Snakemake` v7.32.3 installation instructions](https://snakemake.readthedocs.io/en/v7.32.3/getting_started/installation.html) if you need further details.
 
 ### 2.2. Choose MIntO installation location
 
