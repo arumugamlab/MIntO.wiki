@@ -30,18 +30,20 @@ MIntO uses `Snakemake` as the workflow software.
 
 ### 2.1. Install Snakemake
 
-We recommend that you create a `conda` environment exclusively for MIntO that includes `Snakemake`. This way, you can mess with all the configurations within that `conda` environment. You can install `Snakemake` as follows:
-```
-$ conda create -c conda-forge -n MIntO mamba
-$ conda activate MIntO
-$ mamba install -c conda-forge -c bioconda snakemake=7.26.0
-```
+We recommend that you create a `conda` environment exclusively for MIntO that includes `Snakemake`. This way, you can mess with all the configurations within that `conda` environment.
 
 > Please note:
-> - We have fixed the version os `Snakemake` so that your version matches our development version.
-> - Since features could change between `Snakemake` versions, this ensures that MIntO works as intended in your hands.
+> - We have fixed `Snakemake` to version `v7`, as the interface has changed dramatically in `v8`. MIntO uses some `v7`-specific interfaces.
+> - We have also fixed python to version `v3.11`, since there is a known issue with `v3.12` messing up with **f** strings' expansion in `Snakemake`.
 
-Check the official [`Snakemake` v7.26.0 installation instructions](https://snakemake.readthedocs.io/en/v7.26.0/getting_started/installation.html) if you need further details.
+You can install `Snakemake` as follows:
+```
+$ conda create -c conda-forge -n MIntO python=3.11 mamba
+$ conda activate MIntO
+$ mamba install -c conda-forge -c bioconda snakemake=7
+```
+
+Check the official [`Snakemake` v7.32.4 installation instructions](https://snakemake.readthedocs.io/en/v7.32.4/getting_started/installation.html) if you need further details.
 
 ### 2.2. Choose MIntO installation location
 
