@@ -16,7 +16,26 @@ Our recommendation is to use a 64-bit linux server with at least 16 CPUs and 64 
 
 ### 1.2. Software requirements
 
-The only software prerequisite is to have `conda` installed on your server. If you have `conda` installed on your server, you can directly proceed to [MIntO Installation](#minto-installation). Anaconda can be downloaded and installed following [these instructions](https://docs.conda.io/projects/conda/en/latest/user-guide/install/index.html).
+#### Basic requirements
+
+MIntO expects that your server has some commonly used linux commands available. Most contemporary linux distributions have these installed.
+If yours is a specifically lean installation and missing any of these, please contact your system administrator to have them installed.
+If you are using queuing systems in a cluster, these commands should be available in **all** the execution nodes.
+These are:
+1. `rsync`
+1. `wget`
+1. `curl`
+1. `gzip`
+1. `zcat`
+1. `tar`
+1. `sed`
+1. `awk`
+1. `mkfifo`
+1. `true`
+
+#### Only special prerequisite
+
+The only non-standard software prerequisite is to have `conda` installed on your server. If you have `conda` installed on your server, you can directly proceed to [MIntO Installation](#minto-installation). Otherwise, Anaconda can be downloaded and installed following [these instructions](https://docs.conda.io/projects/conda/en/latest/user-guide/install/index.html).
 
 > Please note:
 > - We tested out pipeline on a 64-bit Linux system using Anaconda3.
