@@ -5,7 +5,7 @@ guidance on configuration, and tips for customizing the pipeline to suit your re
 
 ---
 
-# Can I skip your QC steps and go straight to assembling the metagenomes to build MAGs? <a name="skip_qc_mag"></a>
+# Can I skip your QC steps (`QC_1.smk` and `QC_2.smk`) and go straight to assembling the metagenomes (`assembly.smk`) to build MAGs? <a name="skip_qc_mag"></a>
 
 Yes, you can start with error-correction of your short-read data followed by assembly. Here is how to achieve that.
 
@@ -79,7 +79,7 @@ Same as [above](#skip_qc_mag), except that in [Step 1](#skip_qc_mag_step1) you s
 
 ---
 
-# Can I also skip error-correction and really go straight to assembling the metagenomes to build MAGs?
+# Can I also skip error-correction in `assembly.smk` and really go straight to assembling the metagenomes to build MAGs?
 
 Yes, you can also do that, even though we wouldn't recommend that. But if you insist, you do the same as [above](#skip_qc_mag), 
 except that in [Step 1](#skip_qc_mag_step1) you should place the sample directories with `.fq.gz` files inside the directory `metaG/5-corrected-runs` or `metaT/5-corrected-runs` (for metaG or metaT, respectively).
@@ -88,7 +88,7 @@ except that in [Step 1](#skip_qc_mag_step1) you should place the sample director
 
 # I already have MAGs and high-quality reads. Can I skip your QC steps and MAG-building, but go straight to profiling samples against my MAGs? <a name="skip_qc_refgenome"></a>
 
-Yes, you can straight away map your short-read data to your own MAGs and start profiling. Here is how to achieve that.
+Yes, you can skip MAG-building and use your own MAGs for profiling. It will still require annotating your MAGs taxonomically (using **GTDB** or **phylophlan**) and functionally (using **eggNOG**, **kofamscan**, or **dbCAN**) using `gene_annotation.smk`. After that you can profile using `gene_abundance.smk` and `data_integration.smk`. Here is how to achieve that.
 
 ### For metaG data:
 
@@ -144,10 +144,10 @@ ILLUMINA:
 - 'CD244'
 ```
 
-#### 4. Run gene annotation step
+#### 4. Run gene annotation and read mapping steps to get MAG abundances
 
-You can now run `gene_annotation.smk` with your `yaml` file. That will taxonomically and functionally annotate your 
-MAGs. Then you can run `gene_abundance.smk` with the same `yaml` file, which will map reads and quantify your 
+You can now run `gene_annotation.smk` with your `mapping.yaml` file. That will taxonomically and functionally annotate your 
+MAGs. Then you can run `gene_abundance.smk` with the same `mapping.yaml` file, which will map reads and quantify your 
 MAGs. Outputs in these files give you mapping-based genome relative abundances after normalizing for genome (MAG) length:
 ```
 output/9-mapping-profiles/refgenome/metaG.phylophlan.SGB.Jun23.p97.tsv
@@ -155,6 +155,29 @@ output/9-mapping-profiles/refgenome/metaG.phylophlan.SGB.Jun23.p97.tsv
 ```
 Columns at the end of the table are taxonomic annotation of the genomes. The first line reports relative abundance of `Unknown`
 genomes. This number tells you how incomplete your MAG set is.
+
+This step also makes gene abundances normalized by two different ways, after first normalizing for gene length: marker-gene normalization (MG) and transcripts-per-million-reads normalization (TPM). These can be found here:
+```
+metaG/9-mapping-profiles/refgenome/gene_abundances.p97.MG.tsv
+metaG/9-mapping-profiles/refgenome/gene_abundances.p97.TPM.tsv
+```
+These files list each gene in the MAG set and list their abundance in each sample (rows are genes; columns are samples).
+
+#### 5. Get function profiles
+
+You can now run `data_integration.smk` with the `data_integration.yaml` file created at the previous step in your project directory (one level up from `metaG` or `metaT` directory. That will use the function annotations and profile all your samples. For example, eggNOG OG abundances after MG normalization will be found in:
+```
+output/data_integration/refgenome/metaG.gene_abundances.p97.MG/FA.eggNOG.OGs.tsv
+```
+and a corresponding `phyloseq` object is written out in `.qs` format at:
+```
+output/data_integration/refgenome/metaG.gene_abundances.p97.MG/phyloseq_obj/FA.eggNOG.OGs.qs
+```
+
+Corresponding files after TPM normalization will be in this directory:
+```
+output/data_integration/refgenome/metaG.gene_abundances.p97.TPM/
+```
 
 ### For metaT data:
 
