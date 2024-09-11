@@ -129,6 +129,7 @@ are the reference genomes we will use in **refgenome** mode.
 1. Update `MAIN_factor` to be your main factor of interest (must be present in the metadata file)
 1. Update `MINTO_MODE` to be `refgenome`
 1. Update `PATH_reference` to be the directory from step 2
+1. Update `alignment_identity`, depending on how you derep'ed your MAGs. For our 99% derep procedure, we set `alignment_identity : 97`.
 1. Update the `ILLUMINA:` section with a list of your sample names - put the names within single quotes like so:
 ```
 ILLUMINA:
@@ -151,10 +152,11 @@ MAGs. Then you can run `gene_abundance.smk` with the same `mapping.yaml` file, w
 MAGs. Outputs in these files give you mapping-based genome relative abundances after normalizing for genome (MAG) length:
 ```
 output/9-mapping-profiles/refgenome/metaG.phylophlan.SGB.Jun23.p97.tsv
-output/9-mapping-profiles/refgenome/metaG.phylophlan.SGB.Jun23.p97.tsv
+output/9-mapping-profiles/refgenome/metaG.gtdb.r220.p97.tsv
 ```
-Columns at the end of the table are taxonomic annotation of the genomes. The first line reports relative abundance of `Unknown`
-genomes. This number tells you how incomplete your MAG set is.
+Rows are genomes and columns are samples. Plus columns at the end of the table are taxonomic annotation of the genomes. 
+The first line reports relative abundance of `Unknown` genomes. This number tells you how representative or incomplete 
+your MAG set is for that sample.
 
 This step also makes gene abundances normalized by two different ways, after first normalizing for gene length: marker-gene normalization (MG) and transcripts-per-million-reads normalization (TPM). These can be found here:
 ```
