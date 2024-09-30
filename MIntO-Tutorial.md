@@ -199,7 +199,7 @@ Here, we are going to retrieve these MAGs from **metaG** using the _genome-based
 
 Let's go! 
 
-# 3. Analysis with MIntO
+# 3. Analysis with MIntO v2.2
 
 ## Tips on running `Snakemake`:
 
@@ -682,10 +682,9 @@ First, general parameters for MAGs:
 #
 MIN_FASTA_LENGTH: 2500
 MIN_MAG_LENGTH: 500000
-BINSPLIT_CHAR: _
 ```
 
-This tells the workflow to use sequences longer than `2500bp` for binning, use `'_'` as the binsplit character and only forward MAGs over `500kb` for the next steps.
+This tells the workflow to use sequences longer than `2500bp` for binning and only continue with MAGs over `500kb` in the next steps.
 
 ### Options for AVAMB
 
@@ -739,25 +738,6 @@ seq_score = log10(longest_contig_size/genome_size) + log10(N50/L50)
 qual_score = completeness - (2 * contamination)
 score_checkm = (0.1 * qual_score) + seq_score
 ```
-
-
-### Taxonomic annotation
-
-Users can choose to taxonomically annotate MAGs using `PhyloPhlAn` and/or `GTDBtk`:
-```
-# MAG taxonomy settings
-#
-RUN_TAXONOMY: yes
-TAXONOMY_NAME: phylophlan,gtdb  # Currently, phylophlan or gtdb or combination
-TAXONOMY_CPUS: 8
-TAXONOMY_memory: 5
-
-# Taxonomy database versions
-#
-PHYLOPHLAN_TAXONOMY_VERSION: SGB.Jun23
-GTDB_TAXONOMY_VERSION: r220
-```
-The above parameters will run PhyloPhlAn with `SGB.Jun23` taxonomy and/or GTDBtk with its database `r220`.
 
 The complete `mags_generation.yaml` file for this tutorial is [here](https://github.com/arumugamlab/MIntO/blob/main/tutorial/configuration/metaG/mags_generation.yaml).
 
@@ -854,6 +834,24 @@ ANNOTATION:
  - dbCAN
  - eggNOG
 ```
+
+### Taxonomic annotation
+
+Users can choose to taxonomically annotate MAGs using `PhyloPhlAn` and/or `GTDBtk`:
+```
+# MAG taxonomy settings
+#
+RUN_TAXONOMY: yes
+TAXONOMY_NAME: phylophlan,gtdb  # Currently, phylophlan or gtdb or combination
+TAXONOMY_CPUS: 8
+TAXONOMY_memory: 5
+
+# Taxonomy database versions
+#
+PHYLOPHLAN_TAXONOMY_VERSION: SGB.Jun23
+GTDB_TAXONOMY_VERSION: r220
+```
+The above parameters will run PhyloPhlAn with `SGB.Jun23` taxonomy and/or GTDBtk with its database `r220`.
 
 ### Launching gene annotation
 
