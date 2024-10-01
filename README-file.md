@@ -1,4 +1,4 @@
-# MIntO v2.1.0
+# MIntO v2.1.0 - v2.3.0
 
 ## Configuration files' parameters
 
@@ -60,9 +60,9 @@ MIntO generates the required configuration file at `working_dir/[metaG/metaT]/QC
 |------------------|--------|---------------------------------------|
 | PATH_host_genome | _path_ | Path to the directory where host genome FASTA file is located.|
 | NAME_host_genome | _str_  | File name of the host genome FASTA file. |
-| NBWA_index_host_memory | _int_  | Memory in GB used by **BWA** to index the host genome.|
+| BWA_index_host_memory | _int_  | Memory in GB used by **BWA** to index the host genome. `Deprecated in v2.3`|
 | BWA_host_threads | _int_  | Number of threads used by **BWA**.        |
-| BWA_host_memory  | _int_  | Memory in GB used by **BWA** |
+| BWA_host_memory  | _int_  | Memory in GB used by **BWA** `Deprecated in v2.3` |
 
 #### Assembly-free taxonomy profiling. 
 
@@ -91,6 +91,14 @@ MIntO generates the required configuration file at `working_dir/[metaG/metaT]/QC
 | MAIN_factor  |  _str_  | Required variable/column in the metadata file to be used as the main factor of analysis. In visualization, different values for this variable will be shown in different colors. |
 | PLOT_factor2 |  _str_  | Optional variable/column in the metadata file to be used as the secondary factor of analysis. In visualization different values for this variable will be shown in different shapes. |
 | PLOT_time    |  _str_  | Optional variable/column in the metadata file to be used as the time factor if this is longitudinal data. Alpha-diversity plots can be shown with time as x-axis and beta-diversity plots can mark time as label. |
+
+#### Grouping samples for co-assembly
+
+> Introduced in v2.2
+
+| Parameters   |  Value  | Description                                                                                                                                                                                                  |
+|--------------|---------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| COAS_factor  |  _str_  | Variable/column in the metadata file to be used for grouping samples for co-assembly. |
 
 #### Depleting ribosomal RNA reads.
 
@@ -190,14 +198,14 @@ Contigs longer than 2500bp from all the combinations of assemblies in assembly.s
 | Parameters  | Value | Description |
 |-------------|-------|-------------------------------|
 | BWA_threads | _int_ | Number of threads used by **BWA**.|
-| BWA_memory  | _int_ | Number of GBs used by **BWA**.|
-| BWA_index_memory  | _int_ | Number of GBs used by **BWA** for indexing the batch.|
+| BWA_memory  | _int_ | Number of GBs used by **BWA**. `Deprecated in v2.3`|
+| BWA_index_memory  | _int_ | Number of GBs used by **BWA** for indexing the batch. `Deprecated in v2.3`|
 
 #### samtools settings - Used when sorting bam files
 
 | Parameters              |    Value   | Description                               |
 |-------------------------|-------|-------------------------------------------|
-| SAMTOOLS_sort_threads   | _int_ | Number of threads used by **samtools**        |
+| SAMTOOLS_sort_threads   | _int_ | Number of threads used by **samtools**. `Deprecated in v2.3`        |
 | SAMTOOLS_sort_perthread_memgb | _int_ | Number of GBs per thread used by **samtools** |
 
 
@@ -218,8 +226,8 @@ genome score = completeness - 2 * contamination
 final score = 0.1 * genome score + assembly score 
 ```
 
-Then for each cluster the genome with the highest score is chosen, generating a unique set of non-redundant MAGs which will be used in the next step.
-Taxonomy is assigned using **PhyloPhlAn** and/or **GTDBtk**.
+Then for each cluster the genome with the highest score is chosen, generating a unique set of non-redundant MAGs which will be used in the next step.  
+Taxonomy is assigned using **PhyloPhlAn** and/or **GTDBtk**, either in this module or in `gene_annotation.smk` after v2.2.
 
 MIntO generates the required configuration file in `working_dir/metaG/mags_generation.yaml`
 
@@ -228,22 +236,22 @@ MIntO generates the required configuration file in `working_dir/metaG/mags_gener
 |*Common parameters*|
 | MIN_FASTA_LENGTH     | _int_ [default: `2,500`]   | Minimum length of an assembled contig/scaffold sequence to be included in binning.|
 | MIN_MAG_LENGTH       | _int_ [default: `500,000`]   | Minimum length of a MAG to consider.|
-| BINSPLIT_CHAR       | _int_ [default: `500,000`]   | Minimum length of a MAG to consider.|
+| BINSPLIT_CHAR       | _chr_ [default: '_']   | Character for splitting bin names into assembly and bin number. `Deprecated in v2.2`|
 | BINNERS              | _str_    | The user can choose between: `vae256`, `vae384`, `vae512`, `vae768`, `aaey`, or `aaez`. default: `aaey`, `aaez` and `vae384`|
 |*VAMB settings*|
 | VAMB_THREADS         | _int_ | The user can choose the number of threads that **VAMB** should use. If the GPU is not active, we recommend using a higher number of cores, to decrease the time of binning.|
 | VAMB_memory          | _int_ | number of GBs used by **VAMB** |
 | VAMB_GPU             | _yes_/_no_ [default: no] | if **VAMB** has to use the _GPU_ or not.|
 |*checkM2 settings*|
-| CHECKM_BATCH_SIZE    | _int_    | Run **CheckM2** in batches of this size.|
 | CHECKM_COMPLETENESS  | int    | Only genomes with a completeness higher than this will be considered in the next steps default: 90                                                                                                   |
-| CHECKM_CONTAMINATION | int    | Only genomes with a contamination lower than this will be considered default: 5                                                                                                                      |
+| CHECKM_CONTAMINATION | int    | Only genomes with a contamination lower than this will be considered default: 5                                                                                          
+| CHECKM_BATCH_SIZE    | _int_    | Run **CheckM2** in batches of this size.|  
 |*CoverM settings*|
 | COVERM_THREADS       | _int_    | Cores to be used by **CoverM**. |
 | COVERM_memory        | _int_    | Number of GBs used by **CheckM**.|
 |*MAG scoring settings* |  
-| SCORE_METHOD         | _checkm_ | This can only be checkm at the moment!|
-|*MAG taxonomy settings* |
+| SCORE_METHOD         | `checkm` | This can only be checkm at the moment!|
+|*MAG taxonomy settings* (moved to `mapping.yaml` in `v2.2`) |
 | RUN_TAXONOMY         | _yes_/_no_ [default: yes] | Run taxonomy |
 | TAXONOMY_NAME    | _str_ | Software name to select taxonomy: `phylophlan`,`gtdb`|
 | TAXONOMY_CPUS        | _int_    | Number of threads |
@@ -269,7 +277,20 @@ MIntO generates the required configuration file in `working_dir/[metaG/metaT]/ma
 | ANNOTATION | _list_ [`eggNOG`, `kofam` and `dbCAN`] | List the databases used to annotate the genes.|
 | eggNOG_dbmem | _yes_/_no_ [default: yes] | Optional parameter to load/not load the eggNOG database into memory. |
 
-This smk script uses between 8 and 16 threads and between 2 and 10 GB per thread. In addition, to perform the annotation, MIntO expects to have KEGG, eggNOG, Pfam and/or dbCAN databases in `{minto_dir}/data/`. Take a look at [installation&dependencies](https://github.com/arumugamlab/MIntO/wiki/Installation&Dependencies)
+This smk script uses between 8 and 16 threads and between 2 and 10 GB per thread. In addition, to perform the annotation, MIntO expects to have KEGG, eggNOG, Pfam and/or dbCAN databases in `{minto_dir}/data/`. Take a look at [installation&dependencies](https://github.com/arumugamlab/MIntO/wiki/Installation&Dependencies)  
+
+#### MAG taxonomy settings  
+> From `v2.2` onwards
+
+| Parameters    | Value  | Description                                                                               |
+|---------------|---|-------------------------------------------------------------------------------------------|
+| RUN_TAXONOMY         | _yes_/_no_ [default: yes] | Run taxonomy |
+| TAXONOMY_NAME    | `phylophlan` and/or `gtdb` | Software name to select taxonomy|
+| TAXONOMY_CPUS        | _int_    | Number of threads |
+| TAXONOMY_memory      | _int_    | Number of GBs used by **phylophlan** |
+| PHYLOPHLAN_TAXONOMY_VERSION | `SGB.Jul20` or `SGB.Jun23` | Database version (corresponding to downloaded one in `dependencies.smk`) | 
+| GTDB_TAXONOMY_VERSION | `r214` or `r220` | Database version (corresponding to downloaded one in `dependencies.smk`) | 
+
 
 `gene_annotation.smk` can be run using `snakemake`:
 
@@ -284,8 +305,8 @@ The high-quality filtered (host-free for metaG and host- and rRNA-free for metaT
 
 | Parameters              |   Value  | Description|
 |-------------------------|-----|------------------------------------------------------------------------------------------------------------------------------|
-| BWA_threads      | _int_ | Number of threads used by **BWA**.                                                            |
-| BWA_memory       | _int_ | Number of GBs used by **BWA**.                                                     |
+| BWA_threads      | _int_ | Number of threads used by **BWA**.                                                       |
+| BWA_memory       | _int_ | Number of GBs used by **BWA**. `Deprecated in v2.3`     |
 
 #### Alignment filtering
 > Filter BWA alignments by **msamtools**.
@@ -300,7 +321,7 @@ The high-quality filtered (host-free for metaG and host- and rRNA-free for metaT
 
 | Parameters              |             | Description                                                     |
 |-------------------------|-------------|-----------------------------------------------------------------|
-| abundance_normalization | `TPM` or `MG` | Type of abundance normalization (gene abundance or transcripts): `TPM` (Transcripts Per Kilobase Million) or `MG` (Marker Genes) |
+| abundance_normalization | `TPM` and/or `MG` | Type of abundance normalization (gene abundance or transcripts): `TPM` (Transcripts Per Kilobase Million) or `MG` (Marker Genes, just for `MAG` and `refgenome`) |
 
 
 `gene_abundance.smk` can be run using `snakemake`:
@@ -325,8 +346,10 @@ The high-quality filtered (host-free for metaG and host- and rRNA-free for metaT
 
     snakemake --snakefile <PathToMIntO>/MIntO/smk/data_integration.smk --cluster "sbatch -J {name} --mem={resources.mem}G -c {threads} -e slurm-%x.e%A -o slurm-%x.o%A" --use-conda --keep-going --latency-wait 60 --jobs 4 --configfile <working_dir>/data_integration.yaml --conda-prefix <PathToMIntO>/conda_env 
 
+> `MG` and `TPM` normalization methods need to be run separately, but outputs are placed into separate folders.
+
 ### Visualisation and outputs
-Further analyses can be done using the output files, see [Input&output](https://github.com/arumugamlab/MIntO/wiki/Input&output#2-outputs).
+Further analyses can be done using the output files, see [Input&output](https://github.com/arumugamlab/MIntO/wiki/Input&Output-v2.3).
 
 
 ## Contributors
