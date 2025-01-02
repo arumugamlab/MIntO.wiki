@@ -169,7 +169,7 @@ Checkm2 and sequence scores:
 
 ### 2.6. gene_annotation (MAG or refgenome)
 Locus id for each genome:  
-`DB/{MINTO_MODE}/1-prokka/locus_id_list.txt`
+`DB/{MINTO_MODE}/{MINTO_MODE}.locus_id_list.txt`
 
 Taxonomic annotation:  
 `DB/{MINTO_MODE}/3-taxonomy/taxonomy.phylophlan.SGB.Jun23.tsv`  
@@ -187,6 +187,8 @@ Read mapping statistics for each sample:
 `{omics}/9-mapping-profiles/{MINTO_MODE}/mapping.p{identity}.mapstats.txt`  
 `{omics}/9-mapping-profiles/{MINTO_MODE}/mapping.p{identity}.multimap.txt`  
 
+Un-adjusted read counts from samtools bedcov after filtering the alignments for minimum identity:  
+`{omics}/9-mapping-profiles/{MINTO_MODE}/gene_abundances.p{identity}.bed`
 
 *MAG or refgenome:*  
 Normalized gene abundances:  
