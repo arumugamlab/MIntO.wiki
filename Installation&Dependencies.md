@@ -57,7 +57,7 @@ We recommend that you create a `conda` environment exclusively for MIntO that in
 
 You can install `Snakemake` as follows:
 ```
-$ conda create -c conda-forge -n MIntO python=3.11 mamba
+$ conda create -c conda-forge -n MIntO python=3.11 mamba=1.5
 $ conda activate MIntO
 $ mamba install -c conda-forge -c bioconda snakemake=7
 ```
