@@ -190,6 +190,8 @@ Read mapping statistics for each sample:
 Un-adjusted read counts from samtools bedcov after filtering the alignments for minimum identity:  
 `{omics}/9-mapping-profiles/{MINTO_MODE}/gene_abundances.p{identity}.bed`
 
+The two normalization methods, TPM and MG are described in the [release notes](https://github.com/arumugamlab/MIntO/releases/tag/2.0.0).
+
 *MAG or refgenome:*  
 Normalized gene abundances:  
 &emsp; `{omics}/9-mapping-profiles/{MINTO_MODE}/gene_abundances.p{identity}.MG.tsv`  
