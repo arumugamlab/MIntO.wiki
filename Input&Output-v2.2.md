@@ -187,6 +187,7 @@ Read mapping statistics for each sample:
 `{omics}/9-mapping-profiles/{MINTO_MODE}/mapping.p{identity}.mapstats.txt`  
 `{omics}/9-mapping-profiles/{MINTO_MODE}/mapping.p{identity}.multimap.txt`  
 
+The two normalization methods, TPM and MG are described in the [release notes](https://github.com/arumugamlab/MIntO/releases/tag/2.0.0).
 
 Normalized abundances:  
 &emsp; MAG or refgenome:  
