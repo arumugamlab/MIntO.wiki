@@ -175,12 +175,13 @@ Predicted CDS:
 Functional annotation of genomes:  
 `DB/{MINTO_MODE}/4-annotations/{ANNOTATION}.tsv`
 
-### 2.6. gene_abundance
+### 2.7. gene_abundance
 Read mapping statistics for each sample:  
 `{omics}/9-mapping-profiles/{MINTO_MODE}/mapping.p{identity}.maprate.txt`  
 `{omics}/9-mapping-profiles/{MINTO_MODE}/mapping.p{identity}.mapstats.txt`  
 `{omics}/9-mapping-profiles/{MINTO_MODE}/mapping.p{identity}.multimap.txt`  
 
+The two normalization methods, TPM and MG are described in the [release notes](https://github.com/arumugamlab/MIntO/releases/tag/2.0.0).
 
 Normalized abundances:  
 &emsp; MAG or refgenome:  
@@ -193,7 +194,7 @@ Normalized abundances:
 &emsp; Catalog:  
 &emsp; `{omics}/9-mapping-profiles/catalog/gene_abundances.p{identity}.TPM.tsv`
 
-### 2.6. data_integration
+### 2.8. data_integration
 
 All outputs are in sub-directories for each combination of the `omics`, mapping identity threshold and normalization parameters under `/output/data_integration/{MINTO_MODE}-genes`.  
 
