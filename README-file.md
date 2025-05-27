@@ -337,8 +337,9 @@ The high-quality filtered (host-free for metaG and host- and rRNA-free for metaT
 | alignment_identity      | _int_  [default: 97] | min. sequence identity of alignment, in percentage, integer between 0 and 100 (**msamtools**)|
 | abundance_normalization | `TPM` or `MG`                          | Type of abundance normalization (gene abundance or transcripts): `TPM` (Transcripts Per Kilobase Million) or `MG` (Marker Genes)|
 | MINTO_MODE           | `MAG`, `refgenome` or `catalog`| Select the mode that MIntO should be run depending on the input given by the user. |
-| MERGE_memory            | _int_ | Number of threads used to generate the gene and function profiles.         |
-| MERGE_threads           | _int_ | Number of GBs used to generate the gene and function profiles. |
+| MERGE_threads            | _int_ | Number of threads used to generate the gene and function profiles.         |
+| MERGE_memory           | _int_ | Number of GBs used to generate the gene and function profiles. `Deprecated in v2.3`|
+| MIN_KEGG_PATHWAY_COMPLETENESS | _int_ | Minimum completeness of a given KEGG module to be considered (percentage). Not used in `MINTO_MODE: catalog` |
 | ANNOTATION_file         | _path_ | Point to the file with gene annotations (ONLY when `MINTO_MODE: catalog`). Columns should correspond to type of annotation (named with annotation IDs) and rows should correspond to gene IDs.|
 | ANNOTATION_ids          | _list_ | List annotation IDs used to generate function profiles. The names should match the ANNOTATION_file column names. When `map_reference: MAG` or `map_reference: refgenome`, this list corresponds to: 'eggNOG.OGs', 'eggNOG.KEGG_Pathway', 'eggNOG.KEGG_Module', 'eggNOG.KEGG_KO', 'eggNOG.PFAMs', 'kofam.KEGG_Pathway', 'kofam.KEGG_Module', 'kofam.KO', 'dbCAN.module', 'dbCAN.enzclass', 'dbCAN.subfamily', 'dbCAN.EC', 'dbCAN.eCAMI_subfamily', 'dbCAN.eCAMI_submodule'.|
 
