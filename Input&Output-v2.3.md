@@ -117,7 +117,7 @@ MultiQC report of FastQC analysis of raw reads:
 `output/1-0-qc/{omics}_multiqc.html` 
 
 ### 2.2. QC_2
-Tab-separated file summarising the total number of sequencing reads per sample, after filtering for minimum-length and after removing the host-reads, with the percentage of kept reads:  
+Tab-separated file summarising the total number of sequenced fragments per sample, after filtering for minimum-length and after removing the host-reads, with the percentage of kept fragments:  
 `output/2-qc/{omics}.readcounts.txt`
 
 Taxonomic profiling from reads:  
