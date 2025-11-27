@@ -79,9 +79,9 @@ $ git clone https://github.com/arumugamlab/MIntO.git
 This will clone MIntO code into `/server/apps/MIntO`. Now switch to a thoroughly-tested stable release, as the latest release may not be unstable or might have undetected bugs.
 ```
 $ cd MIntO
-$ git checkout 2.3.0
+$ git checkout 2.4.0
 ```
-Now you have MIntO stable release `2.3.0` installed in your server.
+Now you have MIntO stable release `2.4.0` installed in your server.
 
 We will use `$MINTO_DIR` in the rest of the tutorial to denote this installation location. If you copy-paste commands in Section 3, please set the variable to your installation location. E.g.,
 ```
@@ -89,7 +89,7 @@ $ MINTO_DIR=/server/apps/MIntO
 ```
 
 > **NOTE:**
-> Always use a stable release (currently the latest stable release is `2.3.0`).
+> Always use a stable release (currently the latest stable release is `2.4.0`).
 > Latest version in github might have undetected bugs and may behave unexpectedly. If you want to use it, please acknowledge the risks involved.
 
 
